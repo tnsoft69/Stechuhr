@@ -530,7 +530,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const days=(a,b)=>{const l=[];for(let d=a;d<=b;d=addD(d,1))l.push(d);return l};
 const parseDur=v=>{v=String(v||'').trim().replace(',','.');if(!v)return 0;const neg=v.startsWith('-');v=v.replace(/^[-+]/,'');let m;if(v.includes(':')){const[h,mi]=v.split(':');m=(+h||0)*60+(+mi||0)}else m=Math.round((+v||0)*60);return neg?-m:m};
 const fnum=n=>String(+n.toFixed(2)).replace('.',',');
-const APP_VERSION='2.2.0',APP_COPY='© 2026 Thomas Nagel';
+const APP_VERSION='2.3.0',APP_COPY='© 2026 Thomas Nagel';
 const eur=v=>{const s=(Math.round((v||0)*100)/100).toFixed(2).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+s[1]+' €'};
 /* Minijob: Verdienstgrenze je Monat (EUR) und gesetzlicher Mindestlohn je Jahr */
 const MINI={2022:520,2023:520,2024:538,2025:556,2026:603,2027:633},MINLOHN={2023:12,2024:12.41,2025:12.82,2026:13.90,2027:14.60};
@@ -939,7 +939,7 @@ async function saveFile(name,data){
   if(dl){try{await dl.save({filename:name,data});toast('Datei gespeichert: '+name);return}catch(e){if(e?.code==='declined')return;if(e?.code==='rate_limited'){toast('Bitte einen Moment warten und erneut versuchen.');return}if(e?.code==='host_unavailable'){toast('Diese App-Version kann keine Dateien speichern. Bitte im Browser öffnen.');return}}}
   try{const blob=data instanceof Blob?data:new Blob([data]),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Download gestartet: '+name)}
   catch{toast('Download wird in dieser Ansicht nicht unterstützt.')}}
-function fileBase(r){const d=parse(r.a);return 'Stechuhr_'+(r.k==='tag'?r.a:r.k==='woche'?`${parse(r.from).getFullYear()}-KW${pad(isoWeek(r.from))}`:r.k==='monat'?`${d.getFullYear()}-${pad(d.getMonth()+1)}`:String(d.getFullYear()))}
+function fileBase(r){const d=parse(r.a);return 'Stundenzettel-'+(r.k==='tag'?`${pad(d.getDate())}-${MON[d.getMonth()]}-${d.getFullYear()}`:r.k==='woche'?`KW${pad(isoWeek(r.a))}-${parse(addD(monday(r.a),3)).getFullYear()}`:r.k==='monat'?`${MON[d.getMonth()]}-${d.getFullYear()}`:String(d.getFullYear()))}
 function metaLines(r){const s=S.settings;return[['Bericht',r.title],...(MJ()?[['Beschäftigung','Minijob (ohne feste Arbeitszeit)']]:[]),['Zeitraum',r.rangeLabel],['Mitarbeiter/in',s.name],['Personalnummer',s.pnr],['Firma',s.company],['Projekt / Abteilung',s.project],['Erstellt am',shortDate(today())+' '+clock(Date.now())]].filter(x=>x[1])}
 function sumLines(r){if(MJ()){const s=r.sum,w=wage(),lim=mjLimitOf(r),l=[['Arbeitszeit gesamt',hm(s.ist)],['Pausen gesamt',hm(s.brk)],['Arbeitstage',String(s.work)]];
     if(w){l.push(['Stundenlohn',eur(w)],['Verdienst',eur(s.pay)]);if(lim!=null)l.push(['Minijob-Verdienstgrenze'+(r.k==='jahr'?' (12 Monate)':''),eur(lim)],['Noch bis zur Grenze',eur(lim-s.pay)])}
@@ -968,7 +968,7 @@ let LIBP=null;
 function pdfLibs(){return LIBP||=(async()=>{for(const alts of LIBS){let done=false;for(const u of alts){try{await loadJs(u);done=true;break}catch{}}if(!done)throw new Error('lib')}})().catch(e=>{LIBP=null;throw e})}
 const pt=s=>String(s??'').replace(/€/g,'EUR').replace(/[–—−]/g,'-').replace(/[„“”]/g,'"').replace(/…/g,'...').replace(/●/g,'').replace(/[^\x00-\xff]/g,'');
 let LOGOP=null;
-function logoPng(){return LOGOP||=new Promise(ok=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=1280;c.height=480;c.getContext('2d').drawImage(im,0,0,1280,480);ok(c.toDataURL('image/png'))}catch{ok(null)}};im.onerror=()=>ok(null);im.src=$('#logo').src})}
+function logoPng(){return LOGOP||=new Promise(ok=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=480;c.height=180;c.getContext('2d').drawImage(im,0,0,480,180);ok(c.toDataURL('image/png'))}catch{ok(null)}};im.onerror=()=>ok(null);im.src=$('#logo').src})}
 /* Monatsbericht: Hochformat, Schrift wird schrittweise verkleinert, bis alles auf eine Seite passt */
 const PDFFIT=[[7.6,.9],[7.1,.7],[6.6,.55],[6.1,.45],[5.6,.35],[5.2,.25],[4.8,.2]];
 async function toPdf(r){await pdfLibs();const logo=S.settings.pdfLogo?await logoPng():null;
@@ -976,9 +976,9 @@ async function toPdf(r){await pdfLibs();const logo=S.settings.pdfLogo?await logo
   let res;for(const[fs,pad]of PDFFIT){res=pdfBuild(r,logo,{fs,pad});if(res.fits)break}
   if(!res.fits)res=pdfBuild(r,logo,{fs:6.6,pad:.55,force:true});
   return res.doc.output('arraybuffer')}
-function pdfBuild(r,logo,fit){const{jsPDF}=window.jspdf,land=r.k!=='jahr'&&!fit,doc=new jsPDF({orientation:land?'landscape':'portrait',unit:'mm',format:'a4'});
+function pdfBuild(r,logo,fit){r={...r,title:r.title.replace('Monatsbericht','Stundenzettel')};const{jsPDF}=window.jspdf,land=r.k!=='jahr'&&!fit,doc=new jsPDF({orientation:land?'landscape':'portrait',unit:'mm',format:'a4'});
   const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=14,ink=[16,34,58],sky=[79,179,232];
-  doc.setFillColor(...sky);doc.rect(0,0,W,4,'F');if(logo)doc.addImage(logo,'PNG',W-M-40,7.5,40,15);
+  doc.setFillColor(...sky);doc.rect(0,0,W,4,'F');if(logo)doc.addImage(logo,'PNG',W-M-40,7.5,40,15,'logo','FAST');
   doc.setFont('helvetica','bold');doc.setFontSize(17);doc.setTextColor(...ink);doc.text(pt(r.title),M,16);
   doc.setFontSize(fit?8.5:9);let y=23;const ml=metaLines(r).slice(1);
   if(fit){const half=Math.ceil(ml.length/2);ml.forEach(([k,v],i)=>{const x=i<half?M:M+96,yy=y+(i%half)*4.2;doc.setFont('helvetica','normal');doc.setTextColor(95,110,130);doc.text(pt(k)+':',x,yy);doc.setTextColor(...ink);doc.setFont('helvetica','bold');doc.text(pt(v),x+33,yy)});y+=half*4.2}
