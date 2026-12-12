@@ -73,6 +73,10 @@ rep("const LIBS=[['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.
     "const LIBS=[['lib/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js',")
 rep("['https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js',",
     "['lib/jspdf.plugin.autotable.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js',")
+rep("const PDFJS=[['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',",
+    "const PDFJS=[['lib/pdf.worker.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',")
+rep("['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',",
+    "['lib/pdf.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',")
 
 # 6) Export über das iOS-Teilen-Menü (Dateien, Mail, AirDrop ...)
 rep("async function saveFile(name,data){\n",

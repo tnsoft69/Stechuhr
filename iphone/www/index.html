@@ -370,6 +370,19 @@ nav.tabs .sm{display:none}
 .privacy svg{width:18px;height:18px;flex:none;color:var(--pos);margin-top:1px}
 .privacy b{color:var(--ink)}.privacy a{color:inherit}
 .card .privacy{background:var(--soft);margin:0}
+#privacy{margin:0 0 14px}
+/* v2.2 PDF-Vorschau, Info-Fenster */
+.box.wide{width:min(920px,100%)}
+.pv{background:light-dark(#dfe6ee,#0a1422);border-radius:14px;padding:12px;display:grid;gap:12px;max-height:min(70dvh,900px);overflow:auto;margin-top:12px}
+.pv canvas,.pv iframe{display:block;width:100%;background:#fff;border-radius:4px;box-shadow:0 2px 10px rgba(7,22,41,.18)}
+.pv iframe{height:70dvh;border:0}
+.pv .load{color:var(--mute);text-align:center;padding:40px 0;margin:0}
+.pv canvas{cursor:zoom-in}.pv.zoom canvas{width:230%;max-width:none;cursor:zoom-out}
+.info{display:grid;gap:12px;margin-top:10px}
+.info .ic{width:56px;height:56px;border-radius:18px;background:var(--t-mint);color:var(--pos);display:grid;place-items:center}
+.info .ic svg{width:28px;height:28px}
+.info ul{margin:0;padding-left:20px;display:grid;gap:8px;line-height:1.5}
+@media(max-width:600px){.pv{max-height:62dvh;padding:8px}}
 @media(max-width:600px){
   nav.tabs{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--nav);border-radius:26px;padding:6px;box-shadow:0 10px 30px rgba(7,22,41,.28);overflow:visible;align-items:center;gap:2px}
   nav.tabs a{color:#8ea3bb;font-size:11px;padding:4px 0}
@@ -436,13 +449,13 @@ html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
     </div>
   </div></div>
   <div class="wrap pad">
+    <p class="privacy" id="privacy"></p>
     <div id="hint"></div>
     <div class="kpis" id="todayKpis"></div>
     <div class="cols">
       <div class="panel"><div class="hrow"><h2>Heute</h2><button class="btn b-sec" id="addToday">+ Eintrag nachtragen</button></div><ul class="elist" id="todayList"></ul></div>
       <div class="panel"><div class="hrow"><h2 id="wkTitle">Diese Woche</h2></div><div class="wk-mini" id="wkMini"></div></div>
     </div>
-    <p class="privacy" id="privacy"></p>
     <button type="button" class="pausepill" id="pausePill" data-act="pause" hidden></button>
   </div>
 </section>
@@ -469,6 +482,7 @@ html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
       <div class="navgrp"><button class="ibtn" id="repPrev" aria-label="Zurück">‹</button><input type="date" id="repDate" aria-label="Datum wählen"><button class="ibtn" id="repNext" aria-label="Weiter">›</button></div>
       <span class="spacer"></span>
       <button class="btn b-sec" id="expCsv">CSV exportieren</button>
+      <button class="btn b-sec" id="prevPdf">PDF-Vorschau</button>
       <button class="btn b-pri" id="expPdf">PDF-Stundenzettel</button>
     </div>
     <div class="kpis" id="repKpis"></div>
@@ -516,7 +530,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const days=(a,b)=>{const l=[];for(let d=a;d<=b;d=addD(d,1))l.push(d);return l};
 const parseDur=v=>{v=String(v||'').trim().replace(',','.');if(!v)return 0;const neg=v.startsWith('-');v=v.replace(/^[-+]/,'');let m;if(v.includes(':')){const[h,mi]=v.split(':');m=(+h||0)*60+(+mi||0)}else m=Math.round((+v||0)*60);return neg?-m:m};
 const fnum=n=>String(+n.toFixed(2)).replace('.',',');
-const APP_VERSION='2.1.0',APP_COPY='© 2026 Thomas Nagel';
+const APP_VERSION='2.2.0',APP_COPY='© 2026 Thomas Nagel';
 const eur=v=>{const s=(Math.round((v||0)*100)/100).toFixed(2).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+s[1]+' €'};
 /* Minijob: Verdienstgrenze je Monat (EUR) und gesetzlicher Mindestlohn je Jahr */
 const MINI={2022:520,2023:520,2024:538,2025:556,2026:603,2027:633},MINLOHN={2023:12,2024:12.41,2025:12.82,2026:13.90,2027:14.60};
@@ -758,9 +772,31 @@ function renderCal(){
 
 const absTypes=()=>Object.entries(ABS).filter(([k])=>!(MJ()&&k==='gleitzeit'));
 /* ===================== Dialoge ===================== */
-let BACK=null;
+let BACK=null,PVURL=null;
+/* PDF-Vorschau: Seiten mit pdf.js als Bilder zeichnen (klappt auch in der Android-App); sonst eingebetteter PDF-Viewer */
+async function pdfPreview(r){
+  openModal(`<div class="mh"><div><h2 tabindex="-1">Vorschau</h2><p class="hint" style="margin:6px 0 0">${esc(r.title)} · ${esc(r.rangeLabel)} · Seite antippen zum Vergrößern</p></div><button class="ibtn" data-close aria-label="Schließen">✕</button></div>
+  <div class="pv" id="pv"><p class="load">PDF wird erstellt …</p></div>
+  <div class="actions"><button class="btn b-sec" data-close>Schließen</button><button class="btn b-pri" id="pvSave" disabled>PDF herunterladen</button></div>`,b=>b.classList.add('wide'));
+  const pv=$('#pv');let buf;
+  try{buf=await toPdf(r)}catch(e){console.warn(e);pv.innerHTML='<p class="load">PDF konnte nicht erstellt werden. Bitte Internetverbindung prüfen und erneut versuchen.</p>';return}
+  pv.onclick=ev=>{if(ev.target.tagName==='CANVAS')pv.classList.toggle('zoom')};
+  if(!pv.isConnected)return;const sv=$('#pvSave');sv.disabled=false;sv.onclick=()=>saveFile(fileBase(r)+'.pdf',buf);
+  try{const lib=await pdfjsLibs();const pdf=await lib.getDocument({data:new Uint8Array(buf.slice(0)),isEvalSupported:false}).promise;
+    if(!pv.isConnected)return;pv.innerHTML='';const dpr=Math.min(2,window.devicePixelRatio||1),w=Math.max(320,pv.clientWidth-24);
+    for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i),v0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:w*dpr/v0.width});
+      const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);c.setAttribute('aria-label',`Seite ${i} von ${pdf.numPages}`);c.setAttribute('role','img');pv.append(c);
+      await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}
+  }catch(e){console.warn('Vorschau',e);if(!pv.isConnected)return;PVURL=URL.createObjectURL(new Blob([buf],{type:'application/pdf'}));pv.innerHTML=`<iframe src="${PVURL}" title="PDF-Vorschau"></iframe>`}}
+/* Einmaliger Hinweis beim ersten Start: Daten bleiben lokal */
+const INFO_KEY='stechuhr.infoSeen';
+function infoDialog(){openModal(`<div class="mh"><span></span><button class="ibtn" data-close aria-label="Schließen">✕</button></div><div class="info"><div class="ic">${LOCK}</div>
+  <h2 tabindex="-1">${S.store==='cloud'?'Deine Daten sind privat':'Deine Daten bleiben auf deinem Gerät'}</h2>
+  <ul>${S.store==='cloud'?'<li>Stempelzeiten, Abwesenheiten und Einstellungen liegen in deinem eigenen Claude-Konto – nur du kannst sie sehen.</li><li>Zusätzlich liegt eine Kopie auf diesem Gerät.</li>':'<li>Alle Stempelzeiten, Abwesenheiten und Einstellungen werden <b>nur lokal auf diesem Gerät</b> gespeichert.</li><li>Es wird <b>nichts an einen Server übertragen</b>, ein Konto ist nicht nötig.</li>'}<li>Tipp: Lege unter <b>Einstellungen › Sicherung herunterladen</b> regelmäßig eine Sicherung an, z. B. vor einem Gerätewechsel.</li></ul>
+  <div class="actions"><button class="btn b-pri" data-close autofocus>Verstanden</button></div></div>`);try{localStorage.setItem(INFO_KEY,'1')}catch{}}
+function maybeInfo(){let seen=false;try{seen=!!localStorage.getItem(INFO_KEY)}catch{}if(seen)return;setTimeout(()=>{if($('#modal').hidden)infoDialog();else maybeInfo()},1500)}
 function openModal(html,mount){const b=$('#modal .box');b.innerHTML=html;$('#modal').hidden=false;document.body.classList.add('noscroll');mount?.(b);(b.querySelector('[autofocus]')||b.querySelector('h2'))?.focus?.()}
-function closeModal(){$('#modal').hidden=true;document.body.classList.remove('noscroll');BACK=null}
+function closeModal(){$('#modal').hidden=true;$('#modal .box').classList.remove('wide');if(PVURL){URL.revokeObjectURL(PVURL);PVURL=null}document.body.classList.remove('noscroll');BACK=null}
 function dayDialog(d){BACK=null;const s=dayStats(d),T=s.ab&&ABS[s.ab.type];
   openModal(`<div class="mh"><div><h2 tabindex="-1">${esc(longDate(d))}</h2><p class="hint" style="margin:6px 0 0">KW ${isoWeek(d)}${s.hol?' · Feiertag: '+esc(s.hol):''}</p></div><button class="ibtn" data-close aria-label="Schließen">✕</button></div>
   <div class="kpis" style="margin:14px 0 6px"><div class="kpi"><b>${hm(s.net)}</b><span>${MJ()?'Arbeitszeit':'Ist'}</span></div>${MJ()?(wage()?`<div class="kpi"><b>${eur(s.net/60*wage())}</b><span>Verdienst</span></div>`:''):`<div class="kpi"><b>${hm(s.soll)}</b><span>Soll</span></div><div class="kpi"><b class="${s.saldo!=null?cls(s.saldo):''}">${s.saldo!=null?ui(sg(s.saldo)):'–'}</b><span>Saldo</span></div>`}<div class="kpi"><b>${hm(s.brk)}</b><span>Pausen${s.auto?` (inkl. ${hm(s.auto)} gesetzl.)`:''}</span></div></div>
@@ -925,6 +961,9 @@ function toCsv(r){const sep=S.settings.csvSep||';',dc=v=>(v/60).toFixed(2).repla
   L.push('');sumLines(r).forEach(x=>L.push(line(x)));return '﻿'+L.join('\r\n')+'\r\n'}
 const LIBS=[['lib/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js','https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js'],['lib/jspdf.plugin.autotable.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js','https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js']];
 const loadJs=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)});
+const PDFJS=[['lib/pdf.worker.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'],['lib/pdf.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js']];
+let PDFJSP=null;
+function pdfjsLibs(){return PDFJSP||=(async()=>{for(const alts of PDFJS){let done=false;for(const u of alts){try{await loadJs(u);done=true;break}catch{}}if(!done)throw new Error('pdfjs')}return window.pdfjsLib})().catch(e=>{PDFJSP=null;throw e})}
 let LIBP=null;
 function pdfLibs(){return LIBP||=(async()=>{for(const alts of LIBS){let done=false;for(const u of alts){try{await loadJs(u);done=true;break}catch{}}if(!done)throw new Error('lib')}})().catch(e=>{LIBP=null;throw e})}
 const pt=s=>String(s??'').replace(/€/g,'EUR').replace(/[–—−]/g,'-').replace(/[„“”]/g,'"').replace(/…/g,'...').replace(/●/g,'').replace(/[^\x00-\xff]/g,'');
@@ -1065,6 +1104,7 @@ $('#repKind').onclick=ev=>{const b=ev.target.closest('button');if(b){R.kind=b.da
 const repStep=n=>{const d=parse(R.anchor);R.anchor=R.kind==='tag'?addD(R.anchor,n):R.kind==='woche'?addD(R.anchor,7*n):R.kind==='monat'?ymd(new Date(d.getFullYear(),d.getMonth()+n,1)):ymd(new Date(d.getFullYear()+n,0,1));renderRep()};
 $('#repPrev').onclick=()=>repStep(-1);$('#repNext').onclick=()=>repStep(1);
 $('#repDate').onchange=ev=>{if(ev.target.value){R.anchor=ev.target.value;renderRep()}};
+$('#prevPdf').onclick=()=>pdfPreview(report(R.kind,R.anchor));
 $('#expCsv').onclick=()=>{const r=report(R.kind,R.anchor);saveFile(fileBase(r)+'.csv',toCsv(r))};
 $('#expPdf').onclick=async ev=>{const b=ev.currentTarget,r=report(R.kind,R.anchor);b.disabled=true;b.textContent='PDF wird erstellt …';
   try{const buf=await toPdf(r);await saveFile(fileBase(r)+'.pdf',buf)}catch(e){console.warn(e);toast('PDF konnte nicht erstellt werden. Bitte Internetverbindung prüfen und erneut versuchen.')}finally{b.disabled=false;b.textContent='PDF-Stundenzettel'}};
@@ -1082,7 +1122,7 @@ setInterval(()=>{if(VIEW==='stempeln')updateClock();const n=new Date();if(n.getM
 $('#ver').textContent='v'+APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn('SW',e)));
 try{navigator.storage?.persist?.()}catch{}
-Repo.boot();route();connectCloud();
+Repo.boot();route();connectCloud();maybeInfo();
 }
 </script>
 </body>
