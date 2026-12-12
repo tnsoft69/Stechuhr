@@ -9,7 +9,7 @@ für Tag, Woche, Monat und Jahr, Export als CSV und PDF. Alle Daten bleiben auf 
 
 | Gerät | So geht's |
 |---|---|
-| Browser / iPhone | Web-App öffnen: **https://tnsoft69.github.io/stechuhr/** – auf dem iPhone in Safari „Teilen → Zum Home-Bildschirm“ |
+| Browser / iPhone | Web-App öffnen: **https://tnsoft69.github.io/Stechuhr/** – auf dem iPhone in Safari „Teilen → Zum Home-Bildschirm“ |
 | Android | `Stechuhr.apk` unter [Releases](../../releases/latest) herunterladen und antippen |
 
 Details: [iphone/README.md](iphone/README.md) · [android/README.md](android/README.md)
