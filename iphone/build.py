@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baut die iPhone-Web-App (PWA) nach www/ und packt sie als Stechuhr-iPhone.zip.
+"""Baut die iPhone-Web-App (PWA) nach www/ und packt sie als Stechuhr-iPhone-<Version>.zip.
 
 Aufruf (Windows, Mac oder Linux, nur Python 3 nötig):   python3 build.py
 Quelle ist ../index.html. Die Version kommt aus APP_VERSION.
@@ -11,9 +11,8 @@ ROOT = os.path.dirname(HERE)                       # stechuhr/
 SRC = os.path.join(ROOT, "index.html")
 ANDROID_WWW = os.path.join(ROOT, "android", "assets", "www")   # Schriften + jsPDF liegen dort schon
 OUT = os.path.join(HERE, "www")
-ZIP = os.path.join(HERE, "Stechuhr-iPhone.zip")
-
 ver = re.search(r"const APP_VERSION='([^']+)'", open(SRC, encoding="utf-8").read()).group(1)
+ZIP = os.path.join(HERE, f"Stechuhr-iPhone-{ver}.zip")
 
 shutil.rmtree(OUT, ignore_errors=True)
 os.makedirs(os.path.join(OUT, "icons"))

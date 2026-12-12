@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Baut Stechuhr.apk ohne Android Studio/Gradle.
+# Baut Stechuhr-<Version>.apk ohne Android Studio/Gradle.
 # Benötigt (Ubuntu/Debian): sudo apt install openjdk-17-jdk aapt dalvik-exchange zipalign apksigner android-sdk-platform-23 python3
 # Aufruf:  ./build.sh [pfad/zur/web/index.html]   (Standard: ../index.html)
 set -euo pipefail
@@ -28,6 +28,7 @@ if [ ! -f "$KS" ]; then
           -validity 10000 -dname "CN=tnSoft Stechuhr, O=tnSoft, C=DE" >/dev/null 2>&1
 fi
 PW=$(cat keystore/passwort.txt)
-apksigner sign --ks "$KS" --ks-pass "pass:$PW" --ks-key-alias stechuhr --out Stechuhr.apk "$OUT/aligned.apk"
-apksigner verify --print-certs Stechuhr.apk | head -2
-echo "Fertig: $(pwd)/Stechuhr.apk (Version $VER)"
+APK="Stechuhr-$VER.apk"
+apksigner sign --ks "$KS" --ks-pass "pass:$PW" --ks-key-alias stechuhr --out "$APK" "$OUT/aligned.apk"
+apksigner verify --print-certs "$APK" | head -2
+echo "Fertig: $(pwd)/$APK (Version $VER)"

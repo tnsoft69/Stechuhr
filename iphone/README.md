@@ -11,7 +11,7 @@ Installation braucht das iPhone diese Adresse nur noch für Updates.
 
 ## 1. Einmalig ins Internet stellen (kostenlos)
 
-Inhalt: `Stechuhr-iPhone.zip` (bzw. der Ordner `www/`).
+Inhalt: `Stechuhr-iPhone-<Version>.zip` (z. B. `Stechuhr-iPhone-2.1.0.zip`) (bzw. der Ordner `www/`).
 
 **Variante A: Netlify (am einfachsten)**
 1. Kostenloses Konto auf https://app.netlify.com anlegen.

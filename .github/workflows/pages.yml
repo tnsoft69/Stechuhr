@@ -24,7 +24,7 @@ jobs:
         run: |
           mkdir -p _site
           cp -r iphone/www/. _site/
-          cp download/Stechuhr.apk _site/
+          cp download/*.apk _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

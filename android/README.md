@@ -4,7 +4,7 @@ Die App ist eine schlanke Android-Hülle (WebView) um die Web-App `../index.html
 Alles läuft offline: Schriften und PDF-Bibliotheken sind in der App enthalten.
 
 ## Installieren
-1. `Stechuhr.apk` aufs Handy kopieren (oder per Mail/Cloud schicken) und antippen.
+1. `Stechuhr-<Version>.apk` (z. B. `Stechuhr-2.1.0.apk`) aufs Handy kopieren (oder per Mail/Cloud schicken) und antippen.
 2. Android fragt einmalig, ob Apps aus dieser Quelle installiert werden dürfen → erlauben.
 3. Play Protect warnt evtl., weil die App nicht aus dem Play Store kommt → „Trotzdem installieren“.
 
@@ -19,7 +19,7 @@ Alles läuft offline: Schriften und PDF-Bibliotheken sind in der App enthalten.
 Unter Ubuntu/Debian (oder WSL):
 ```
 sudo apt install openjdk-17-jdk aapt dalvik-exchange zipalign apksigner android-sdk-platform-23 python3
-./build.sh            # nimmt ../index.html, erzeugt Stechuhr.apk
+./build.sh            # nimmt ../index.html, erzeugt Stechuhr-<Version>.apk
 ```
 Die Versionsnummer kommt automatisch aus `APP_VERSION` in index.html (z. B. 1.1.0 → Code 10100). Für ein Update dort die Version erhöhen.
 

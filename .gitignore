@@ -7,4 +7,4 @@ passwort.txt
 android/out/
 *.apk
 *.zip
-!download/Stechuhr.apk
+!download/*.apk
