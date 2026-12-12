@@ -11,8 +11,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link href="fonts/fonts.css" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a1422" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef0ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#100f24" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Stechuhr">
@@ -403,6 +403,54 @@ nav.tabs .sm{display:none}
   .tilemain{padding:18px 18px 16px;border-radius:26px}
   .greet{padding-top:8px}
 }
+/* v2.5 Verlauf & Glas */
+:root{--bg:light-dark(#eef0ff,#100f24);--card:light-dark(rgba(255,255,255,.62),rgba(255,255,255,.06));--soft:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.08));
+--line:light-dark(rgba(29,27,58,.09),rgba(255,255,255,.1));--glassLine:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.1));
+--ink:light-dark(#1d1b3a,#ecebff);--mute:light-dark(#5d5a85,#a6a3d0);--sky:light-dark(#6c5ce7,#a29bfe);--pos:light-dark(#0e8f62,#5ee0a8);--neg:light-dark(#d8344c,#ff8597);
+--nav:light-dark(#1d1b3a,#0a091a);--stampBg:#ff5f7e;--stampInk:#fff;--grad:linear-gradient(135deg,#ff8a5b,#ff4f8b);--r:24px;
+--t-sky:var(--card);--t-peach:var(--card);--t-mint:var(--card);--acc:#ff8a5b;
+--h1:light-dark(#e6e2ff,#2a2660);--h2:light-dark(#c9c1ff,#3d3591);--h3:light-dark(#9d8ff7,#5a4fd0);--h4:#6c5ce7;
+--glassShadow:light-dark(0 8px 30px rgba(60,50,140,.08),0 8px 30px rgba(0,0,0,.25))}
+html{background:var(--bg)}
+body{background:radial-gradient(60% 50% at 0% 0%,light-dark(#c7d2ff,#2b2a6b) 0%,transparent 70%),radial-gradient(60% 60% at 100% 10%,light-dark(#ffd1e8,#4a1f4a) 0%,transparent 65%),radial-gradient(70% 60% at 50% 100%,light-dark(#c5f3ec,#0f3b3a) 0%,transparent 70%),var(--bg);background-attachment:fixed;font-family:Manrope,Inter,system-ui,sans-serif}
+h1,h2,h3,.brand,.tdate b,.kpi b,.elist .tm,.timer,.tunit,.cell .n{font-family:Manrope,Inter,sans-serif!important}
+h1,h2,.brand,.tdate b,.kpi b,.elist .tm{font-weight:800;letter-spacing:-.02em}
+header.top{background:light-dark(rgba(238,240,255,.82),rgba(16,15,36,.82));box-shadow:0 1px 0 var(--glassLine)}
+@media(min-width:601px){header.top{background:light-dark(rgba(255,255,255,.45),rgba(16,15,36,.6));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
+nav.tabs a[aria-current=page]{background:var(--ink);color:light-dark(#fff,#100f24)}
+.ver{background:var(--soft)}
+.tilemain{background:linear-gradient(135deg,rgba(108,92,231,.94),rgba(72,149,239,.9));color:#fff;border-radius:30px;box-shadow:0 20px 50px rgba(108,92,231,.35);
+ --tileInk:#fff;--bandInk:#fff;--bandSoft:rgba(255,255,255,.22);--run:#fff;--stop:#fff}
+.timer{font-weight:800!important;text-shadow:0 4px 20px rgba(29,27,58,.25)}
+.tilemain .mode{background:rgba(255,255,255,.22);color:#fff}
+.tilemain .prog i{background:#fff}
+.tilemain .dot.run{background:#ff4f8b;box-shadow:0 0 0 4px rgba(255,255,255,.45)}
+.tilemain .dot.pause{background:#ffb27a}
+.controls,.kpi,#todayKpis .kpi,#repKpis .kpi,#todayKpis .kpi:nth-child(n),.panel,.card,.privacy,.week,#repTable,.segc,.toolbar .b-sec,.cell{background:var(--card);border:1px solid var(--glassLine);box-shadow:var(--glassShadow);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.cell{box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}.cell.we{background:light-dark(rgba(255,255,255,.35),rgba(255,255,255,.03))}
+.cell.plus,.cell.minus{background:var(--card)}
+.cell.h1{background:var(--h1)}.cell.h2{background:var(--h2)}.cell.h3{background:var(--h3);color:#fff}.cell.h4{background:var(--h4);color:#fff}
+.cell.h3 .p,.cell.h3 .hol,.cell.h3 .s{color:#fff}
+.wkc{background:var(--soft)}
+.tbl tr.we td{background:light-dark(rgba(108,92,231,.05),rgba(255,255,255,.03))}
+.card .privacy,.box .kpi{background:var(--soft);box-shadow:none}
+.hero input,input,select,textarea{background:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.07));border-color:var(--glassLine)}
+.b-stamp{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(255,79,139,.35)}
+.btn.b-sec,.controls .b-sec{background:var(--soft);color:var(--ink)}
+.segc button[aria-pressed=true]{background:var(--ink);color:light-dark(#fff,#100f24)}
+.wk-mini .bar{background:var(--soft)}.wk-mini .bar i{background:linear-gradient(180deg,#8d7bff,#4895ef)}.wk-mini .today .bar i{background:var(--grad)}
+.wk-mini .bar u{background:var(--ink)}
+.box{background:light-dark(rgba(255,255,255,.92),rgba(30,28,62,.94));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--glassLine)}
+.modal{background:rgba(20,16,50,.4)}
+.toast{background:#1d1b3a;color:#fff}
+.info .ic{background:light-dark(#dff7ee,#123a2b)}
+@media(max-width:600px){
+ .fab{background:var(--grad);color:#fff;border-color:light-dark(rgba(255,255,255,.95),#100f24)}
+ nav.tabs a[aria-current=page]{background:transparent;color:#fff}
+ .pausepill{position:static;transform:none;margin-top:14px;width:100%;justify-content:center;background:rgba(255,255,255,.24);color:#fff;box-shadow:none}
+ .pausepill[hidden]{display:none}
+ body{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>/* iPhone */
@@ -441,6 +489,7 @@ html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
       <div class="sub" id="timerSub">Heute noch keine Arbeitszeit erfasst.</div>
       <div class="prog" aria-hidden="true"><i id="prog" style="width:0"></i></div>
       <div class="sub" id="progTxt" style="margin-top:8px"></div>
+      <button type="button" class="pausepill" id="pausePill" data-act="pause" hidden></button>
     </div>
     <div class="controls">
       <div class="btnrow" id="stampBtns"></div>
@@ -456,7 +505,6 @@ html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
       <div class="panel"><div class="hrow"><h2>Heute</h2><button class="btn b-sec" id="addToday">+ Eintrag nachtragen</button></div><ul class="elist" id="todayList"></ul></div>
       <div class="panel"><div class="hrow"><h2 id="wkTitle">Diese Woche</h2></div><div class="wk-mini" id="wkMini"></div></div>
     </div>
-    <button type="button" class="pausepill" id="pausePill" data-act="pause" hidden></button>
   </div>
 </section>
 
@@ -530,7 +578,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const days=(a,b)=>{const l=[];for(let d=a;d<=b;d=addD(d,1))l.push(d);return l};
 const parseDur=v=>{v=String(v||'').trim().replace(',','.');if(!v)return 0;const neg=v.startsWith('-');v=v.replace(/^[-+]/,'');let m;if(v.includes(':')){const[h,mi]=v.split(':');m=(+h||0)*60+(+mi||0)}else m=Math.round((+v||0)*60);return neg?-m:m};
 const fnum=n=>String(+n.toFixed(2)).replace('.',',');
-const APP_VERSION='2.4.0',APP_COPY='© 2026 Thomas Nagel',PDF_COPY='© 2026 tnSoft';
+const APP_VERSION='2.5.0',APP_COPY='© 2026 Thomas Nagel',PDF_COPY='© 2026 tnSoft';
 const eur=v=>{const s=(Math.round((v||0)*100)/100).toFixed(2).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+s[1]+' €'};
 /* Minijob: Verdienstgrenze je Monat (EUR) und gesetzlicher Mindestlohn je Jahr */
 const MINI={2022:520,2023:520,2024:538,2025:556,2026:603,2027:633},MINLOHN={2023:12,2024:12.41,2025:12.82,2026:13.90,2027:14.60};
