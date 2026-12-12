@@ -3,14 +3,14 @@
 Arbeitszeiterfassung auf Deutsch: ein- und ausstempeln, Pausen, Kalender, Auswertungen
 für Tag, Woche, Monat und Jahr, Export als CSV und PDF. Alle Daten bleiben auf dem eigenen Gerät.
 
-**Aktuelle Version: 2.3.0**
+**Aktuelle Version: 2.4.0**
 
 ## Benutzen
 
 | Gerät | So geht's |
 |---|---|
 | Browser / iPhone | Web-App öffnen: **https://tnsoft69.github.io/Stechuhr/** – auf dem iPhone in Safari „Teilen → Zum Home-Bildschirm“ |
-| Android | **https://tnsoft69.github.io/Stechuhr/Stechuhr-2.3.0.apk** auf dem Handy öffnen, herunterladen und antippen (liegt auch unter [download/](download/)) |
+| Android | **https://tnsoft69.github.io/Stechuhr/Stechuhr-2.4.0.apk** auf dem Handy öffnen, herunterladen und antippen (liegt auch unter [download/](download/)) |
 
 Details: [iphone/README.md](iphone/README.md) · [android/README.md](android/README.md)
 
