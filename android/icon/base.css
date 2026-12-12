@@ -1,0 +1,7 @@
+@font-face{font-family:I;font-weight:800;src:url(inter-latin-800-normal.woff2)}
+html,body{margin:0;background:transparent}
+.c{width:512px;height:512px;position:relative;overflow:hidden}
+.grad{background:linear-gradient(135deg,#6aa8ff 0%,#2f6fed 55%,#153a92 100%)}
+.sheen{position:absolute;left:0;top:0;right:0;height:50%;background:linear-gradient(#ffffff4d,#ffffff00)}
+.t{position:absolute;left:0;right:0;text-align:center;font-family:I;font-weight:800;color:#fff;letter-spacing:-.04em}
+.dot{position:absolute;border-radius:50%;background:#ffb020;box-sizing:border-box;border:solid #153a92}

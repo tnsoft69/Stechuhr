@@ -1,0 +1,9 @@
+# Signaturschlüssel NIEMALS ins Repository
+android/keystore/
+*.jks
+*.keystore
+passwort.txt
+# Build-Ausgaben
+android/out/
+*.apk
+*.zip
