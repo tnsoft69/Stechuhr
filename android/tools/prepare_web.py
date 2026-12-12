@@ -28,7 +28,7 @@ def rep(old, new, count=1):
 rep('<link rel="preconnect" href="https://fonts.googleapis.com">\n', "")
 rep('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n', "")
 rep('<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">',
-    '<link href="fonts/fonts.css" rel="stylesheet">\n<meta name="theme-color" content="#0b3a75">')
+    '<link href="fonts/fonts.css" rel="stylesheet">\n<meta name="theme-color" content="#f4f5f8">')
 
 # 2) PDF-Bibliotheken zuerst aus der App laden
 rep("const LIBS=[['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js',",
