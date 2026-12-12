@@ -3,7 +3,7 @@
 Arbeitszeiterfassung auf Deutsch: ein- und ausstempeln, Pausen, Kalender, Auswertungen
 für Tag, Woche, Monat und Jahr, Export als CSV und PDF. Alle Daten bleiben auf dem eigenen Gerät.
 
-**Aktuelle Version: 2.0.0 („Kacheln“)**
+**Aktuelle Version: 2.1.0**
 
 ## Benutzen
 

@@ -358,6 +358,11 @@ nav.tabs .sm{display:none}
 #repTable{background:var(--card);border-radius:var(--r);padding:6px 14px 10px}
 .fab,.pausepill{display:none}
 @media(max-width:720px){.cal{gap:4px}.cell{border-radius:11px}}
+/* v2.1 Datenschutz-Hinweis */
+.privacy{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px 16px;border-radius:16px;background:var(--card);color:var(--mute);font-size:13.5px;line-height:1.5}
+.privacy svg{width:18px;height:18px;flex:none;color:var(--pos);margin-top:1px}
+.privacy b{color:var(--ink)}.privacy a{color:inherit}
+.card .privacy{background:var(--soft);margin:0}
 @media(max-width:600px){
   nav.tabs{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--nav);border-radius:26px;padding:6px;box-shadow:0 10px 30px rgba(7,22,41,.28);overflow:visible;align-items:center;gap:2px}
   nav.tabs a{color:#8ea3bb;font-size:11px;padding:4px 0}
@@ -419,6 +424,7 @@ nav.tabs .sm{display:none}
       <div class="panel"><div class="hrow"><h2>Heute</h2><button class="btn b-sec" id="addToday">+ Eintrag nachtragen</button></div><ul class="elist" id="todayList"></ul></div>
       <div class="panel"><div class="hrow"><h2 id="wkTitle">Diese Woche</h2></div><div class="wk-mini" id="wkMini"></div></div>
     </div>
+    <p class="privacy" id="privacy"></p>
     <button type="button" class="pausepill" id="pausePill" data-act="pause" hidden></button>
   </div>
 </section>
@@ -492,7 +498,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const days=(a,b)=>{const l=[];for(let d=a;d<=b;d=addD(d,1))l.push(d);return l};
 const parseDur=v=>{v=String(v||'').trim().replace(',','.');if(!v)return 0;const neg=v.startsWith('-');v=v.replace(/^[-+]/,'');let m;if(v.includes(':')){const[h,mi]=v.split(':');m=(+h||0)*60+(+mi||0)}else m=Math.round((+v||0)*60);return neg?-m:m};
 const fnum=n=>String(+n.toFixed(2)).replace('.',',');
-const APP_VERSION='2.0.0',APP_COPY='© 2026 Thomas Nagel';
+const APP_VERSION='2.1.0',APP_COPY='© 2026 Thomas Nagel';
 const eur=v=>{const s=(Math.round((v||0)*100)/100).toFixed(2).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+s[1]+' €'};
 /* Minijob: Verdienstgrenze je Monat (EUR) und gesetzlicher Mindestlohn je Jahr */
 const MINI={2022:520,2023:520,2024:538,2025:556,2026:603,2027:633},MINLOHN={2023:12,2024:12.41,2025:12.82,2026:13.90,2027:14.60};
@@ -561,7 +567,9 @@ const Repo={
 
 /* Claude-Konto als Remote-Speicher (nur wenn die App als Claude-Artifact läuft) */
 const cap=n=>typeof window.claude?.use==='function'?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null);
-function setStore(s){const t={local:'Gespeichert auf diesem Gerät',cloud:'Gespeichert in deinem Claude-Konto',sync:'Verbinde mit deinem Konto …',slow:'Konto nicht erreichbar · lokal gesichert',error:'Sync-Fehler · lokal gesichert'};$('#store').textContent=t[s];S.store=s}
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+function privacyHtml(set){return LOCK+'<span>'+(S.store==='cloud'?'<b>Deine Daten sind privat.</b> Sie liegen nur in deinem eigenen Claude-Konto (für niemanden sonst sichtbar) und als Kopie auf diesem Gerät.':'<b>Alle Daten werden lokal gespeichert</b> – nur auf diesem Gerät. Es wird nichts an einen Server übertragen.'+(set?'':' Lege ab und zu unter <a href="#einstellungen">Einstellungen</a> eine Sicherung an.'))+'</span>'}
+function setStore(s){const t={local:'Gespeichert auf diesem Gerät',cloud:'Gespeichert in deinem Claude-Konto',sync:'Verbinde mit deinem Konto …',slow:'Konto nicht erreichbar · lokal gesichert',error:'Sync-Fehler · lokal gesichert'};$('#store').textContent=t[s];S.store=s;const pv=$('#privacy');if(pv)pv.innerHTML=privacyHtml()}
 async function connectCloud(){
   const [db,user]=await Promise.all([cap('db'),cap('user')]);if(!db||!user)return;
   const id=await user.id().catch(()=>null);if(!id)return;
@@ -680,7 +688,7 @@ function updateClockMJ(e,t,td){
   const k=[[hu(hm(td.net)),'Heute'],[hu(hm(wk.ist)),'Woche'],[hu(hm(mo.ist)),'Monat '+MON[new Date().getMonth()]]];
   if(w>0){const rest=lim-mo.pay;k.push([eur(mo.pay),'Verdienst '+MON[new Date().getMonth()]],[`<span class="${rest<0?'neg':''}">${ui(eur(rest))}</span>`,'Noch bis Minijob-Grenze'])}
   $('#todayKpis').innerHTML=k.map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('')}
-function renderStamp(){LASTSTATE='';LASTDATE='';updateClock();
+function renderStamp(){LASTSTATE='';LASTDATE='';updateClock();$('#privacy').innerHTML=privacyHtml();
   $('#modeChip').innerHTML=MJ()?`Minijob<small>· ohne feste Arbeitszeit</small>`:`Feste Arbeitszeit<small>· ${hm(S.settings.target.reduce((a,b)=>a+b,0))} Std./Woche</small>`;
   $('#projL').hidden=S.settings.showProj===false;$('#noteL').hidden=S.settings.showNote===false;
   const td=dayStats(today());
@@ -967,6 +975,7 @@ function renderSet(){const s=S.settings,demo=[...S.entries.values()].some(e=>e.d
    <label class="chk"><input type="checkbox" name="signature" ${s.signature?'checked':''}> Unterschriftsfelder im PDF-Stundenzettel</label>
    <label class="chk"><input type="checkbox" name="pdfLogo" ${s.pdfLogo?'checked':''}> tnSoft-Logo im PDF-Kopf</label></section>
   <section class="card" style="grid-column:1/-1"><h2>Daten &amp; Speicherort</h2>
+   <p class="privacy">${privacyHtml(1)}</p>
    <p style="margin:0">${S.store==='cloud'?'Deine Daten liegen privat in deinem Claude-Konto (nur für dich sichtbar) und zusätzlich als Kopie auf diesem Gerät. So sind sie auch auf anderen Geräten verfügbar.':'Deine Daten liegen auf diesem Gerät. Lege regelmäßig eine Sicherung an, besonders bevor du die App deinstallierst oder das Gerät wechselst.'} Aktuell: <b>${S.entries.size}</b> Einträge, <b>${S.absences.size}</b> Abwesenheitstage.</p>
    <div class="btnrow"><button type="button" class="btn b-sec" data-act="backup">Sicherung herunterladen (JSON)</button><button type="button" class="btn b-sec" data-act="restore">Sicherung einspielen</button>
    ${demo?'<button type="button" class="btn b-sec" data-act="undemo">Beispieldaten entfernen</button>':'<button type="button" class="btn b-sec" data-act="demo">Beispieldaten laden</button>'}
