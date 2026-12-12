@@ -11,8 +11,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link href="fonts/fonts.css" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b3a75" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#061a3a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Stechuhr">
@@ -403,52 +403,67 @@ nav.tabs .sm{display:none}
   .tilemain{padding:18px 18px 16px;border-radius:26px}
   .greet{padding-top:8px}
 }
-/* v2.6 Ozean */
-:root{--bg:light-dark(#f3f6fb,#071830);--card:light-dark(#ffffff,#0e2444);--soft:light-dark(#eef3fa,#15305a);--line:light-dark(#e2e9f3,#1e3a66);
---ink:light-dark(#0b2545,#e6eefa);--mute:light-dark(#5f7391,#91a7c7);--sky:light-dark(#1e6fd9,#5aa2f5);--pos:light-dark(#0f8a5f,#4fd69c);--neg:light-dark(#d12f2f,#ff8080);
---nav:light-dark(#0b2545,#061224);--stampBg:#ffffff;--stampInk:#0b3a75;--r:18px;--acc:#ff9f43;
+/* v2.7 Soft UI */
+:root{--bg:light-dark(#f4f5f8,#0f1115);--card:light-dark(#ffffff,#181b22);--soft:light-dark(#f1f3f7,#222631);--line:light-dark(#e7e9ef,#2a2f3a);
+--ink:light-dark(#111827,#eef0f4);--mute:light-dark(#6b7280,#9aa1ae);--sky:light-dark(#4f46e5,#8b85ff);--pri:light-dark(#4f46e5,#7c74ff);
+--go:light-dark(#16a34a,#3ddc84);--goSoft:light-dark(#e7f6ec,#163322);--red:#e5484d;--pos:light-dark(#15803d,#4ade80);--neg:light-dark(#dc2626,#f87171);
+--nav:var(--card);--stampBg:var(--pri);--stampInk:#fff;--r:20px;--acc:#f59e0b;
 --t-sky:var(--card);--t-peach:var(--card);--t-mint:var(--card);
---ocean:light-dark(linear-gradient(160deg,#0b3a75 0%,#1557b0 55%,#1e6fd9 100%),linear-gradient(160deg,#061a3a 0%,#0c3470 55%,#15529f 100%));
---h1:light-dark(#e3eeff,#132f57);--h2:light-dark(#b9d4fb,#1a467f);--h3:light-dark(#6ea5ee,#2563b8);--h4:light-dark(#1e6fd9,#4b93f0);
---shadow:light-dark(0 8px 24px rgba(11,37,69,.07),0 8px 24px rgba(0,0,0,.25))}
-body{background:var(--bg)}
-header.top{background:light-dark(#0b3a75,#061a3a);color:#fff;box-shadow:none}
-header.top .brand{color:#fff}.ver{background:rgba(255,255,255,.15);color:#fff}
-nav.tabs a{color:#bcd3f5}nav.tabs a:hover{background:rgba(255,255,255,.1);color:#fff}
-nav.tabs a[aria-current=page]{background:#fff;color:#0b3a75}
-.hero{background:var(--ocean);color:#fff;padding-bottom:62px}
-.greet h1{color:#fff}
-.tilemain{background:transparent;color:#fff;padding:6px 0 0;border-radius:0;
- --tileInk:#fff;--bandInk:#fff;--bandSoft:rgba(255,255,255,.2);--run:#fff;--stop:#fff}
-.tilemain .mode{background:rgba(255,255,255,.16);color:#fff}
-.tilemain .prog i{background:#7cc4ff}
-.tilemain .dot.run{background:#ff6b6b;opacity:1}.tilemain .dot.pause{background:#ffb35c}
-.controls{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff}
-.controls label{color:#dbe9ff}
-.hero input{background:rgba(255,255,255,.95);color:#0b2545}
-.hero input::placeholder{color:#6b7f9c}
-.b-stamp{background:#fff;color:#0b3a75;box-shadow:0 8px 20px rgba(0,0,0,.18)}
-.controls .b-sec{background:rgba(255,255,255,.16);color:#fff}
-#v-stempeln .wrap.pad{margin-top:-48px;position:relative}
-.kpi,#todayKpis .kpi,#repKpis .kpi,#todayKpis .kpi:nth-child(n),.panel,.card,.privacy,.week,#repTable{background:var(--card);box-shadow:var(--shadow)}
+--h1:light-dark(#eceafe,#23214a);--h2:light-dark(#cdc9fd,#332f75);--h3:light-dark(#9c95f7,#4c44b8);--h4:light-dark(#4f46e5,#7c74ff);
+--shadow:light-dark(0 1px 2px rgba(16,24,40,.04),0 1px 2px rgba(0,0,0,.3)),light-dark(0 10px 30px rgba(16,24,40,.06),0 10px 30px rgba(0,0,0,.25))}
+body{background:var(--bg);font-family:Inter,system-ui,sans-serif}
+h1,h2,.brand,.tdate b,.greet h1,.kpi b,.elist .tm{font-family:Inter,sans-serif!important;font-weight:700;letter-spacing:-.02em}
+header.top{background:light-dark(rgba(244,245,248,.92),rgba(15,17,21,.92));box-shadow:0 1px 0 var(--line)}
+nav.tabs a{color:var(--mute)}nav.tabs a:hover{background:var(--soft);color:var(--ink)}
+nav.tabs a[aria-current=page]{background:var(--card);color:var(--pri);box-shadow:var(--shadow)}
+.ver{background:var(--soft);color:var(--mute)}
+.greet h1{font-size:clamp(24px,2.8vw,32px)}
+.tilemain{background:var(--card);color:var(--ink);border-radius:24px;box-shadow:var(--shadow);--tileInk:var(--ink);--bandInk:var(--ink);--bandSoft:var(--soft);--run:var(--ink);--stop:var(--ink)}
+.tilemain .mode{background:var(--soft);color:var(--mute)}
+.state{align-self:flex-start;display:inline-flex;padding:5px 12px 5px 10px;border-radius:99px;background:var(--soft);color:var(--mute);font-size:14px}
+.state:has(.dot.run){background:var(--goSoft);color:var(--go)}.state:has(.dot.pause){background:light-dark(#fef3e2,#3a2a12);color:light-dark(#b45309,#fbbf24)}
+.tilemain .dot{background:currentColor;opacity:1;width:9px;height:9px}
+.timer{font-weight:600!important;letter-spacing:-.04em!important;color:var(--ink)!important}
+.trow.run .tunit{color:var(--mute)!important}
+.tilemain .prog{height:8px}.tilemain .prog i{background:var(--pri)}
+.controls,.kpi,#todayKpis .kpi,#repKpis .kpi,#todayKpis .kpi:nth-child(n),.panel,.card,.privacy,.week,#repTable,.segc{background:var(--card);box-shadow:var(--shadow);border:0}
 .card .privacy,.box .kpi{background:var(--soft);box-shadow:none}
-.segc{background:var(--card);box-shadow:var(--shadow)}
-.segc button[aria-pressed=true]{background:var(--sky);color:#fff}
-.toolbar .b-sec,.btn.b-sec{background:var(--soft);color:var(--ink)}
-.wk-mini .bar i{background:light-dark(#9cc3f5,#2b5a9c)}.wk-mini .today .bar i{background:var(--sky)}
+.hero input{background:var(--soft);color:var(--ink)}
+.btn{border-radius:14px}
+.b-stamp,.b-stamp[data-act=start]{background:var(--pri);color:#fff;box-shadow:0 8px 20px light-dark(rgba(79,70,229,.25),rgba(0,0,0,.3))}
+.b-stamp[data-act=stop]{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(229,72,77,.25)}
+.controls .b-sec,.btn.b-sec{background:var(--soft);color:var(--ink)}
+.segc button[aria-pressed=true]{background:var(--pri);color:#fff}
+.kpi>span{font-weight:500}
+.b-pri{background:var(--pri);color:#fff}
+body{font-feature-settings:"cv11" 1}.timer,.tunit,.kpi b,.tbl,.cell,.elist .tm,.wk-mini .v,.wkc,.sub{font-variant-numeric:tabular-nums}
+.tilemain #stampBtns{margin-top:18px}.tilemain #stampBtns .btn{min-width:150px}
+.ringk{grid-column:span 2;flex-direction:row!important;align-items:center;justify-content:flex-start!important;gap:16px!important}
+.ringk svg{width:76px;height:76px;flex:none;transform:rotate(-90deg)}
+.ringk circle{fill:none;stroke-width:8}.ringk .rb{stroke:var(--soft)}.ringk .rf{stroke:var(--pri);stroke-linecap:round;transition:stroke-dasharray .6s}
+.ringk.over .rf{stroke:var(--red)}
+.ringk text{transform:rotate(90deg);transform-origin:36px 36px;font:700 15px Inter,sans-serif;fill:var(--ink)}
+.ringk>div{display:flex;flex-direction:column;gap:2px}.ringk small{color:var(--mute);font-size:12.5px}
+.wk-mini .bar i{background:light-dark(#c7c3fb,#3d3790)}.wk-mini .today .bar i{background:var(--pri)}
+.cell{box-shadow:0 1px 2px light-dark(rgba(16,24,40,.04),rgba(0,0,0,.2))}
 .cell.h3,.cell.h4{color:#fff}.cell.h3 .p,.cell.h3 .hol,.cell.h3 .s,.cell.h4 .p,.cell.h4 .hol,.cell.h4 .s{color:#fff}
-.cell.we{background:light-dark(#f8fafd,#0a1e3a)}
-.tbl tr.we td{background:light-dark(#f6f9fd,#0a1e3a)}
-.toast{background:#0b2545;color:#fff}
+.cell.we{background:light-dark(#fafbfc,#14171d)}.tbl tr.we td{background:light-dark(#fafbfc,#14171d)}
+.cell.today{box-shadow:inset 0 0 0 2.5px var(--pri)}
+.toast{background:#111827;color:#fff}
 @media(max-width:600px){
- header.top{background:light-dark(#0b3a75,#061a3a)}
- nav.tabs{background:var(--nav)}
- nav.tabs a[aria-current=page]{background:transparent;color:#fff}
- .fab{background:#fff;color:#0b3a75;border-color:var(--bg);box-shadow:0 6px 18px rgba(11,37,69,.3)}
- .hero{padding-bottom:56px}
- .pausepill{position:static;transform:none;margin-top:14px;width:100%;justify-content:center;background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
- .pausepill[hidden]{display:none}
- body{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+ nav.tabs{left:0;right:0;bottom:0;border-radius:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--card);box-shadow:0 -1px 0 var(--line),0 -8px 24px light-dark(rgba(16,24,40,.05),rgba(0,0,0,.3));justify-content:space-around}
+ nav.tabs a{flex:1;color:var(--mute);font-size:11px;padding:2px 0;min-height:52px}
+ nav.tabs a[aria-current=page]{background:transparent;color:var(--pri);box-shadow:none}
+ .fab,.pausepill{display:none!important}
+ #stampBtns{display:flex}
+ #stampBtns .btn{flex:1}
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+ .controls:not(:has(label:not([hidden]))){display:none}
+ .ringk{grid-column:1/-1}
+ #privacy{padding:10px 14px;font-size:12.5px;align-items:center}#privacy span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .controls{padding:14px 16px;gap:10px}.controls label{font-size:13px}
+ .tilemain .sub{font-size:14px}
 }
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -469,11 +484,11 @@ html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
   <div class="brand"><img id="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgNjQwIDI0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJ0blNvZnQiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0idGlsZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzZhYThmZiIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjMmY2ZmVkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTUzYTkyIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InNoZWVuIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9Ii4zMCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0ic2giIHg9Ii0yMCUiIHk9Ii0yMCUiIHdpZHRoPSIxNDAlIiBoZWlnaHQ9IjE0MCUiPjxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI2IiBzdGREZXZpYXRpb249IjEwIiBmbG9vZC1jb2xvcj0iIzBmMjI0NyIgZmxvb2Qtb3BhY2l0eT0iLjM1Ii8+PC9maWx0ZXI+PC9kZWZzPjxnIGZpbHRlcj0idXJsKCNzaCkiPjxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSIyMDAiIHJ4PSI0NiIgZmlsbD0idXJsKCN0aWxlKSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iLjIyIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIyMiIgeT0iMjIiIHdpZHRoPSI1OTYiIGhlaWdodD0iOTgiIHJ4PSI0NCIgZmlsbD0idXJsKCNzaGVlbikiLz48L2c+PHRleHQgeD0iNzgiIHk9IjE2MiIgZm9udC1mYW1pbHk9IidTZWdvZSBVSScsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNTAiIGZpbGw9IiNmZmZmZmYiIGxldHRlci1zcGFjaW5nPSItNiI+PHRzcGFuIGZvbnQtd2VpZ2h0PSI4MDAiPnRuPC90c3Bhbj48dHNwYW4gZm9udC13ZWlnaHQ9IjMwMCIgZmlsbD0iI2NmZTBmZiIgbGV0dGVyLXNwYWNpbmc9Ii00Ij5Tb2Z0PC90c3Bhbj48L3RleHQ+PGNpcmNsZSBjeD0iNTY2IiBjeT0iNTgiIHI9IjE1IiBmaWxsPSIjZmZiMDIwIiBzdHJva2U9IiMxNTNhOTIiIHN0cm9rZS13aWR0aD0iNCIvPjwvc3ZnPg==" alt="tnSoft" width="91" height="34"><span class="bsep" aria-hidden="true"></span>Stechuhr<span class="ver" id="ver" title="Versionsnummer"></span></div>
   <span class="pill" id="store" hidden>Gespeichert auf diesem Gerät</span>
   <nav class="tabs" aria-label="Bereiche">
-    <a href="#stempeln" data-v="stempeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span>Stempeln</span></a>
-    <a href="#kalender" data-v="kalender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Kalender</span></a>
+    <a href="#stempeln" data-v="stempeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span class="lg">Stempeln</span><span class="sm">Stechuhr</span></a>
+    <a href="#kalender" data-v="kalender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="lg">Kalender</span><span class="sm">Verlauf</span></a>
     <button type="button" class="fab" id="fab" data-act="start" aria-label="Einstempeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg><span>Kommen</span></button>
-    <a href="#auswertung" data-v="auswertung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Auswertung</span></a>
-    <a href="#einstellungen" data-v="einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="lg">Einstellungen</span><span class="sm">Optionen</span></a>
+    <a href="#auswertung" data-v="auswertung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lg">Auswertung</span><span class="sm">Stundenzettel</span></a>
+    <a href="#einstellungen" data-v="einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="lg">Einstellungen</span><span class="sm">Einstellungen</span></a>
   </nav>
 </div></header>
 
@@ -489,9 +504,9 @@ html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
       <div class="prog" aria-hidden="true"><i id="prog" style="width:0"></i></div>
       <div class="sub" id="progTxt" style="margin-top:8px"></div>
       <button type="button" class="pausepill" id="pausePill" data-act="pause" hidden></button>
+      <div class="btnrow" id="stampBtns"></div>
     </div>
     <div class="controls">
-      <div class="btnrow" id="stampBtns"></div>
       <label id="projL">Projekt / Tätigkeit <input id="proj" list="projList" placeholder="z. B. Kunde Müller, Buchhaltung" autocomplete="off"></label>
       <label id="noteL">Notiz <input id="note" placeholder="Optional, z. B. Angebot erstellt" autocomplete="off"></label>
     </div>
@@ -577,7 +592,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const days=(a,b)=>{const l=[];for(let d=a;d<=b;d=addD(d,1))l.push(d);return l};
 const parseDur=v=>{v=String(v||'').trim().replace(',','.');if(!v)return 0;const neg=v.startsWith('-');v=v.replace(/^[-+]/,'');let m;if(v.includes(':')){const[h,mi]=v.split(':');m=(+h||0)*60+(+mi||0)}else m=Math.round((+v||0)*60);return neg?-m:m};
 const fnum=n=>String(+n.toFixed(2)).replace('.',',');
-const APP_VERSION='2.6.0',APP_COPY='© 2026 Thomas Nagel',PDF_COPY='© 2026 tnSoft';
+const APP_VERSION='2.7.0',APP_COPY='© 2026 Thomas Nagel',PDF_COPY='© 2026 tnSoft';
 const eur=v=>{const s=(Math.round((v||0)*100)/100).toFixed(2).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+s[1]+' €'};
 /* Minijob: Verdienstgrenze je Monat (EUR) und gesetzlicher Mindestlohn je Jahr */
 const MINI={2022:520,2023:520,2024:538,2025:556,2026:603,2027:633},MINLOHN={2023:12,2024:12.41,2025:12.82,2026:13.90,2027:14.60};
@@ -757,7 +772,11 @@ function updateClock(){
   const w0=monday(today()),wk=summarize(days(w0,addD(w0,6)).map(d=>dayStats(d,t))),m0=today().slice(0,8)+'01',mo=summarize(days(m0,today()).map(d=>dayStats(d,t)));
   const bal=balanceThrough(addD(today(),-1))+(td.saldo??0);
   $('#todayKpis').innerHTML=[[hu(hm(td.net)),'Heute · Soll '+hm(td.soll)+' Std.'],[hu(hm(wk.ist)),'Woche · Soll '+hm(wk.sollAll)+' Std.'],[hu(hm(mo.ist)),'Monat '+MON[new Date().getMonth()]],[hu(`<span class="${cls(mo.saldo)}">${ui(sg(mo.saldo))}</span>`),'Saldo '+MON[new Date().getMonth()]],[hu(`<span class="${cls(bal)}">${ui(sg(bal))}</span>`),'Gleitzeitkonto inkl. heute']].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+  {const ms=monthSoll(t);if(ms>0){$('#todayKpis .kpi:nth-child(3)')?.remove();$('#todayKpis').insertAdjacentHTML('afterbegin',ringKpi(mo.ist/ms,hu(hm(mo.ist)),'Monat '+MON[new Date().getMonth()],'von '+hm(ms)+' Std. Soll',mo.ist>ms))}}
 }
+function ringKpi(p,val,lbl,sub,over){p=Math.max(0,Math.min(1,p||0));const r=30,c=2*Math.PI*r;
+  return `<div class="kpi ringk${over?' over':''}"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${r}" class="rb"/><circle cx="36" cy="36" r="${r}" class="rf" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}"/><text x="36" y="40" text-anchor="middle">${Math.round(p*100)}%</text></svg><div><span>${lbl}</span><b>${val}</b><small>${sub}</small></div></div>`}
+function monthSoll(t){const d=new Date(),m0=today().slice(0,8)+'01',mE=ymd(new Date(d.getFullYear(),d.getMonth()+1,0));return summarize(days(m0,mE).map(x=>dayStats(x,t))).sollAll}
 function updateClockMJ(e,t,td){
   const m0=today().slice(0,8)+'01',mo=summarize(days(m0,today()).map(d=>dayStats(d,t))),w0=monday(today()),wk=summarize(days(w0,addD(w0,6)).map(d=>dayStats(d,t)));
   const y=new Date().getFullYear(),lim=miniLimit(y),w=wage();
@@ -765,8 +784,7 @@ function updateClockMJ(e,t,td){
     $('#progTxt').textContent=rest>=0?`${MON[new Date().getMonth()]}: ${eur(mo.pay)} von ${eur(lim)} Minijob-Grenze · noch ${eur(rest)} (≈ ${hm(rest/w*60)} Std.)`:`${MON[new Date().getMonth()]}: ${eur(mo.pay)} – Minijob-Grenze von ${eur(lim)} um ${eur(-rest)} überschritten`}
   else{$('#prog').style.width='0';$('#progTxt').textContent='Tipp: Stundenlohn in den Einstellungen eintragen, dann siehst du Verdienst und Minijob-Grenze.'}
   const k=[[hu(hm(td.net)),'Heute'],[hu(hm(wk.ist)),'Woche'],[hu(hm(mo.ist)),'Monat '+MON[new Date().getMonth()]]];
-  if(w>0){const rest=lim-mo.pay;k.push([eur(mo.pay),'Verdienst '+MON[new Date().getMonth()]],[`<span class="${rest<0?'neg':''}">${ui(eur(rest))}</span>`,'Noch bis Minijob-Grenze'])}
-  $('#todayKpis').innerHTML=k.map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('')}
+  $('#todayKpis').innerHTML=(w>0?ringKpi(mo.pay/lim,eur(mo.pay),'Minijob-Budget '+MON[new Date().getMonth()],'von '+eur(lim)+' · noch '+eur(Math.max(0,lim-mo.pay)),mo.pay>lim):'')+k.map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('')}
 function renderStamp(){LASTSTATE='';LASTDATE='';updateClock();$('#privacy').innerHTML=privacyHtml();
   $('#modeChip').innerHTML=MJ()?`Minijob<small>· ohne feste Arbeitszeit</small>`:`Feste Arbeitszeit<small>· ${hm(S.settings.target.reduce((a,b)=>a+b,0))} Std./Woche</small>`;
   $('#projL').hidden=S.settings.showProj===false;$('#noteL').hidden=S.settings.showNote===false;
