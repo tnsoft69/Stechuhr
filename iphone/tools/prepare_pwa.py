@@ -34,12 +34,13 @@ rep('<meta name="viewport" content="width=device-width, initial-scale=1">',
 
 # 2) Schriften lokal + Home-Bildschirm-Angaben
 rep('<link rel="preconnect" href="https://fonts.googleapis.com">\n', "")
+rep('<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n', "")  # Manrope liegt in fonts/fonts.css
 rep('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n', "")
 rep('<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">',
     '<link href="fonts/fonts.css" rel="stylesheet">\n'
     '<link rel="manifest" href="manifest.webmanifest">\n'
-    '<meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">\n'
-    '<meta name="theme-color" content="#0a1422" media="(prefers-color-scheme: dark)">\n'
+    '<meta name="theme-color" content="#eef0ff" media="(prefers-color-scheme: light)">\n'
+    '<meta name="theme-color" content="#100f24" media="(prefers-color-scheme: dark)">\n'
     '<meta name="apple-mobile-web-app-capable" content="yes">\n'
     '<meta name="mobile-web-app-capable" content="yes">\n'
     '<meta name="apple-mobile-web-app-title" content="Stechuhr">\n'
