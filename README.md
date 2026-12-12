@@ -10,7 +10,7 @@ für Tag, Woche, Monat und Jahr, Export als CSV und PDF. Alle Daten bleiben auf 
 | Gerät | So geht's |
 |---|---|
 | Browser / iPhone | Web-App öffnen: **https://tnsoft69.github.io/Stechuhr/** – auf dem iPhone in Safari „Teilen → Zum Home-Bildschirm“ |
-| Android | `Stechuhr.apk` unter [Releases](../../releases/latest) herunterladen und antippen |
+| Android | **https://tnsoft69.github.io/Stechuhr/Stechuhr.apk** auf dem Handy öffnen, herunterladen und antippen (liegt auch unter [download/](download/)) |
 
 Details: [iphone/README.md](iphone/README.md) · [android/README.md](android/README.md)
 
@@ -19,14 +19,15 @@ Details: [iphone/README.md](iphone/README.md) · [android/README.md](android/REA
 - `index.html` – die komplette Web-App (eine Datei, Quelle für alle Varianten)
 - `iphone/` – PWA-Build: `python3 build.py` erzeugt `iphone/www/` (wird automatisch auf GitHub Pages veröffentlicht)
 - `android/` – WebView-Hülle, `./build.sh` erzeugt `Stechuhr.apk`
-- `.github/workflows/pages.yml` – veröffentlicht `iphone/www/` bei jedem Push auf `main`
+- `download/Stechuhr.apk` – fertige Android-App
+- `.github/workflows/pages.yml` – veröffentlicht `iphone/www/` und die APK bei jedem Push auf `main`
 
 ## Neue Version
 
 1. In `index.html` die Version `APP_VERSION` erhöhen.
 2. `python3 iphone/build.py` und `android/build.sh` ausführen.
 3. Änderungen committen und pushen → GitHub Pages aktualisiert sich von selbst.
-4. Neue APK als Release hochladen.
+4. Neue `Stechuhr.apk` nach `download/` kopieren und mit pushen (wird mit veröffentlicht).
 
 Der Android-Signaturschlüssel (`android/keystore/`) liegt bewusst **nicht** im Repository.
 

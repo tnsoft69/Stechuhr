@@ -2,7 +2,7 @@ name: Web-App auf GitHub Pages veröffentlichen
 on:
   push:
     branches: [main]
-    paths: ['iphone/www/**', '.github/workflows/pages.yml']
+    paths: ['iphone/www/**', 'download/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,8 +20,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Seite zusammenstellen (Web-App + APK-Download)
+        run: |
+          mkdir -p _site
+          cp -r iphone/www/. _site/
+          cp download/Stechuhr.apk _site/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: iphone/www
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
