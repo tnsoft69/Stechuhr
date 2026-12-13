@@ -458,6 +458,39 @@ body{font-feature-settings:"cv11" 1}.timer,.tunit,.kpi b,.tbl,.cell,.elist .tm,.
  .controls{padding:14px 16px;gap:10px}.controls label{font-size:13px}
  .tilemain .sub{font-size:14px}
 }
+/* v2.8 Dashboard „Analytics“ */
+#v-stempeln:not([hidden]){display:grid;gap:14px;max-width:1360px;margin:0 auto;padding:18px max(3vw,16px) 28px;grid-template-columns:minmax(0,1fr)}
+#v-stempeln>.hero,#v-stempeln .hero>.wrap,#v-stempeln>.wrap.pad,#v-stempeln .cols{display:contents}
+#v-stempeln .greet,#v-stempeln .tilemain,#v-stempeln .controls,#v-stempeln #privacy,#v-stempeln .kpis,#v-stempeln .panel{margin:0}
+#v-stempeln .greet{padding:0}
+#hint:empty{display:none}
+#v-stempeln .kpis{gap:12px}
+.panel{padding:16px 18px 10px}
+#v-stempeln .kpi{position:relative;overflow:hidden}
+#v-stempeln .kpi:not(.ringk)::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--pri)}
+#v-stempeln .kpi:nth-child(3)::before{background:#06b6d4}#v-stempeln .kpi:nth-child(4)::before{background:#16a34a}#v-stempeln .kpi:nth-child(5)::before{background:#f59e0b}
+#v-stempeln .greet h1::after{content:"  ·  Übersicht";color:var(--mute);font-weight:500}
+@media(min-width:901px){
+ #v-stempeln:not([hidden]){grid-template-columns:repeat(12,minmax(0,1fr))}
+ #v-stempeln .greet{grid-column:1/-1}
+ #v-stempeln .kpis{grid-column:1/-1;grid-row:2;grid-template-columns:minmax(0,1.6fr);grid-auto-columns:minmax(0,1fr);grid-auto-flow:column}
+ #v-stempeln .kpis .ringk{grid-column:auto}
+ #v-stempeln .tilemain{grid-column:1/6;grid-row:3/5;padding:22px!important}
+ #v-stempeln .timer{font-size:clamp(54px,5.4vw,88px)!important}
+ #v-stempeln .cols>.panel:last-child{grid-column:6/13;grid-row:3}
+ #v-stempeln .cols>.panel:first-child{grid-column:6/10;grid-row:4}
+ #v-stempeln .controls{grid-column:10/13;grid-row:4;align-content:start}
+ #v-stempeln #privacy{grid-column:1/-1;grid-row:5}
+ .wk-mini .bar{height:210px!important}
+ #stampBtns .btn{min-width:0!important;flex:1}
+}
+@media(max-width:900px){
+ #v-stempeln .kpis{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin:0 -16px!important;padding-inline:16px;scrollbar-width:none}
+ #v-stempeln .kpi{flex:0 0 46%;scroll-snap-align:start;min-height:96px!important}
+ #v-stempeln .kpi.ringk{flex:0 0 78%}
+ #v-stempeln .greet{order:0}#v-stempeln .kpis{order:1}#v-stempeln .tilemain{order:2}#v-stempeln .cols>.panel:last-child{order:3}#v-stempeln .cols>.panel:first-child{order:4}#v-stempeln .controls{order:5}#v-stempeln #privacy{order:6}
+ #v-stempeln .greet h1::after{content:""}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -574,7 +607,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const days=(a,b)=>{const l=[];for(let d=a;d<=b;d=addD(d,1))l.push(d);return l};
 const parseDur=v=>{v=String(v||'').trim().replace(',','.');if(!v)return 0;const neg=v.startsWith('-');v=v.replace(/^[-+]/,'');let m;if(v.includes(':')){const[h,mi]=v.split(':');m=(+h||0)*60+(+mi||0)}else m=Math.round((+v||0)*60);return neg?-m:m};
 const fnum=n=>String(+n.toFixed(2)).replace('.',',');
-const APP_VERSION='2.7.0',APP_COPY='© 2026 Thomas Nagel',PDF_COPY='© 2026 tnSoft';
+const APP_VERSION='2.8.0',APP_COPY='© 2026 Thomas Nagel',PDF_COPY='© 2026 tnSoft';
 const eur=v=>{const s=(Math.round((v||0)*100)/100).toFixed(2).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+s[1]+' €'};
 /* Minijob: Verdienstgrenze je Monat (EUR) und gesetzlicher Mindestlohn je Jahr */
 const MINI={2022:520,2023:520,2024:538,2025:556,2026:603,2027:633},MINLOHN={2023:12,2024:12.41,2025:12.82,2026:13.90,2027:14.60};
