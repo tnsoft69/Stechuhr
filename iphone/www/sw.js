@@ -1,5 +1,5 @@
-/* Stechuhr 3.1.0 – Offline-Cache. Wird bei jedem Build neu erzeugt. */
-const CACHE='stechuhr-3.1.0';
+/* Stechuhr 3.2.0 – Offline-Cache. Wird bei jedem Build neu erzeugt. */
+const CACHE='stechuhr-3.2.0';
 const FILES=["./", "fonts/fonts.css", "fonts/space-grotesk-latin-400-normal.woff2", "fonts/space-grotesk-latin-500-normal.woff2", "fonts/space-grotesk-latin-600-normal.woff2", "fonts/space-grotesk-latin-700-normal.woff2", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "lib/jspdf.plugin.autotable.min.js", "lib/jspdf.umd.min.js", "lib/pdf.min.js", "lib/pdf.worker.min.js", "lib/pdfjs-LICENSE.txt", "manifest.webmanifest", "index.html"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('stechuhr-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
