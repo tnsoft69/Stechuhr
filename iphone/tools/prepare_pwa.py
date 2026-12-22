@@ -35,11 +35,11 @@ rep('<meta name="viewport" content="width=device-width, initial-scale=1">',
 # 2) Schriften lokal + Home-Bildschirm-Angaben
 rep('<link rel="preconnect" href="https://fonts.googleapis.com">\n', "")
 rep('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n', "")
-rep('<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">',
+rep('<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">',
     '<link href="fonts/fonts.css" rel="stylesheet">\n'
     '<link rel="manifest" href="manifest.webmanifest">\n'
-    '<meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">\n'
-    '<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">\n'
+    '<meta name="theme-color" content="#eaf3ff" media="(prefers-color-scheme: light)">\n'
+    '<meta name="theme-color" content="#0f1826" media="(prefers-color-scheme: dark)">\n'
     '<meta name="apple-mobile-web-app-capable" content="yes">\n'
     '<meta name="mobile-web-app-capable" content="yes">\n'
     '<meta name="apple-mobile-web-app-title" content="Stechuhr">\n'
@@ -61,10 +61,10 @@ rep("</head>",
     "@media(display-mode:standalone){body{overscroll-behavior-y:none}}\n"
     "@media(max-width:600px){input,select,textarea{font-size:max(16px,1em)}}\n"
     ".iosave{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:90;"
-    "display:flex;gap:10px;align-items:center;background:#0f2c73;color:#fff;padding:10px 12px 10px 16px;border-radius:16px;"
-    "box-shadow:0 10px 30px rgba(4,12,26,.35);font:500 14px Inter,sans-serif;max-width:calc(100vw - 24px)}\n"
+    "display:flex;gap:10px;align-items:center;background:#0b57d6;color:#fff;padding:10px 12px 10px 16px;border-radius:16px;"
+    "box-shadow:0 10px 30px rgba(4,12,26,.35);font:500 14px 'Space Grotesk',sans-serif;max-width:calc(100vw - 24px)}\n"
     ".iosave span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n"
-    ".iosave button{font:600 14px Inter,sans-serif;border:0;border-radius:10px;padding:8px 12px;background:#fff;color:#0f2c73;flex:none}\n"
+    ".iosave button{font:600 14px 'Space Grotesk',sans-serif;border:0;border-radius:10px;padding:8px 12px;background:#fff;color:#0b57d6;flex:none}\n"
     ".iosave button.x{background:transparent;color:#fff;padding:8px 6px}\n"
     "</style>\n</head>")
 
