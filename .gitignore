@@ -8,3 +8,4 @@ android/out/
 *.apk
 *.zip
 !download/*.apk
+*.idsig
