@@ -498,6 +498,41 @@ body{font-feature-settings:"cv11" 1}.timer,.tunit,.kpi b,.tbl,.cell,.elist .tm,.
  #v-stempeln .greet{order:0}#v-stempeln .kpis{order:1}#v-stempeln .tilemain{order:2}#v-stempeln .cols>.panel:last-child{order:3}#v-stempeln .cols>.panel:first-child{order:4}#v-stempeln .controls{order:5}#v-stempeln #privacy{order:6}
  #v-stempeln .greet h1::after{content:""}
 }
+/* v2.9 Zwei Arbeitgeber, Handy-Stundenzettel, Urlaub, Projekte */
+.empbar{padding-top:14px}.empbar .segc{display:flex;max-width:560px}
+.empbar .segc button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px}
+.empbar .segc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.empbar .segc i{width:10px;height:10px;border-radius:50%;background:light-dark(#4f46e5,#8b85ff);flex:none}
+.empbar .segc [data-emp="2"] i{background:light-dark(#0f766e,#2dd4bf)}.empbar .segc [aria-pressed=true] i{background:currentColor}
+.empbar em{font:600 11.5px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--goSoft);color:var(--go);flex:none}
+body[data-emp="2"]{--pri:light-dark(#0f766e,#14877d);--sky:light-dark(#0f766e,#2dd4bf);--h1:light-dark(#dff3f0,#12332f);--h2:light-dark(#b0e0d9,#175049);--h3:light-dark(#6cc3b8,#1c7369);--h4:light-dark(#0f766e,#14877d)}
+body[data-emp="2"] .wk-mini .bar i{background:light-dark(#a5d9d2,#1c5a53)}body[data-emp="2"] .wk-mini .today .bar i{background:var(--pri)}
+.notefor{margin:0;padding:10px 14px;border-radius:12px;background:var(--soft);font-size:14px}
+.cell.h3,.cell.h3 .p,.cell.h3 .hol,.cell.h3 .s.pos,.cell.h3 .s.neg{color:light-dark(#15123f,#fff)}.cell.h4 .s.pos,.cell.h4 .s.neg{color:#fff}
+.hdot,.hollist{display:none}
+.rextra{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-bottom:14px}.rextra:empty{display:none}
+.rextra .panel{padding:16px 18px}.rextra h2{font-size:18px;margin-bottom:10px}.rextra .err{font-size:14px}
+.plain{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}.plain td{padding:7px 0;border-top:1px solid var(--line)}.plain tr:first-child td{border-top:0}.plain td+td{text-align:right;white-space:nowrap;padding-left:14px}.plain .sum td{font-weight:600;border-top:2px solid var(--ink)}
+.proj{list-style:none;margin:0;padding:0;display:grid;gap:11px}.proj li{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:4px 10px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums}.proj li>span{overflow-wrap:anywhere}
+.proj i{grid-column:1/3;grid-row:2;height:7px;border-radius:9px;background:var(--soft);overflow:hidden}.proj u{display:block;height:100%;border-radius:inherit;background:var(--pri)}.proj .none u{background:var(--mute)}.proj small{grid-column:3;grid-row:2;text-align:right;color:var(--mute);font-size:12.5px}
+#vacBox{margin-top:16px}.vac{padding:16px 18px!important;max-width:560px}.vac div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-bottom:10px}.vac span{font-size:14px;color:var(--mute)}
+.vac i{display:flex;height:9px;border-radius:9px;background:var(--soft);overflow:hidden}.vac u{background:var(--pri)}.vac s{background:color-mix(in srgb,var(--pri) 45%,transparent)}.vac .over u,.vac .over s{background:var(--red)}
+#hint{display:grid;gap:10px;margin-top:14px}#hint .notice{margin:0;box-shadow:var(--shadow)}#hint .notice p{flex:1 1 260px}#hint .btn{padding:0 14px;font-size:15px}
+.mrep{display:none}.wk-mini .sm{display:none}
+@media(max-width:900px){#v-stempeln .kpis{scroll-padding-inline:16px}}
+@media(max-width:600px){
+ #stampBtns .btn{padding:0 8px;font-size:16.5px;min-width:0!important}
+ .tg7{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
+ .wk-mini .lg{display:none}.wk-mini .sm{display:inline}
+ .hdot{display:block;width:7px;height:7px;border-radius:50%;background:var(--acc);position:absolute;top:9px;right:7px}
+ .hollist{display:block;margin:14px 0 0;font-size:14px;line-height:1.6}
+ .big-t{display:none}.mrep{display:block;font-variant-numeric:tabular-nums}
+ .mrep details{border-bottom:1px solid var(--line)}.mrep summary{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:44px;cursor:pointer;list-style:none;font-size:14.5px}.mrep summary::-webkit-details-marker{display:none}
+ .mrep .dt{color:var(--mute)}.mrep .dt b{color:var(--ink);display:inline-block;min-width:25px}.mrep .md{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrep .nt{display:grid;grid-template-columns:auto minmax(50px,auto);gap:8px;text-align:right;font-size:14.5px}.mrep .nt span{font-size:13px;align-self:center}
+ .mrep .leer summary{min-height:32px;opacity:.65}.mrep .lauf{color:light-dark(#b45309,#fbbf24)}
+ .mrep .dd2{padding:2px 0 14px 66px;font-size:14px}.mrep .dd2 p{margin:0 0 10px}.mrep .dd2 .btn{min-height:44px;font-size:15px}
+ .msum{display:flex;gap:12px;padding:12px 0 6px;font-weight:600;border-top:2px solid var(--ink);margin-top:-1px}.msum span:first-child{flex:1}
+ #repKpis{gap:8px}#repKpis .kpi{min-height:78px;padding:12px 14px}#repKpis .kpi b{font-size:21px}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>/* iPhone */
@@ -526,9 +561,10 @@ html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 </div></header>
 
 <main>
+<div class="wrap empbar" id="empBar" hidden><div class="segc" id="empSw" role="group" aria-label="Arbeitgeber wählen"></div></div>
 <section id="v-stempeln" class="view">
   <div class="band hero"><div class="wrap">
-    <div class="greet"><h1 id="greet">Guten Tag</h1></div>
+    <div class="greet"><h1 id="greet">Guten Tag</h1><div id="hint"></div></div>
     <div class="tilemain">
       <div class="tdate"><b id="tdate"></b><span id="tdateSub"></span><a class="mode" id="modeChip" href="#einstellungen" title="Arbeitsmodell ändern"></a></div>
       <div class="state"><span class="dot" id="dot"></span><span id="stateTxt">Nicht eingestempelt</span></div>
@@ -546,7 +582,6 @@ html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
   </div></div>
   <div class="wrap pad">
     <p class="privacy" id="privacy"></p>
-    <div id="hint"></div>
     <div class="kpis" id="todayKpis"></div>
     <div class="cols">
       <div class="panel"><div class="hrow"><h2>Heute</h2><button class="btn b-sec" id="addToday">+ Eintrag nachtragen</button></div><ul class="elist" id="todayList"></ul></div>
@@ -566,6 +601,7 @@ html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
     </div>
     <div id="calBody"></div>
     <div class="legend" id="legend"></div>
+    <div id="vacBox"></div>
   </div>
 </section>
 
@@ -582,6 +618,7 @@ html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
     </div>
     <div class="kpis" id="repKpis"></div>
     <div id="repChart"></div>
+    <div id="repExtra" class="rextra"></div>
     <div id="repTable"></div>
   </div>
 </section>
@@ -625,7 +662,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const days=(a,b)=>{const l=[];for(let d=a;d<=b;d=addD(d,1))l.push(d);return l};
 const parseDur=v=>{v=String(v||'').trim().replace(',','.');if(!v)return 0;const neg=v.startsWith('-');v=v.replace(/^[-+]/,'');let m;if(v.includes(':')){const[h,mi]=v.split(':');m=(+h||0)*60+(+mi||0)}else m=Math.round((+v||0)*60);return neg?-m:m};
 const fnum=n=>String(+n.toFixed(2)).replace('.',',');
-const APP_VERSION='2.8.0',APP_COPY='© 2026 Thomas Nagel',PDF_COPY='© 2026 tnSoft';
+const APP_VERSION='2.9.0',APP_COPY='© 2026 Thomas Nagel',PDF_COPY='© 2026 tnSoft';
 const eur=v=>{const s=(Math.round((v||0)*100)/100).toFixed(2).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+s[1]+' €'};
 /* Minijob: Verdienstgrenze je Monat (EUR) und gesetzlicher Mindestlohn je Jahr */
 const MINI={2022:520,2023:520,2024:538,2025:556,2026:603,2027:633},MINLOHN={2023:12,2024:12.41,2025:12.82,2026:13.90,2027:14.60};
@@ -654,10 +691,22 @@ function holidays(y){const st=S.settings.state,key=y+st;if(HC[key])return HC[key
 /* ===================== Datenmodell =====================
   Eintrag:     {id, start:ms, end:ms|null, breaks:[{s:ms,e:ms|null}], pauseMin, project, note, updatedAt}
   Abwesenheit: {id:'YYYY-MM-DD', date, type, half:boolean, note}
-  Einstellungen: siehe defaults()                                                      */
+  Einstellungen: siehe defaults()
+  Zwei Arbeitgeber: Einträge/Abwesenheiten von Arbeitgeber 2 tragen emp:'2' (Abwesenheits-id 'YYYY-MM-DD_2').
+  Dessen Einstellungen liegen in settings.emp2, gemeinsame (GLOBAL) immer auf oberster Ebene.
+  ALL/ROOT = alles, S = Ansicht des gewählten Arbeitgebers (CUR). Ältere Daten ohne emp gehören zu Arbeitgeber 1. */
 const ABS={urlaub:{l:'Urlaub',c:'#7c6cf0',credit:1},krank:{l:'Krankheit',c:'#e0566b',credit:1},fortbildung:{l:'Fortbildung / Dienstreise',c:'#1f9e90',credit:1},sonder:{l:'Sonderurlaub / bezahlt frei',c:'#8a94a6',credit:1},gleitzeit:{l:'Überstundenabbau',c:'#e0952a',credit:0}};
-const defaults=()=>({name:'',company:'',project:'',pnr:'',target:[480,480,480,480,480,0,0],state:'DE',trackStart:'',startBalance:0,autoBreak:false,overnight:'start',csvSep:';',signature:true,pdfLogo:true,mode:'fest',wage:0,miniLimit:0,showProj:true,showNote:true});
+const defaults=()=>({name:'',company:'',project:'',pnr:'',target:[480,480,480,480,480,0,0],state:'DE',trackStart:'',startBalance:0,autoBreak:false,overnight:'start',csvSep:';',signature:true,pdfLogo:true,mode:'fest',wage:0,miniLimit:0,showProj:true,showNote:true,multi:false,vacDays:0,vacCarry:0,vacCarryY:0,backupDays:30,pdfProj:true});
 const S={entries:new Map(),absences:new Map(),settings:defaults(),synced:false};
+const ALL={entries:new Map(),absences:new Map()},GLOBAL=['name','csvSep','signature','showProj','showNote','multi','backupDays','pdfProj'],EMP_KEY='stechuhr.emp';
+let IDX=null,BAL={},EFF=null,ROOT=defaults(),CUR='1';try{if(localStorage.getItem(EMP_KEY)==='2')CUR='2'}catch{}
+const empOf=x=>x.emp==='2'?'2':'1',empSet=id=>{if(id==='1')return{...defaults(),...ROOT};const g={};GLOBAL.forEach(k=>g[k]=ROOT[k]);return{...defaults(),...(ROOT.emp2||{}),...g}};
+const empName=id=>empSet(id).company||'Arbeitgeber '+id,MULTI=()=>!!ROOT.multi;
+function setView(){if(!MULTI())CUR='1';S.settings=empSet(CUR);
+  S.entries=new Map([...ALL.entries].filter(([,e])=>empOf(e)===CUR));S.absences=new Map([...ALL.absences.values()].filter(a=>empOf(a)===CUR).map(a=>[a.date||a.id.slice(0,10),a]));IDX=null;BAL={};EFF=null}
+/* Berechnung kurz aus Sicht des anderen Arbeitgebers ausführen */
+function withEmp(id,fn){if(id===CUR)return fn();const c=CUR;CUR=id;setView();try{return fn()}finally{CUR=c;setView()}}
+function switchEmp(id){if(id===CUR||!MULTI())return;CUR=id;try{localStorage.setItem(EMP_KEY,id)}catch{}setView();$('#proj').value='';$('#note').value='';changed();if(VIEW==='einstellungen')renderSet()}
 
 /* ===================== Datenschicht =====================
   Repo ist die einzige Stelle, die Daten verändert. Die Oberfläche ruft nur Repo-Methoden auf.
@@ -668,28 +717,31 @@ const S={entries:new Map(),absences:new Map(),settings:defaults(),synced:false};
 const LS_KEY='stechuhr.v1';
 const Local={
   read(){try{return JSON.parse(localStorage.getItem(LS_KEY)||'null')}catch{return null}},
-  write(){try{localStorage.setItem(LS_KEY,JSON.stringify({v:1,synced:S.synced,settings:S.settings,entries:[...S.entries.values()],absences:[...S.absences.values()]}))}catch{}}
+  write(){try{localStorage.setItem(LS_KEY,JSON.stringify({v:1,synced:S.synced,settings:ROOT,entries:[...ALL.entries.values()],absences:[...ALL.absences.values()]}))}catch{}}
 };
 const Repo={
   remote:null,
   boot(){const d=Local.read();if(!d)return;this.apply(d,false);S.synced=!!d.synced},
   apply(d,save=true){
-    if(d.entries)S.entries=new Map(d.entries.filter(e=>e&&e.id&&Number.isFinite(e.start)).map(e=>[e.id,e]));
-    if(d.absences)S.absences=new Map(d.absences.filter(a=>a&&a.id).map(a=>[a.id,a]));
-    if(d.settings)S.settings={...defaults(),...d.settings};
-    if(save)Local.write();changed()},
-  putEntry(e){e={...e,updatedAt:Date.now()};S.entries.set(e.id,e);this._done();this.remote?.put('entries',e.id,e)},
-  delEntry(id){S.entries.delete(id);this._done();this.remote?.del('entries',id)},
-  putAbsence(a){S.absences.set(a.id,a);this._done();this.remote?.put('absences',a.id,a)},
-  delAbsence(id){S.absences.delete(id);this._done();this.remote?.del('absences',id)},
-  putSettings(s){S.settings=s;this._done();this.remote?.putSettings(s)},
+    if(d.entries)ALL.entries=new Map(d.entries.filter(e=>e&&e.id&&Number.isFinite(e.start)).map(e=>[e.id,e]));
+    if(d.absences)ALL.absences=new Map(d.absences.filter(a=>a&&a.id).map(a=>[a.id,a]));
+    if(d.settings)ROOT={...defaults(),...d.settings};
+    setView();if(save)Local.write();changed()},
+  putEntry(e){e={...e,updatedAt:Date.now()};ALL.entries.set(e.id,e);this._done();this.remote?.put('entries',e.id,e)},
+  delEntry(id){ALL.entries.delete(id);this._done();this.remote?.del('entries',id)},
+  putAbsence(a){a={...a,id:a.date+(CUR==='2'?'_2':'')};if(CUR==='2')a.emp='2';else delete a.emp;ALL.absences.set(a.id,a);this._done();this.remote?.put('absences',a.id,a)},
+  delAbsence(date){const id=S.absences.get(date)?.id;if(!id)return;ALL.absences.delete(id);this._done();this.remote?.del('absences',id)},
+  putSettings(s,id=CUR){
+    if(id==='1')ROOT={...s,emp2:ROOT.emp2||null};
+    else{const own={...s};GLOBAL.forEach(k=>{ROOT={...ROOT,[k]:s[k]};delete own[k]});delete own.emp2;ROOT={...ROOT,emp2:own}}
+    this._done();this.remote?.putSettings(ROOT)},
   replaceAll(d){
-    const oldE=[...S.entries.keys()],oldA=[...S.absences.keys()];
-    this.apply({entries:d.entries||[],absences:d.absences||[],settings:d.settings||S.settings});
-    if(this.remote){oldE.filter(id=>!S.entries.has(id)).forEach(id=>this.remote.del('entries',id));oldA.filter(id=>!S.absences.has(id)).forEach(id=>this.remote.del('absences',id));
-      S.entries.forEach(e=>this.remote.put('entries',e.id,e));S.absences.forEach(a=>this.remote.put('absences',a.id,a));this.remote.putSettings(S.settings)}},
-  exportAll(){return{app:'Stechuhr',v:1,exportedAt:new Date().toISOString(),settings:S.settings,entries:[...S.entries.values()],absences:[...S.absences.values()]}},
-  _done(){Local.write();changed()}
+    const oldE=[...ALL.entries.keys()],oldA=[...ALL.absences.keys()];
+    this.apply({entries:d.entries||[],absences:d.absences||[],settings:d.settings||ROOT});
+    if(this.remote){oldE.filter(id=>!ALL.entries.has(id)).forEach(id=>this.remote.del('entries',id));oldA.filter(id=>!ALL.absences.has(id)).forEach(id=>this.remote.del('absences',id));
+      ALL.entries.forEach(e=>this.remote.put('entries',e.id,e));ALL.absences.forEach(a=>this.remote.put('absences',a.id,a));this.remote.putSettings(ROOT)}},
+  exportAll(){return{app:'Stechuhr',v:1,exportedAt:new Date().toISOString(),settings:ROOT,entries:[...ALL.entries.values()],absences:[...ALL.absences.values()]}},
+  _done(){setView();Local.write();changed()}
 };
 
 /* Claude-Konto als Remote-Speicher (nur wenn die App als Claude-Artifact läuft) */
@@ -711,11 +763,11 @@ async function connectCloud(){
     const ce=es.docs.map(d=>({...d.data(),id:d.id})),ca=as.docs.map(d=>({...d.data(),id:d.id}));
     if(!S.synced){ // erster Kontakt auf diesem Gerät: lokale Daten ins Konto übernehmen
       const he=new Set(ce.map(e=>e.id)),ha=new Set(ca.map(a=>a.id));
-      S.entries.forEach(e=>{if(!he.has(e.id)){remote.put('entries',e.id,e);ce.push(e)}});
-      S.absences.forEach(a=>{if(!ha.has(a.id)){remote.put('absences',a.id,a);ca.push(a)}});
-      if(!pr.exists)remote.putSettings(S.settings)}
+      ALL.entries.forEach(e=>{if(!he.has(e.id)){remote.put('entries',e.id,e);ce.push(e)}});
+      ALL.absences.forEach(a=>{if(!ha.has(a.id)){remote.put('absences',a.id,a);ca.push(a)}});
+      if(!pr.exists)remote.putSettings(ROOT)}
     S.synced=true;Repo.remote=remote;
-    Repo.apply({entries:ce,absences:ca,settings:pr.exists&&pr.data().settings?pr.data().settings:S.settings});
+    Repo.apply({entries:ce,absences:ca,settings:pr.exists&&pr.data().settings?pr.data().settings:ROOT});
     clearTimeout(slow);setStore('cloud');
     col.entries.onSnapshot(s=>Repo.apply({entries:s.docs.map(d=>({...d.data(),id:d.id}))}),e=>console.warn(e));
     col.absences.onSnapshot(s=>Repo.apply({absences:s.docs.map(d=>({...d.data(),id:d.id}))}),e=>console.warn(e));
@@ -733,12 +785,12 @@ const sumI=(l,a=-Infinity,b=Infinity)=>l.reduce((s,[x,y])=>s+Math.max(0,Math.min
 const entryNet=(e,t)=>Math.max(0,sumI(segs(e,t).work)/6e4-(e.pauseMin||0));
 const entryBrk=(e,t)=>sumI(segs(e,t).brk)/6e4+(e.pauseMin||0);
 const startDay=e=>ymd(new Date(e.start));
-let IDX=null,BAL={},EFF=null;
+
 function index(){if(IDX)return IDX;const m={},split=S.settings.overnight==='split',t=Date.now();
   for(const e of S.entries.values()){let d=startDay(e);(m[d]||=[]).push(e);
     if(split){const end=e.end??t;for(let i=0;i<31;i++){d=addD(d,1);if(dayMs(d)>=end)break;(m[d]||=[]).push(e)}}}
   for(const k in m)m[k].sort((a,b)=>a.start-b.start);return IDX=m}
-function effStart(){if(EFF)return EFF;let m=S.settings.trackStart||'';if(!m){for(const e of S.entries.values()){const d=startDay(e);if(!m||d<m)m=d}for(const a of S.absences.values())if(!m||a.id<m)m=a.id}return EFF=m||today()}
+function effStart(){if(EFF)return EFF;let m=S.settings.trackStart||'';if(!m){for(const e of S.entries.values()){const d=startDay(e);if(!m||d<m)m=d}for(const a of S.absences.keys())if(!m||a<m)m=a}return EFF=m||today()}
 function dayStats(d,t=Date.now()){
   const es=index()[d]||[],split=S.settings.overnight==='split',a=dayMs(d),b=dayMs(addD(d,1));
   let net=0,brk=0,first=null,last=null,running=false;
@@ -751,7 +803,7 @@ function dayStats(d,t=Date.now()){
   if(S.settings.autoBreak)for(const[lim,req]of[[360,30],[540,45]])if(net>lim&&brk+auto<req){const x=Math.min(req-brk-auto,net-lim);auto+=x;net-=x}
   const hol=holidays(+d.slice(0,4))[d]||null,ab=S.absences.get(d)||null,T=ab&&ABS[ab.type];
   const target=MJ()||hol?0:(S.settings.target[wdi(d)]||0),soll=T&&T.credit?target*(ab.half?.5:0):target;
-  const counts=!MJ()&&d<=today()&&d>=effStart();
+  const counts=!MJ()&&d<=today()&&d>=effStart()&&!running&&(d<today()||net>0||!!ab||soll===0);
   return{d,es,net,brk:brk+auto,auto,first,last,running,hol,ab,target,soll,counts,saldo:counts?net-soll:null}}
 function balanceThrough(d){if(BAL[d]!=null)return BAL[d];let s=S.settings.startBalance||0;const e=d<today()?d:today();
   for(let x=effStart();x<=e;x=addD(x,1)){const st=dayStats(x);if(st.saldo!=null)s+=st.saldo}return BAL[d]=s}
@@ -760,16 +812,28 @@ function summarize(list){const r={soll:0,sollAll:0,ist:0,brk:0,saldo:0,work:0,ur
     if(s.hol&&S.settings.target[wdi(s.d)]>0)r.hol++;
     if(s.ab){const f=s.ab.half?.5:1;if(s.ab.type==='urlaub')r.url+=f;else if(s.ab.type==='krank')r.krank+=f;else r.other+=f}}
   r.pay=r.ist/60*wage();return r}
+/* Urlaubskonto eines Jahres (nur wenn ein Anspruch eingetragen ist) */
+function vacation(y){const s=S.settings,all=(+s.vacDays||0)+(+s.vacCarryY===y?+s.vacCarry||0:0);if(!(+s.vacDays>0))return null;let taken=0,plan=0;
+  for(const[d,a]of S.absences){if(a.type!=='urlaub'||+d.slice(0,4)!==y)continue;if(!MJ()&&(!(s.target[wdi(d)]>0)||holidays(y)[d]))continue;const f=a.half?.5:1;if(d<=today())taken+=f;else plan+=f}
+  return{y,all,taken,plan,rest:all-taken-plan}}
+/* Nettostunden je Projekt; Einträge zählen zum Tag ihres Beginns */
+function projects(r){const m=new Map(),t=Date.now();let sum=0;for(const e of S.entries.values()){const d=startDay(e);if(d<r.from||d>r.to)continue;const n=entryNet(e,t),k=(e.project||'').trim();m.set(k,(m.get(k)||0)+n);sum+=n}
+  const l=[...m].map(([k,v])=>({k:k||'Ohne Projekt',none:!k,v})).sort((a,b)=>a.none-b.none||b.v-a.v),diff=r.sum.ist-sum;
+  return{l,sum,named:l.some(x=>!x.none),diff:Math.abs(diff)>=1?diff:0}}
+const DIFFL=()=>S.settings.overnight==='split'?'Tageswechsel / Pausenabzug':'Gesetzlicher Pausenabzug';
 const active=()=>{for(const e of S.entries.values())if(e.end==null)return e;return null};
+const anyActive=()=>{for(const e of ALL.entries.values())if(e.end==null)return e;return null};
 const openBreak=e=>e&&(e.breaks||[]).find(b=>b.e==null);
 
 /* ===================== Rendering-Steuerung ===================== */
 let VIEW='stempeln',PEND=false;
 function changed(){IDX=null;BAL={};EFF=null;if(PEND)return;PEND=true;requestAnimationFrame(()=>{PEND=false;renderView()});setTimeout(()=>{if(PEND){PEND=false;renderView()}},300)}
-function renderView(){updateProjects();updateFab();if(VIEW==='stempeln')renderStamp();else if(VIEW==='kalender')renderCal();else if(VIEW==='auswertung')renderRep();else if(VIEW==='einstellungen'&&!$('#setBody').contains(document.activeElement))renderSet()}
+function updateEmp(){document.body.dataset.emp=CUR;$('#empBar').hidden=!MULTI();if(!MULTI())return;const run=anyActive(),sw=$('#empSw');
+  const t=['1','2'].map(id=>`<button type="button" data-emp="${id}" aria-pressed="${id===CUR}"><i></i><span>${esc(empName(id))}</span>${run&&empOf(run)===id?'<em>läuft</em>':''}</button>`).join('');if(sw._t!==t){sw._t=t;sw.innerHTML=t}} /* nur bei Änderung neu zeichnen, damit kein Antippen verloren geht */
+function renderView(){updateEmp();updateProjects();updateFab();if(VIEW==='stempeln')renderStamp();else if(VIEW==='kalender')renderCal();else if(VIEW==='auswertung')renderRep();else if(VIEW==='einstellungen'&&!$('#setBody').contains(document.activeElement))renderSet()}
 function route(){const h=location.hash.slice(1);VIEW=['stempeln','kalender','auswertung','einstellungen'].includes(h)?h:'stempeln';
   $$('.view').forEach(v=>v.hidden=v.id!=='v-'+VIEW);$$('nav.tabs a').forEach(a=>a.dataset.v===VIEW?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(VIEW==='einstellungen')renderSet();else renderView()}
+  if(VIEW==='einstellungen'){updateEmp();renderSet()}else renderView()}
 function updateProjects(){const set=new Set();S.entries.forEach(e=>e.project&&set.add(e.project));$('#projList').innerHTML=[...set].sort().map(p=>`<option value="${esc(p)}">`).join('')}
 
 /* ===================== Stempeluhr ===================== */
@@ -804,7 +868,7 @@ function updateClock(){
   // Kennzahlen
   const w0=monday(today()),wk=summarize(days(w0,addD(w0,6)).map(d=>dayStats(d,t))),m0=today().slice(0,8)+'01',mo=summarize(days(m0,today()).map(d=>dayStats(d,t)));
   const bal=balanceThrough(addD(today(),-1))+(td.saldo??0);
-  $('#todayKpis').innerHTML=[[hu(hm(td.net)),'Heute · Soll '+hm(td.soll)+' Std.'],[hu(hm(wk.ist)),'Woche · Soll '+hm(wk.sollAll)+' Std.'],[hu(hm(mo.ist)),'Monat '+MON[new Date().getMonth()]],[hu(`<span class="${cls(mo.saldo)}">${ui(sg(mo.saldo))}</span>`),'Saldo '+MON[new Date().getMonth()]],[hu(`<span class="${cls(bal)}">${ui(sg(bal))}</span>`),'Gleitzeitkonto inkl. heute']].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('#todayKpis').innerHTML=[[hu(hm(td.net)),'Heute · Soll '+hm(td.soll)+' Std.'],[hu(hm(wk.ist)),'Woche · Soll '+hm(wk.sollAll)+' Std.'],[hu(hm(mo.ist)),'Monat '+MON[new Date().getMonth()]],[hu(`<span class="${cls(mo.saldo)}">${ui(sg(mo.saldo))}</span>`),'Saldo '+MON[new Date().getMonth()]+(td.counts?'':' bis gestern')],[hu(`<span class="${cls(bal)}">${ui(sg(bal))}</span>`),'Gleitzeitkonto '+(td.counts?'inkl. heute':'bis gestern')]].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
   {const ms=monthSoll(t);if(ms>0){$('#todayKpis .kpi:nth-child(3)')?.remove();$('#todayKpis').insertAdjacentHTML('afterbegin',ringKpi(mo.ist/ms,hu(hm(mo.ist)),'Monat '+MON[new Date().getMonth()],'von '+hm(ms)+' Std. Soll',mo.ist>ms))}}
 }
 function ringKpi(p,val,lbl,sub,over){p=Math.max(0,Math.min(1,p||0));const r=30,c=2*Math.PI*r;
@@ -825,10 +889,10 @@ function renderStamp(){LASTSTATE='';LASTDATE='';updateClock();$('#privacy').inne
   $('#todayList').innerHTML=td.es.length?td.es.map(entryLi).join(''):`<p class="empty">Noch keine Einträge für heute.${td.ab?' Abwesenheit: '+esc(ABS[td.ab.type].l)+'.':''}</p>`;
   const w0=monday(today());$('#wkTitle').textContent=`Diese Woche · KW ${isoWeek(today())}`;
   const ds=days(w0,addD(w0,6)).map(d=>dayStats(d)),mx=Math.max(600,...ds.map(s=>Math.max(s.net,s.target)));
-  $('#wkMini').innerHTML=ds.map(s=>{const T=s.ab&&ABS[s.ab.type];return `<button data-day="${s.d}" class="${s.d===today()?'today':''}" aria-label="${esc(longDate(s.d))}"><span class="v ${s.saldo!=null&&s.net>0?cls(s.saldo):''}" ${T?`style="color:${T.c}"`:''}>${T?esc(T.l.split(' ')[0]):s.hol?'Feiertag':s.net>0?hm(s.net):'–'}</span><span class="bar">${T?`<i style="--h:100%;background:color-mix(in srgb,${T.c} 30%,transparent)"></i>`:`<i style="--h:${s.net/mx*100}%"></i>`}${s.soll>0?`<u style="--s:${s.soll/mx*100}%"></u>`:''}</span><span class="d">${WDS[wdi(s.d)]}</span></button>`}).join('');
-  const none=!S.entries.size&&!S.absences.size,demo=[...S.entries.values()].some(e=>e.demo);
-  $('#hint').innerHTML=none?`<div class="notice"><p><b>Willkommen!</b> Stempel einfach ein, wenn du anfängst. Möchtest du Kalender und Auswertungen vorher ausprobieren? Lade Beispieldaten der letzten Wochen – sie lassen sich mit einem Klick wieder entfernen.</p><button class="btn b-pri" data-act="demo">Beispieldaten laden</button></div>`:
-    demo?`<div class="notice"><p>Es sind <b>Beispieldaten</b> geladen. Entferne sie, bevor du richtig startest – deine eigenen Einträge bleiben erhalten.</p><button class="btn b-sec" data-act="undemo">Beispieldaten entfernen</button></div>`:'';
+  $('#wkMini').innerHTML=ds.map(s=>{const T=s.ab&&ABS[s.ab.type];return `<button data-day="${s.d}" class="${s.d===today()?'today':''}" aria-label="${esc(longDate(s.d))}"><span class="v ${s.saldo!=null&&s.net>0?cls(s.saldo):''}" ${T?`style="color:${T.c}"`:''}>${T?esc(T.l.split(' ')[0]):s.hol?'<span class="lg">Feiertag</span><span class="sm">frei</span>':s.net>0?hm(s.net):'–'}</span><span class="bar">${T?`<i style="--h:100%;background:color-mix(in srgb,${T.c} 30%,transparent)"></i>`:`<i style="--h:${s.net/mx*100}%"></i>`}${s.soll>0?`<u style="--s:${s.soll/mx*100}%"></u>`:''}</span><span class="d">${WDS[wdi(s.d)]}</span></button>`}).join('');
+  const none=!ALL.entries.size&&!ALL.absences.size,demo=[...S.entries.values()].some(e=>e.demo);
+  $('#hint').innerHTML=otherHint()+backupHint()+(none?`<div class="notice"><p><b>Willkommen!</b> Stempel einfach ein, wenn du anfängst. Möchtest du Kalender und Auswertungen vorher ausprobieren? Lade Beispieldaten der letzten Wochen – sie lassen sich mit einem Klick wieder entfernen.</p><button class="btn b-pri" data-act="demo">Beispieldaten laden</button></div>`:
+    demo?`<div class="notice"><p>Es sind <b>Beispieldaten</b> geladen. Entferne sie, bevor du richtig startest – deine eigenen Einträge bleiben erhalten.</p><button class="btn b-sec" data-act="undemo">Beispieldaten entfernen</button></div>`:'');
 }
 function entryLi(e){const t=Date.now(),od=e.end&&ymd(new Date(e.end))!==startDay(e);
   return `<li><div class="tm">${clock(e.start)} – ${e.end?clock(e.end)+(od?' <small class="hint">+1 Tag</small>':''):'<span style="color:var(--acc)">läuft</span>'}</div>
@@ -836,17 +900,52 @@ function entryLi(e){const t=Date.now(),od=e.end&&ymd(new Date(e.end))!==startDay
   <div class="mt">Netto <b style="color:var(--ink)">${hm(entryNet(e,t))}</b> · Pause ${hm(entryBrk(e,t))}${(e.breaks||[]).length?' ('+e.breaks.map(b=>clock(b.s)+'–'+(b.e?clock(b.e):'…')).join(', ')+')':''}</div>
   ${e.project||e.note?`<div class="nt">${e.project?`<b>${esc(e.project)}</b>`:''}${e.project&&e.note?' · ':''}${esc(e.note)}</div>`:''}</li>`}
 function stamp(act){const t=Date.now(),e=active()&&structuredClone(active());
-  if(act==='start'&&!e){Repo.putEntry({id:uid(),start:t,end:null,breaks:[],pauseMin:0,project:$('#proj').value.trim(),note:$('#note').value.trim()});toast('Eingestempelt um '+clock(t))}
+  if(act==='start'&&!e){const o=anyActive();if(o)return switchRunDialog(o);
+    Repo.putEntry({id:uid(),...(CUR==='2'?{emp:'2'}:{}),start:t,end:null,breaks:[],pauseMin:0,project:$('#proj').value.trim(),note:$('#note').value.trim()});toast('Eingestempelt um '+clock(t))}
   else if(act==='pause'&&e&&!openBreak(e)){e.breaks.push({s:t,e:null});Repo.putEntry(e)}
   else if(act==='resume'&&e){const b=openBreak(e);if(b)b.e=t;Repo.putEntry(e)}
   else if(act==='stop'&&e){const b=openBreak(e);if(b)b.e=t;e.end=t;e.project=$('#proj').value.trim();e.note=$('#note').value.trim();$('#note').value='';if(t-e.start<60000){Repo.delEntry(e.id);toast('Eintrag unter 1 Minute – nicht gespeichert');return}Repo.putEntry(e);toast(`Ausgestempelt · Netto ${hm(entryNet(e))}`)}}
+/* Läuft beim anderen Arbeitgeber noch eine Zeit? Dann erst dort ausstempeln. */
+function switchRunDialog(o){const n=empName(empOf(o));openModal(`<div class="mh"><h2 tabindex="-1">Bei ${esc(n)} läuft noch die Zeit</h2><button class="ibtn" data-close aria-label="Schließen">✕</button></div>
+  <p>Du bist dort seit ${clock(o.start)} Uhr${startDay(o)!==today()?' ('+dm(startDay(o))+')':''} eingestempelt. Soll ich dich dort ausstempeln und hier bei <b>${esc(empName(CUR))}</b> einstempeln?</p>
+  <div class="actions"><button class="btn b-sec" data-close>Abbrechen</button><button class="btn b-pri" id="swGo">Dort aus- und hier einstempeln</button></div>`,
+  b=>{$('#swGo',b).onclick=()=>{const c=anyActive();if(c){const t=Date.now(),x=structuredClone(c),k=openBreak(x);if(k)k.e=t;x.end=t;if(t-x.start<6e4)Repo.delEntry(x.id);else Repo.putEntry(x)}closeModal();stamp('start')}})}
+/* Vergessenes Ausstempeln: nach 12 Stunden nachfragen */
+const FORGOT=12*36e5,SNOOZE_KEY='stechuhr.laeuftNoch';
+function checkForgotten(){const e=anyActive(),t=Date.now();if(!e||t-e.start<FORGOT||!$('#modal').hidden||document.hidden)return;
+  try{const s=JSON.parse(localStorage.getItem(SNOOZE_KEY)||'null');if(s&&s.id===e.id&&t<s.until)return}catch{}
+  forgottenDialog(e)}
+function suggestEnd(e){const b=openBreak(e);if(b&&b.s>e.start)return b.s;
+  const l=[...ALL.entries.values()].filter(x=>x.end&&empOf(x)===empOf(e)&&x.end-x.start>36e5).sort((x,y)=>y.start-x.start).slice(0,10).map(x=>x.end-x.start).sort((x,y)=>x-y);
+  return Math.min(Date.now(),Math.round((e.start+(l.length?l[l.length>>1]:8.5*36e5))/3e5)*3e5)}
+function forgottenDialog(e){const end=suggestEnd(e),d=startDay(e);
+  openModal(`<div class="mh"><h2 tabindex="-1">Ausstempeln vergessen?</h2><button class="ibtn" data-snooze aria-label="Schließen">✕</button></div>
+  <p>Du bist seit <b>${esc(longDate(d))}, ${clock(e.start)} Uhr</b>${MULTI()?` bei <b>${esc(empName(empOf(e)))}</b>`:''} eingestempelt, also seit ${hm((Date.now()-e.start)/6e4)} Stunden. Wann war wirklich Schluss?</p>
+  <form id="ff" novalidate><div class="fg"><label>Datum<input type="date" name="d" value="${ymd(new Date(end))}" min="${d}" max="${today()}"></label><label>Ende<input type="time" name="t" value="${clock(end)}"></label></div>
+  <p class="hint" style="margin:0">Der Vorschlag richtet sich nach deinen letzten Einträgen. Du kannst ihn ändern.</p><p class="err" id="fErr" role="alert"></p>
+  <div class="actions"><button type="button" class="btn b-sec" data-snooze>Läuft wirklich noch</button><button type="submit" class="btn b-pri">Mit dieser Zeit ausstempeln</button></div></form>`,
+  b=>{b.querySelectorAll('[data-snooze]').forEach(x=>x.onclick=()=>{try{localStorage.setItem(SNOOZE_KEY,JSON.stringify({id:e.id,until:Date.now()+4*36e5}))}catch{}closeModal()});
+    $('#ff',b).onsubmit=ev=>{ev.preventDefault();const f=ev.target,c=ALL.entries.get(e.id);if(!c||c.end!=null)return closeModal();if(!f.d.value||!f.t.value){$('#fErr').textContent='Bitte Datum und Uhrzeit angeben.';return}
+      const[hh,mm]=f.t.value.split(':').map(Number),x=parse(f.d.value);x.setHours(hh,mm,0,0);const z=x.getTime();
+      if(z<=c.start){$('#fErr').textContent='Das Ende muss nach dem Beginn liegen.';return}if(z>Date.now()){$('#fErr').textContent='Das Ende darf nicht in der Zukunft liegen.';return}if(z-c.start>864e5){$('#fErr').textContent='Ein Eintrag darf höchstens 24 Stunden umfassen.';return}
+      const n=structuredClone(c);n.end=z;n.breaks=(n.breaks||[]).filter(k=>k.s<z).map(k=>({s:k.s,e:Math.min(k.e??z,z)}));Repo.putEntry(n);closeModal();toast(`Ausgestempelt um ${clock(z)} · Netto ${hm(entryNet(n))}`)}})}
+/* Sicherung: Zeitpunkt merken und auf der Startseite erinnern (nur bei lokaler Speicherung) */
+const BK_KEY='stechuhr.sicherung';
+const bkGet=()=>{try{return JSON.parse(localStorage.getItem(BK_KEY)||'{}')||{}}catch{return{}}},bkSet=o=>{try{localStorage.setItem(BK_KEY,JSON.stringify({...bkGet(),...o}))}catch{}};
+function markBackup(){bkSet({t:Date.now(),later:0});if(VIEW==='einstellungen')renderSet();else renderView()}
+window.stechuhrSaved=n=>{if(/\.json$/i.test(n))markBackup()};
+async function doBackup(){if(await saveFile(`Stechuhr_Sicherung_${today()}.json`,JSON.stringify(Repo.exportAll(),null,1))===true)markBackup()}
+function backupHint(){const n=+ROOT.backupDays||0;if(!n||S.store==='cloud'||S.store==='sync')return'';const own=[...ALL.entries.values()].filter(e=>!e.demo);if(own.length<3)return'';
+  const b=bkGet(),t=Date.now(),first=Math.min(...own.map(e=>e.start));if(b.later>t)return'';if(b.t?t-b.t<n*864e5:t-first<7*864e5)return'';
+  return `<div class="notice"><p><b>Zeit für eine Sicherung.</b> ${b.t?'Deine letzte Sicherung ist vom '+shortDate(ymd(new Date(b.t)))+'.':'Du hast noch keine Sicherung angelegt.'} Deine Zeiten liegen nur auf diesem Gerät.</p><div class="btnrow"><button class="btn b-sec" data-act="bklater">In 7 Tagen erinnern</button><button class="btn b-pri" data-act="backup">Jetzt sichern</button></div></div>`}
+function otherHint(){const o=anyActive();if(!o||empOf(o)===CUR)return'';return `<div class="notice"><p>Bei <b>${esc(empName(empOf(o)))}</b> läuft gerade die Zeit, seit ${clock(o.start)} Uhr.</p><button class="btn b-sec" data-emp="${empOf(o)}">Dorthin wechseln</button></div>`}
 function syncNote(){const e=active();if(!e)return;const p=$('#proj').value.trim(),n=$('#note').value.trim();if(p!==(e.project||'')||n!==(e.note||''))Repo.putEntry({...e,project:p,note:n})}
 
 /* ===================== Kalender ===================== */
 const C={mode:'monat',anchor:today()};
 function cellHtml(s,out){const T=s.ab&&ABS[s.ab.type],c=[ 'cell'];if(out)c.push('out');if(wdi(s.d)>4)c.push('we');if(s.d===today())c.push('today');
   if(T)c.push('ab');if(!out&&s.net>0)c.push(s.net>=540?'h4':s.net>=480?'h3':s.net>=360?'h2':'h1');if(s.saldo!=null&&(s.net>0||s.soll>0)&&!out){if(Math.round(s.saldo)>0)c.push('plus');else if(Math.round(s.saldo)<0&&s.d<today())c.push('minus')}
-  return `<button class="${c.join(' ')}" data-day="${s.d}" ${T?`style="--c:${T.c}"`:''} aria-label="${esc(longDate(s.d))}"><span class="n">${+s.d.slice(8)}</span>${T?`<span class="tag">${esc(T.l)}${s.ab.half?' (½)':''}</span>`:''}${s.hol?`<span class="hol">${esc(s.hol)}</span>`:''}${s.running?'<span class="run">● läuft</span>':''}${Math.round(s.brk)>0?`<span class="p">Pause ${hm(s.brk)}</span>`:''}${s.net>0?`<span class="t">${hm(s.net)}</span>`:''}${s.saldo!=null&&(s.net>0||s.soll>0)&&Math.round(s.saldo)!==0?`<span class="s ${cls(s.saldo)}">${ui(sg(s.saldo))}</span>`:''}</button>`}
+  return `<button class="${c.join(' ')}" data-day="${s.d}" ${T?`style="--c:${T.c}"`:''} aria-label="${esc(longDate(s.d))}"><span class="n">${+s.d.slice(8)}</span>${T?`<span class="tag">${esc(T.l)}${s.ab.half?' (½)':''}</span>`:''}${s.hol?`<span class="hol">${esc(s.hol)}</span><span class="hdot"></span>`:''}${s.running?'<span class="run">● läuft</span>':''}${Math.round(s.brk)>0?`<span class="p">Pause ${hm(s.brk)}</span>`:''}${s.net>0?`<span class="t">${hm(s.net)}</span>`:''}${s.saldo!=null&&(s.net>0||s.soll>0)&&Math.round(s.saldo)!==0?`<span class="s ${cls(s.saldo)}">${ui(sg(s.saldo))}</span>`:''}</button>`}
 function renderCal(){
   $$('#calMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===C.mode));
   const a=C.anchor;let from,to;
@@ -857,7 +956,8 @@ function renderCal(){
   if(C.mode==='monat'){const g0=monday(from),g1=addD(monday(to),6);let h=WDS.map(w=>`<div class="hd">${w}</div>`).join('')+'<div class="hd w">Woche</div>';
     for(let w=g0;w<=g1;w=addD(w,7)){const ds=days(w,addD(w,6)).map(d=>dayStats(d));h+=ds.map(s=>cellHtml(s,s.d<from||s.d>to)).join('');const ws=summarize(ds);
       h+=MJ()?`<div class="wkc"><span>KW ${isoWeek(w)}</span><b>${hm(ws.ist)}</b>${wage()&&ws.ist?`<span>${eur(ws.pay)}</span>`:''}</div>`:`<div class="wkc"><span>KW ${isoWeek(w)}</span><b>${hm(ws.ist)}</b><span>Soll ${hm(ws.sollAll)}</span>${ws.soll||ws.ist?`<span class="${cls(ws.saldo)}">${ui(sg(ws.saldo))}</span>`:''}</div>`}
-    $('#calBody').innerHTML=`<div class="cal">${h}</div>`}
+    const hl=days(from,to).filter(d=>holidays(+d.slice(0,4))[d]);
+    $('#calBody').innerHTML=`<div class="cal">${h}</div>${hl.length?`<p class="hollist"><b>Feiertage:</b> ${hl.map(d=>`${WDS[wdi(d)]} ${dm(d)} ${esc(holidays(+d.slice(0,4))[d])}`).join(' · ')}</p>`:''}`}
   else{const ds=days(from,to).map(d=>dayStats(d)),t=Date.now();
     $('#calBody').innerHTML=`<div class="axis"><span></span><div><span>0</span><span>6</span><span>12</span><span>18</span><span>24 Uhr</span></div><span></span></div><div class="week">${ds.map(s=>{
       const a0=dayMs(s.d);let bars='';
@@ -865,6 +965,7 @@ function renderCal(){
       for(const e of s.es){const{work,brk}=segs(e,t);work.forEach(([x,y])=>{if(P(y)>P(x))bars+=`<span class="w" style="left:${P(x)}%;width:${P(y)-P(x)}%"></span>`});brk.forEach(([x,y])=>{if(P(y)>P(x))bars+=`<span class="k" style="left:${P(x)}%;width:${P(y)-P(x)}%"></span>`})}
       const T=s.ab&&ABS[s.ab.type];if(T||s.hol)bars=`<span class="a" style="--c:${T?T.c:'var(--mute)'}">${esc(T?T.l+(s.ab.half?' (½)':''):s.hol)}</span>`+bars;
       return `<button class="wrow" data-day="${s.d}"><span class="dl"><b>${WDS[wdi(s.d)]}${s.d===today()?' ·':''}</b><span>${dm(s.d)}</span></span><span class="tl">${bars}</span><span class="num"><b>${s.net>0?hm(s.net):'–'}</b>${Math.round(s.brk)>0?`<span class="hint">Pause ${hm(s.brk)}</span> `:''}${s.saldo!=null&&(s.net>0||s.soll>0)?`<span class="${cls(s.saldo)}">${ui(sg(s.saldo))}</span>`:''}</span></button>`}).join('')}</div>`}
+  {const v=vacation(+C.anchor.slice(0,4));$('#vacBox').innerHTML=v?`<section class="panel vac"><div><b>Resturlaub ${v.y}: ${fnum(v.rest)} ${v.rest===1?'Tag':'Tage'}</b><span>${fnum(v.taken)} genommen · ${fnum(v.plan)} geplant · ${fnum(v.all)} insgesamt</span></div><i class="${v.rest<0?'over':''}"><u style="width:${Math.min(100,v.taken/v.all*100)}%"></u><s style="width:${Math.max(0,Math.min(100-Math.min(100,v.taken/v.all*100),v.plan/v.all*100))}%"></s></i></section>`:''}
   $('#legend').innerHTML=(C.mode==='monat'?`<span><i class="h1"></i>unter 6 Std.</span><span><i class="h2"></i>6–8 Std.</span><span><i class="h3"></i>8–9 Std.</span><span><i class="h4"></i>ab 9 Std.</span>`:'')+(C.mode==='woche'?`<span><i style="background:var(--sky)"></i>Arbeitszeit</span><span><i style="background:repeating-linear-gradient(45deg,var(--acc) 0 3px,transparent 3px 6px)"></i>Pause</span>`:'')+absTypes().map(([,T])=>`<span><i style="background:${T.c}"></i>${T.l}</span>`).join('');
 }
 
@@ -900,16 +1001,16 @@ function dayDialog(d){BACK=null;const s=dayStats(d),T=s.ab&&ABS[s.ab.type];
   <div class="kpis" style="margin:14px 0 6px"><div class="kpi"><b>${hm(s.net)}</b><span>${MJ()?'Arbeitszeit':'Ist'}</span></div>${MJ()?(wage()?`<div class="kpi"><b>${eur(s.net/60*wage())}</b><span>Verdienst</span></div>`:''):`<div class="kpi"><b>${hm(s.soll)}</b><span>Soll</span></div><div class="kpi"><b class="${s.saldo!=null?cls(s.saldo):''}">${s.saldo!=null?ui(sg(s.saldo)):'–'}</b><span>Saldo</span></div>`}<div class="kpi"><b>${hm(s.brk)}</b><span>Pausen${s.auto?` (inkl. ${hm(s.auto)} gesetzl.)`:''}</span></div></div>
   <ul class="elist">${s.es.map(entryLi).join('')||'<p class="empty">Keine Stempelzeiten an diesem Tag.</p>'}</ul>
   <div class="actions" style="justify-content:flex-start"><button class="btn b-pri" data-new="${d}">+ Eintrag nachtragen</button></div>
-  <section><h3>Abwesenheit</h3><p class="hint" style="margin:4px 0 12px">${MJ()?'Abwesenheiten werden im Kalender und in den Berichten vermerkt.':'Urlaub, Krankheit, Fortbildung und bezahlte Freistellung werden als Soll erfüllt gewertet. Überstundenabbau zieht vom Gleitzeitkonto ab.'}</p>
+  <section><h3>Abwesenheit</h3><p class="hint" style="margin:4px 0 12px">${MJ()?'Abwesenheiten werden im Kalender und in den Berichten vermerkt.':'Urlaub, Krankheit, Fortbildung und bezahlte Freistellung werden als Soll erfüllt gewertet. Überstundenabbau zieht vom Gleitzeitkonto ab.'}${(v=>v?` <b>Resturlaub ${v.y}: ${fnum(v.rest)} ${v.rest===1?'Tag':'Tage'}.</b>`:'')(vacation(+d.slice(0,4)))}</p>
    <form id="af"><div class="fg"><label>Art<select name="type"><option value="">Keine Abwesenheit</option>${absTypes().map(([k,v])=>`<option value="${k}" ${s.ab?.type===k?'selected':''}>${v.l}</option>`).join('')}</select></label>
    <label>Bis einschließlich<input type="date" name="to" value="${d}" min="${d}"><small>${MJ()?'Für mehrere Tage, z. B. Urlaub. Feiertage werden übersprungen.':'Für mehrere Tage, z. B. Urlaub. Freie Tage und Feiertage werden übersprungen.'}</small></label></div>
    <label class="chk"><input type="checkbox" name="half" ${s.ab?.half?'checked':''}> Nur halber Tag</label>
    <label style="margin-top:10px">Bemerkung<input name="note" value="${esc(s.ab?.note||'')}" placeholder="Optional"></label>
    <div class="actions"><button class="btn b-sec" type="submit">Abwesenheit speichern</button></div></form></section>`,
   b=>{$('#af',b).onsubmit=ev=>{ev.preventDefault();const f=ev.target,type=f.type.value,to=f.to.value&&f.to.value>=d?f.to.value:d;
-    if(!type){if(s.ab){const old=s.ab;Repo.delAbsence(d);toast('Abwesenheit entfernt',()=>Repo.putAbsence(old))}dayDialog(d);return}
+    if(!type){if(s.ab){const old=s.ab;Repo.delAbsence(d);{const c=CUR;toast('Abwesenheit entfernt',()=>withEmp(c,()=>Repo.putAbsence(old)))}}dayDialog(d);return}
     if(days(d,to).length>366){toast('Bitte höchstens ein Jahr auf einmal eintragen.');return}
-    let n=0;for(const x of days(d,to)){if(x!==d&&((!MJ()&&!(S.settings.target[wdi(x)]>0))||holidays(+x.slice(0,4))[x]))continue;Repo.putAbsence({id:x,date:x,type,half:f.half.checked,note:f.note.value.trim()});n++}
+    let n=0;for(const x of days(d,to)){if(x!==d&&((!MJ()&&!(S.settings.target[wdi(x)]>0))||holidays(+x.slice(0,4))[x]))continue;Repo.putAbsence({date:x,type,half:f.half.checked,note:f.note.value.trim()});n++}
     toast(`${ABS[type].l} für ${n} ${n>1?'Tage':'Tag'} gespeichert`);dayDialog(d)}})}
 function entryDialog(id,d,back){BACK=back||null;const e=id?S.entries.get(id):null,run=!!e&&e.end==null;
   const date=e?startDay(e):d,nd=!!e?.end&&ymd(new Date(e.end))!==date;
@@ -920,7 +1021,7 @@ function entryDialog(id,d,back){BACK=back||null;const e=id?S.entries.get(id):nul
   <label class="chk"><input type="checkbox" name="nd" ${nd?'checked':''}> Ende am Folgetag (Schicht über Mitternacht)</label>
   <section><h3 style="margin-bottom:10px">Pausen</h3><div id="brks">${brks.map(brow).join('')}</div><button type="button" class="btn b-sec" id="addBrk">+ Pause hinzufügen</button>
   <label style="margin-top:14px">Zusätzliche Pause ohne Uhrzeit (Minuten)<input type="number" name="pm" min="0" step="1" inputmode="numeric" value="${e?.pauseMin||''}" placeholder="0"></label></section>
-  <section><div class="fg"><label>Projekt / Tätigkeit<input name="proj" list="projList" value="${esc(e?.project||'')}"></label><label>Notiz<input name="note" value="${esc(e?.note||'')}"></label></div></section>
+  <section>${MULTI()?`<label style="margin-bottom:12px">Arbeitgeber<select name="emp">${['1','2'].map(x=>`<option value="${x}" ${(e?empOf(e):CUR)===x?'selected':''}>${esc(empName(x))}</option>`).join('')}</select></label>`:''}<div class="fg"><label>Projekt / Tätigkeit<input name="proj" list="projList" value="${esc(e?.project||'')}"></label><label>Notiz<input name="note" value="${esc(e?.note||'')}"></label></div></section>
   <p class="calc" id="eCalc"></p><p class="err" id="eErr" role="alert"></p>
   <div class="actions">${e?'<button type="button" class="btn b-dan" id="eDel">Löschen</button><span class="spacer"></span>':''}<button type="button" class="btn b-sec" data-back>Abbrechen</button><button type="submit" class="btn b-pri">Speichern</button></div></form>`,
   b=>{const f=$('#ef',b),upd=()=>{const r=readEntry(f,e);$('#eErr').textContent='';$('#eCalc').textContent=r.e?`Dauer ${hm((((r.e.end??Date.now())-r.e.start)/6e4))} · Pause ${hm(entryBrk(r.e))} · Netto ${hm(entryNet(r.e))}`:''};
@@ -928,7 +1029,7 @@ function entryDialog(id,d,back){BACK=back||null;const e=id?S.entries.get(id):nul
     $('#addBrk',b).onclick=()=>{$('#brks',b).insertAdjacentHTML('beforeend',brow({s:'',e:''}));upd()};
     $('#brks',b).onclick=ev=>{if(ev.target.closest('[data-rmb]')){ev.target.closest('.brow').remove();upd()}};
     if(e)$('#eDel',b).onclick=()=>{delEntry(e.id);back?back():closeModal()};
-    f.onsubmit=ev=>{ev.preventDefault();const r=readEntry(f,e);if(r.err){$('#eErr').textContent=r.err;return}Repo.putEntry(r.e);toast(e?'Eintrag gespeichert':'Eintrag nachgetragen');back?back():closeModal()};upd()})}
+    f.onsubmit=ev=>{ev.preventDefault();const r=readEntry(f,e);if(r.err){$('#eErr').textContent=r.err;return}Repo.putEntry(r.e);toast((e?'Eintrag gespeichert':'Eintrag nachgetragen')+(r.e.emp!==CUR?' bei '+empName(r.e.emp):''));back?back():closeModal()};upd()})}
 function readEntry(f,orig){
   const date=f.date.value,s=f.start.value,en=f.end.value;if(!date||!s)return{err:'Bitte Datum und Beginn angeben.'};
   const at=(dd,t)=>{const[h,m]=t.split(':').map(Number),x=parse(dd);x.setHours(h,m,0,0);return x.getTime()};
@@ -944,8 +1045,9 @@ function readEntry(f,orig){
     if(a>=lim||(z&&z>lim))return{err:`Die Pause ${bs}–${be||'…'} liegt außerhalb der Arbeitszeit.`};breaks.push({s:a,e:z})}
   breaks.sort((x,y)=>x.s-y.s);if(breaks.filter(b=>b.e==null).length>1||(breaks.length&&breaks.slice(0,-1).some(b=>b.e==null)))return{err:'Nur die letzte Pause darf noch offen sein.'};
   for(let i=1;i<breaks.length;i++)if(breaks[i].s<breaks[i-1].e)return{err:'Pausen überschneiden sich.'};
-  for(const o of S.entries.values()){if(orig&&o.id===orig.id)continue;if(o.start<(end??Infinity)&&(o.end??Date.now())>start)return{err:`Überschneidet sich mit dem Eintrag ${clock(o.start)}–${o.end?clock(o.end):'läuft'} am ${shortDate(startDay(o))}.`}}
-  return{e:{...(orig||{}),id:orig?.id||uid(),start,end,breaks,pauseMin:Math.max(0,Math.round(+f.pm.value||0)),project:f.proj.value.trim(),note:f.note.value.trim()}}}
+  for(const o of ALL.entries.values()){if(orig&&o.id===orig.id)continue;if(o.start<(end??Infinity)&&(o.end??Date.now())>start)return{err:`Überschneidet sich mit dem Eintrag ${clock(o.start)}–${o.end?clock(o.end):'läuft'} am ${shortDate(startDay(o))}${MULTI()?' bei '+empName(empOf(o)):''}.`}}
+  const emp=f.emp?f.emp.value:orig?empOf(orig):CUR;
+  return{e:{...(orig||{}),emp:emp==='2'?'2':'1',id:orig?.id||uid(),start,end,breaks,pauseMin:Math.max(0,Math.round(+f.pm.value||0)),project:f.proj.value.trim(),note:f.note.value.trim()}}}
 function delEntry(id){const old=S.entries.get(id);if(!old)return;Repo.delEntry(id);toast('Eintrag gelöscht',()=>Repo.putEntry(old))}
 
 /* ===================== Auswertungen ===================== */
@@ -957,7 +1059,8 @@ function dayRows(s){const base={d:s.d,net:s.net,soll:s.soll,saldo:s.saldo,ab:s.a
   if(!s.es.length)return[{...base,first:true,start:'',end:'',pause:null,enet:null,proj:'',note:rm}];
   return s.es.map((e,i)=>{const od=e.end&&ymd(new Date(e.end))!==startDay(e),prev=startDay(e)!==s.d;
     return{...base,first:i===0,start:clock(e.start)+(prev?' (Vortag)':''),end:e.end?clock(e.end)+(od?' (+1)':''):'läuft',pause:entryBrk(e,t),enet:entryNet(e,t),proj:e.project||'',note:[e.note,i===0?rm:''].filter(Boolean).join(' · ')}})}
-function report(k,a){const[from,to]=range(k,a),ds=days(from,to).map(d=>dayStats(d)),r={k,a,from,to,title:titleOf(k,a),sum:summarize(ds),bal:balanceThrough(to),balDate:to<today()?to:today()};
+function report(k,a){const[from,to]=range(k,a),ds=days(from,to).map(d=>dayStats(d)),r={k,a,from,to,title:titleOf(k,a),sum:summarize(ds),bal:balanceThrough(to),pend:false,balDate:to<today()?to:today()};
+  if(!MJ()&&to>=today()&&from<=today()&&!dayStats(today()).counts){r.pend=true;r.balDate=addD(today(),-1)}
   r.rangeLabel=from===to?longDate(from):`${shortDate(from)} – ${shortDate(to)}`;
   if(k==='jahr'){const y=+from.slice(0,4);r.months=MON.map((l,m)=>{const f=ymd(new Date(y,m,1)),t=ymd(new Date(y,m+1,0));const sm=summarize(ds.filter(s=>s.d>=f&&s.d<=t));const off=f>today()||t<effStart();return{l,f,t,sum:sm,future:off,bal:off?null:balanceThrough(t)}})}
   else r.rows=ds.flatMap(dayRows);return r}
@@ -973,13 +1076,13 @@ function mjLimitOf(r){const y=+r.from.slice(0,4);return r.k==='monat'?miniLimit(
 function renderRepMJ(r){const s=r.sum,w=wage(),lim=mjLimitOf(r);
   const k=[[hm(s.ist),'Arbeitszeit'],[String(s.work),'Arbeitstage'],[s.work?hm(s.ist/s.work):'0:00','Ø je Arbeitstag'],[hm(s.brk),'Pausen']];
   if(w){k.splice(1,0,[eur(s.pay),`Verdienst (${eur(w).replace(' €','')} €/Std.)`]);if(lim!=null)k.splice(2,0,[`<span class="${lim-s.pay<0?'neg':''}">${ui(eur(lim-s.pay))}</span>`,`Noch bis Grenze von ${eur(lim)}`])}
-  if(s.url)k.push([fnum(s.url),'Urlaubstage']);if(s.krank)k.push([fnum(s.krank),'Krankheitstage']);if(s.other)k.push([fnum(s.other),'Sonstige Abwesenheit']);
+  if(s.url)k.push([fnum(s.url),'Urlaubstage']);if(s.krank)k.push([fnum(s.krank),'Krankheitstage']);if(s.other)k.push([fnum(s.other),'Sonstige Abwesenheit']);if(r.k==='jahr'){const v=vacation(+r.from.slice(0,4));if(v)k.push([fnum(v.rest),`Resturlaub von ${fnum(v.all)} Tagen`])}
   $('#repKpis').innerHTML=k.map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
   if(r.k==='jahr'){const y=+r.from.slice(0,4),cols=MYCOLS();
     $('#repChart').innerHTML=`<div class="fig" id="yfig"><svg role="img" aria-label="${w?'Verdienst':'Stunden'} je Monat"></svg></div><p class="figcap">${w?`Balken: Verdienst je Monat · gestrichelt: Minijob-Grenze ${eur(miniLimit(y))}`:'Balken: Arbeitsstunden je Monat'}</p>`;drawYearMJ(r);
     $('#repTable').innerHTML=`<div class="scroll"><table class="tbl" style="min-width:640px"><thead><tr>${cols.map((c,i)=>`<th class="${i?'num':''}">${c}</th>`).join('')}</tr></thead><tbody>${r.months.map(m=>`<tr data-month="${m.f}">${mjMonthRow(m,y).map((v,i)=>`<td class="${i?'num':''} ${typeof v==='string'&&/^-\d/.test(v)?'neg':''}">${esc(ui(v))}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr>${mjYearFoot(r).map((v,i)=>`<td class="${i?'num':''}">${esc(ui(v))}</td>`).join('')}</tr></tfoot></table></div>`;return}
   $('#repChart').innerHTML='';const cols=MDCOLS(),nc=w?[4,5,6,7]:[4,5,6];
-  $('#repTable').innerHTML=`<table class="tbl stack"><thead><tr>${cols.map((c,i)=>`<th class="${nc.includes(i)?'num':''}">${c}</th>`).join('')}</tr></thead><tbody>${r.rows.map(x=>{const c=mjDayRow(x),n=c.length;return `<tr data-day="${x.d}" class="${x.first?'':'cont'} ${x.we?'we':''}">${c.map((v,i)=>`<td class="${i<2?'dd':''} ${nc.includes(i)?'num':''}">${i===3&&v==='läuft'?'<b style="color:var(--acc)">läuft</b>':i===n-1&&x.first&&x.ab?`<span class="tg" style="--c:${ABS[x.ab.type].c}">●</span>${esc(v)}`:i===6?`<b>${esc(v)}</b>`:esc(v)}</td>`).join('')}</tr>`}).join('')}</tbody>
+  $('#repTable').innerHTML=dayList(r)+`<table class="tbl big-t"><thead><tr>${cols.map((c,i)=>`<th class="${nc.includes(i)?'num':''}">${c}</th>`).join('')}</tr></thead><tbody>${r.rows.map(x=>{const c=mjDayRow(x),n=c.length;return `<tr data-day="${x.d}" class="${x.first?'':'cont'} ${x.we?'we':''}">${c.map((v,i)=>`<td class="${i<2?'dd':''} ${nc.includes(i)?'num':''}">${i===3&&v==='läuft'?'<b style="color:var(--acc)">läuft</b>':i===n-1&&x.first&&x.ab?`<span class="tg" style="--c:${ABS[x.ab.type].c}">●</span>${esc(v)}`:i===6?`<b>${esc(v)}</b>`:esc(v)}</td>`).join('')}</tr>`}).join('')}</tbody>
   <tfoot><tr>${mjDayFoot(s).map((v,i)=>`<td class="${nc.includes(i)?'num':''}">${esc(v)}</td>`).join('')}</tr></tfoot></table>`}
 function drawYearMJ(r){const fig=$('#yfig'),svg=fig.querySelector('svg');YRO?.disconnect();const w=wage(),lim=w?miniLimit(+r.from.slice(0,4)):null;
   const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(W<120||H<80)return;const narrow=W<520,L=w?(narrow?50:62):(narrow?36:46),Rr=8,T=12,B=26,iw=W-L-Rr,ih=H-T-B;
@@ -991,19 +1094,34 @@ function drawYearMJ(r){const fig=$('#yfig'),svg=fig.querySelector('svg');YRO?.di
     const lab=r.months.map((m,i)=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mute)">${narrow?m.l[0]:m.l.slice(0,3)}</text>`).join('');
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g+bars+ln+lab};
   YRO=new ResizeObserver(draw);YRO.observe(fig)}
+function renderExtra(r){const p=projects(r),o=[];
+  if(MULTI()){const l=['1','2'].map(id=>withEmp(id,()=>{const s=report(r.k,r.a).sum;return{id,n:empName(id),ist:s.ist,mj:MJ(),pay:wage()?s.pay:null}})),tot=l[0].ist+l[1].ist,pay=l.every(x=>x.pay!=null)?l[0].pay+l[1].pay:null,lim=r.k==='monat'&&l.every(x=>x.mj)&&pay!=null?byYear(MINI,+r.from.slice(0,4)):null;
+    o.push(`<section class="panel"><h2>Beide Arbeitgeber</h2><table class="plain">${l.map(x=>`<tr class="${x.id===CUR?'cur':''}"><td>${esc(x.n)}</td><td>${x.pay!=null?eur(x.pay):''}</td><td><b>${hm(x.ist)}</b></td></tr>`).join('')}<tr class="sum"><td>Zusammen</td><td>${pay!=null?eur(pay):''}</td><td><b>${hm(tot)}</b></td></tr></table>${lim!=null&&pay>lim?`<p class="err">Zwei Minijobs zählen zusammen. Die gesetzliche Grenze von ${eur(lim)} ist um ${eur(pay-lim)} überschritten.</p>`:''}</section>`)}
+  if(p.named){const mx=Math.max(...p.l.map(x=>x.v),1);o.push(`<section class="panel"><h2>Stunden je Projekt</h2><ul class="proj">${p.l.map(x=>`<li class="${x.none?'none':''}"><span>${esc(x.k)}</span><b>${hm(x.v)}</b><i><u style="width:${x.v/mx*100}%"></u></i><small>${Math.round(x.v/(p.sum||1)*100)} %</small></li>`).join('')}</ul>${p.diff?`<p class="hint">${DIFFL()}: ${ui(sg(p.diff))} Std.</p>`:''}</section>`)}
+  $('#repExtra').innerHTML=o.join('')}
+/* Handy: eine Zeile pro Tag, antippen klappt die Einzelheiten auf */
+const ROPEN=new Set();
+function dayList(r){const mj=MJ(),g=[];for(const x of r.rows){if(x.first)g.push([x]);else g[g.length-1].push(x)}
+  return `<div class="mrep">${g.map(l=>{const x=l[0],has=x.enet!=null,T=x.ab&&ABS[x.ab.type],mid=has?`${esc(x.start)} – ${l[l.length-1].end==='läuft'?'<b class="lauf">läuft</b>':esc(l[l.length-1].end)}`:T?`<span style="color:${T.c}">${esc(T.l)}${x.ab.half?' (½)':''}</span>`:x.hol?esc(x.hol):'';
+    const sal=!mj&&x.saldo!=null&&(x.net>0||x.soll>0)&&Math.round(x.saldo)?`<span class="${cls(x.saldo)}">${ui(sg(x.saldo))}</span>`:mj&&wage()&&x.net>0?`<span>${eur(x.net/60*wage())}</span>`:'';
+    return `<details data-rd="${x.d}" class="${has||T||x.hol?'':'leer'} ${x.we?'we':''}" ${ROPEN.has(x.d)||r.k==='tag'?'open':''}><summary><span class="dt"><b>${+x.d.slice(8)}.</b> ${WDS[wdi(x.d)]}</span><span class="md">${mid}</span><span class="nt"><b>${has?hm(x.net):''}</b>${sal}</span></summary>
+    <div class="dd2">${l.filter(e=>e.enet!=null).map(e=>`<p><b>${esc(e.start)} – ${esc(e.end)}</b> · Pause ${hm(e.pause)} · Netto ${hm(e.enet)}${e.proj?`<br>${esc(e.proj)}`:''}${e.note?`<br><span class="hint">${esc(e.note)}</span>`:''}</p>`).join('')||(x.note?`<p class="hint">${esc(x.note)}</p>`:'<p class="hint">Keine Stempelzeiten.</p>')}<button type="button" class="btn b-sec" data-day="${x.d}">Tag öffnen</button></div></details>`}).join('')}
+  <div class="msum"><span>Summe</span><b>${hm(r.sum.ist)}</b>${mj?(wage()?`<span>${eur(r.sum.pay)}</span>`:''):`<span class="${cls(r.sum.saldo)}">${ui(sg(r.sum.saldo))}</span>`}</div></div>`}
+document.addEventListener('toggle',ev=>{const d=ev.target.dataset?.rd;if(d)ev.target.open?ROPEN.add(d):ROPEN.delete(d)},true);
 const YCOLS=['Monat','Arbeitstage','Soll','Ist','Pausen','Saldo','Gleitzeitkonto','Urlaub','Krank','Sonstige'];
 function renderRep(){
   $$('#repKind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===R.kind));$('#repDate').value=R.anchor;
   const r=report(R.kind,R.anchor),s=r.sum;$('#repTitle').textContent=r.title;$('#repRange').textContent=r.rangeLabel+(S.settings.name?' · '+S.settings.name:'');
+  renderExtra(r);
   if(MJ())return renderRepMJ(r);
-  const k=[[hm(s.ist),'Ist'],[hm(s.soll),s.sollAll!==s.soll?`Soll bis heute · gesamt ${hm(s.sollAll)}`:'Soll'],[`<span class="${cls(s.saldo)}">${ui(sg(s.saldo))}</span>`,'Saldo Zeitraum'],[`<span class="${cls(r.bal)}">${ui(sg(r.bal))}</span>`,'Gleitzeitkonto am '+dm(r.balDate)],[hm(s.brk),'Pausen'],[String(s.work),'Arbeitstage']];
-  if(s.url)k.push([fnum(s.url),'Urlaubstage']);if(s.krank)k.push([fnum(s.krank),'Krankheitstage']);if(s.other)k.push([fnum(s.other),'Sonstige Abwesenheit']);if(s.hol)k.push([String(s.hol),'Feiertage']);
+  const k=[[hm(s.ist),'Ist'],[hm(s.soll),r.k==='tag'?(r.pend?`Soll heute ${hm(s.sollAll)} · zählt nach dem Ausstempeln`:'Soll'):s.sollAll!==s.soll?`Soll bis ${dm(r.balDate)} · gesamt ${hm(s.sollAll)}`:'Soll'],[`<span class="${cls(s.saldo)}">${ui(sg(s.saldo))}</span>`,r.pend&&r.k!=='tag'?'Saldo bis '+dm(r.balDate):'Saldo Zeitraum'],[`<span class="${cls(r.bal)}">${ui(sg(r.bal))}</span>`,'Gleitzeitkonto am '+dm(r.balDate)],[hm(s.brk),'Pausen'],[String(s.work),'Arbeitstage']];
+  if(s.url)k.push([fnum(s.url),'Urlaubstage']);if(s.krank)k.push([fnum(s.krank),'Krankheitstage']);if(s.other)k.push([fnum(s.other),'Sonstige Abwesenheit']);if(s.hol)k.push([String(s.hol),'Feiertage']);if(r.k==='jahr'){const v=vacation(+r.from.slice(0,4));if(v)k.push([fnum(v.rest),`Resturlaub von ${fnum(v.all)} Tagen`])}
   $('#repKpis').innerHTML=k.map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
   if(r.k==='jahr'){$('#repChart').innerHTML='<div class="fig" id="yfig"><svg role="img" aria-label="Monatlicher Saldo und Verlauf des Gleitzeitkontos"></svg></div><p class="figcap">Balken: Saldo je Monat · Linie: Stand des Gleitzeitkontos am Monatsende</p>';drawYear(r);
     $('#repTable').innerHTML=`<div class="scroll"><table class="tbl" style="min-width:640px"><thead><tr>${YCOLS.map((c,i)=>`<th class="${i?'num':''}">${c}</th>`).join('')}</tr></thead><tbody>${r.months.map((m,i)=>`<tr data-month="${m.f}"><td>${m.l}</td>${m.future?'<td class="num">–</td>'.repeat(6):`<td class="num">${m.sum.work}</td><td class="num">${hm(m.sum.soll)}</td><td class="num">${hm(m.sum.ist)}</td><td class="num">${hm(m.sum.brk)}</td><td class="num ${cls(m.sum.saldo)}">${ui(sg(m.sum.saldo))}</td><td class="num ${cls(m.bal)}">${ui(sg(m.bal))}</td>`}<td class="num">${m.sum.url?fnum(m.sum.url):''}</td><td class="num">${m.sum.krank?fnum(m.sum.krank):''}</td><td class="num">${m.sum.other?fnum(m.sum.other):''}</td></tr>`).join('')}</tbody>
     <tfoot><tr><td>Summe</td><td class="num">${s.work}</td><td class="num">${hm(s.soll)}</td><td class="num">${hm(s.ist)}</td><td class="num">${hm(s.brk)}</td><td class="num ${cls(s.saldo)}">${ui(sg(s.saldo))}</td><td class="num ${cls(r.bal)}">${ui(sg(r.bal))}</td><td class="num">${fnum(s.url)}</td><td class="num">${fnum(s.krank)}</td><td class="num">${fnum(s.other)}</td></tr></tfoot></table></div>`;return}
   $('#repChart').innerHTML='';
-  $('#repTable').innerHTML=`<div class="${r.k==='tag'?'':''}"><table class="tbl stack"><thead><tr>${DCOLS.map((c,i)=>`<th class="${i>=4&&i<=8?'num':''}">${c}</th>`).join('')}</tr></thead><tbody>${r.rows.map(x=>`<tr data-day="${x.d}" class="${x.first?'':'cont'} ${x.we?'we':''}"><td class="dd">${shortDate(x.d)}</td><td class="dd">${WDS[wdi(x.d)]}</td><td>${esc(x.start)}</td><td>${x.end==='läuft'?'<b style="color:var(--acc)">läuft</b>':esc(x.end)}</td><td class="num">${x.pause!=null?hm(x.pause):''}</td><td class="num">${x.enet!=null?hm(x.enet):''}</td><td class="num"><b>${x.first&&(x.net>0||x.enet!=null)?hm(x.net):''}</b></td><td class="num">${x.first&&x.soll?hm(x.soll):''}</td><td class="num ${x.first&&x.saldo!=null?cls(x.saldo):''}">${x.first&&x.saldo!=null&&(x.net>0||x.soll>0)?ui(sg(x.saldo)):''}</td><td>${esc(x.proj)}</td><td>${x.first&&x.ab?`<span class="tg" style="--c:${ABS[x.ab.type].c}">●</span>`:''}${esc(x.note)}</td></tr>`).join('')}</tbody>
+  $('#repTable').innerHTML=dayList(r)+`<div class="big-t"><table class="tbl"><thead><tr>${DCOLS.map((c,i)=>`<th class="${i>=4&&i<=8?'num':''}">${c}</th>`).join('')}</tr></thead><tbody>${r.rows.map(x=>`<tr data-day="${x.d}" class="${x.first?'':'cont'} ${x.we?'we':''}"><td class="dd">${shortDate(x.d)}</td><td class="dd">${WDS[wdi(x.d)]}</td><td>${esc(x.start)}</td><td>${x.end==='läuft'?'<b style="color:var(--acc)">läuft</b>':esc(x.end)}</td><td class="num">${x.pause!=null?hm(x.pause):''}</td><td class="num">${x.enet!=null?hm(x.enet):''}</td><td class="num"><b>${x.first&&(x.net>0||x.enet!=null)?hm(x.net):''}</b></td><td class="num">${x.first&&x.soll?hm(x.soll):''}</td><td class="num ${x.first&&x.saldo!=null?cls(x.saldo):''}">${x.first&&x.saldo!=null&&(x.net>0||x.soll>0)?ui(sg(x.saldo)):''}</td><td>${esc(x.proj)}</td><td>${x.first&&x.ab?`<span class="tg" style="--c:${ABS[x.ab.type].c}">●</span>`:''}${esc(x.note)}</td></tr>`).join('')}</tbody>
   <tfoot><tr><td>Summe</td><td></td><td></td><td></td><td class="num">${hm(s.brk)}</td><td></td><td class="num">${hm(s.ist)}</td><td class="num">${hm(s.soll)}</td><td class="num ${cls(s.saldo)}">${ui(sg(s.saldo))}</td><td></td><td></td></tr></tfoot></table></div>`}
 let YRO=null;
 function drawYear(r){const fig=$('#yfig'),svg=fig.querySelector('svg');YRO?.disconnect();
@@ -1025,25 +1143,27 @@ async function saveFile(name,data){
   const mime=/\.pdf$/i.test(name)?'application/pdf':/\.csv$/i.test(name)?'text/csv':/\.json$/i.test(name)?'application/json':'application/octet-stream';
   let file=null;try{file=new File([data],name,{type:mime})}catch{}
   if(file&&navigator.canShare?.({files:[file]})){
-    const share=async()=>{try{await navigator.share({files:[file]});return true}catch(e){if(e?.name==='AbortError')return true;if(e?.name==='NotAllowedError')return false;console.warn(e);return false}};
-    if(await share())return;
+    const share=async()=>{try{await navigator.share({files:[file]});return true}catch(e){if(e?.name==='AbortError')return null;if(e?.name==='NotAllowedError')return false;console.warn(e);return false}};
+    const r=await share();if(r!==false)return r===true;
     /* Teilen braucht ein frisches Antippen -> kleine Leiste mit Knopf */
     document.querySelector('.iosave')?.remove();const bar=document.createElement('div');bar.className='iosave';bar.setAttribute('role','status');
     bar.innerHTML='<span></span><button type="button">Sichern / Teilen</button><button type="button" class="x" aria-label="Schließen">✕</button>';
     bar.querySelector('span').textContent=name;const[b,x]=bar.querySelectorAll('button');
-    b.onclick=async()=>{bar.remove();if(!await share())toast('Teilen nicht möglich.')};x.onclick=()=>bar.remove();
+    b.onclick=async()=>{bar.remove();const r=await share();if(r===false)toast('Teilen nicht möglich.');else if(r)stechuhrSaved(name)};x.onclick=()=>bar.remove();
     document.body.append(bar);setTimeout(()=>bar.remove(),60000);return}
   const dl=await Promise.race([cap('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]);
-  if(dl){try{await dl.save({filename:name,data});toast('Datei gespeichert: '+name);return}catch(e){if(e?.code==='declined')return;if(e?.code==='rate_limited'){toast('Bitte einen Moment warten und erneut versuchen.');return}if(e?.code==='host_unavailable'){toast('Diese App-Version kann keine Dateien speichern. Bitte im Browser öffnen.');return}}}
-  try{const blob=data instanceof Blob?data:new Blob([data]),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Download gestartet: '+name)}
+  if(dl){try{await dl.save({filename:name,data});toast('Datei gespeichert: '+name);return true}catch(e){if(e?.code==='declined')return;if(e?.code==='rate_limited'){toast('Bitte einen Moment warten und erneut versuchen.');return}if(e?.code==='host_unavailable'){toast('Diese App-Version kann keine Dateien speichern. Bitte im Browser öffnen.');return}}}
+  try{const blob=data instanceof Blob?data:new Blob([data]),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Download gestartet: '+name);return true}
   catch{toast('Download wird in dieser Ansicht nicht unterstützt.')}}
-function fileBase(r){const d=parse(r.a);return 'Stundenzettel-'+(r.k==='tag'?`${pad(d.getDate())}-${MON[d.getMonth()]}-${d.getFullYear()}`:r.k==='woche'?`KW${pad(isoWeek(r.a))}-${parse(addD(monday(r.a),3)).getFullYear()}`:r.k==='monat'?`${MON[d.getMonth()]}-${d.getFullYear()}`:String(d.getFullYear()))}
-function metaLines(r){const s=S.settings;return[['Bericht',r.title],...(MJ()?[['Beschäftigung','Minijob (ohne feste Arbeitszeit)']]:[]),['Zeitraum',r.rangeLabel],['Mitarbeiter/in',s.name],['Personalnummer',s.pnr],['Firma',s.company],['Projekt / Abteilung',s.project],['Erstellt am',shortDate(today())+' '+clock(Date.now())]].filter(x=>x[1])}
-function sumLines(r){if(MJ()){const s=r.sum,w=wage(),lim=mjLimitOf(r),l=[['Arbeitszeit gesamt',hm(s.ist)],['Pausen gesamt',hm(s.brk)],['Arbeitstage',String(s.work)]];
+function fileBase(r){const d=parse(r.a),em=MULTI()?'-'+empName(CUR).replace(/[äöüÄÖÜß]/g,c=>({ä:'ae',ö:'oe',ü:'ue',Ä:'Ae',Ö:'Oe',Ü:'Ue',ß:'ss'})[c]).normalize('NFD').replace(/[^A-Za-z0-9\u0300-\u036f]+/g,'-').replace(/[\u0300-\u036f]/g,'').replace(/^-+|-+$/g,''):'';return 'Stundenzettel-'+(r.k==='tag'?`${pad(d.getDate())}-${MON[d.getMonth()]}-${d.getFullYear()}`:r.k==='woche'?`KW${pad(isoWeek(r.a))}-${parse(addD(monday(r.a),3)).getFullYear()}`:r.k==='monat'?`${MON[d.getMonth()]}-${d.getFullYear()}`:String(d.getFullYear()))+em}
+function metaLines(r){const s=S.settings;return[['Bericht',r.title],...(MJ()?[['Beschäftigung','Minijob (ohne feste Arbeitszeit)']]:[]),['Zeitraum',r.rangeLabel],['Mitarbeiter/in',s.name],['Personalnummer',s.pnr],['Firma',MULTI()?empName(CUR):s.company],['Projekt / Abteilung',s.project],['Erstellt am',shortDate(today())+' '+clock(Date.now())]].filter(x=>x[1])}
+const vacLines=r=>{const v=r.k==='jahr'&&vacation(+r.from.slice(0,4));return v?[['Urlaubsanspruch (Tage)',fnum(v.all)],['Resturlaub (Tage)',fnum(v.rest)]]:[]};
+function sumLines(r){return[...sumLines0(r),...vacLines(r)]}
+function sumLines0(r){if(MJ()){const s=r.sum,w=wage(),lim=mjLimitOf(r),l=[['Arbeitszeit gesamt',hm(s.ist)],['Pausen gesamt',hm(s.brk)],['Arbeitstage',String(s.work)]];
     if(w){l.push(['Stundenlohn',eur(w)],['Verdienst',eur(s.pay)]);if(lim!=null)l.push(['Minijob-Verdienstgrenze'+(r.k==='jahr'?' (12 Monate)':''),eur(lim)],['Noch bis zur Grenze',eur(lim-s.pay)])}
     if(s.url)l.push(['Urlaubstage',fnum(s.url)]);if(s.krank)l.push(['Krankheitstage',fnum(s.krank)]);if(s.other)l.push(['Sonstige Abwesenheitstage',fnum(s.other)]);return l}
-  const s=r.sum,l=[['Ist-Arbeitszeit',hm(s.ist)],['Soll-Arbeitszeit'+(s.sollAll!==s.soll?' (bis heute)':''),hm(s.soll)]];if(s.sollAll!==s.soll)l.push(['Soll-Arbeitszeit gesamt',hm(s.sollAll)]);
-  l.push(['Saldo Zeitraum',sg(s.saldo)],['Gleitzeitkonto am '+shortDate(r.balDate),sg(r.bal)],['Pausen gesamt',hm(s.brk)],['Arbeitstage',String(s.work)]);
+  const s=r.sum,l=[['Ist-Arbeitszeit',hm(s.ist)],['Soll-Arbeitszeit'+(s.sollAll!==s.soll?` (bis ${dm(r.balDate)})`:''),hm(s.soll)]];if(s.sollAll!==s.soll)l.push(['Soll-Arbeitszeit gesamt',hm(s.sollAll)]);
+  l.push([r.pend?'Saldo bis '+shortDate(r.balDate):'Saldo Zeitraum',sg(s.saldo)],['Gleitzeitkonto am '+shortDate(r.balDate),sg(r.bal)],['Pausen gesamt',hm(s.brk)],['Arbeitstage',String(s.work)]);
   if(s.url)l.push(['Urlaubstage',fnum(s.url)]);if(s.krank)l.push(['Krankheitstage',fnum(s.krank)]);if(s.other)l.push(['Sonstige Abwesenheitstage',fnum(s.other)]);if(s.hol)l.push(['Feiertage',String(s.hol)]);return l}
 function toCsv(r){const sep=S.settings.csvSep||';',dc=v=>(v/60).toFixed(2).replace('.',sep===';'?',':'.'),num=v=>sep===';'?fnum(v):String(+v.toFixed(2));
   const q=v=>{v=String(v??'');return v.includes(sep)||/["\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},line=a=>a.map(q).join(sep),L=[];
@@ -1056,7 +1176,9 @@ function toCsv(r){const sep=S.settings.csvSep||';',dc=v=>(v/60).toFixed(2).repla
   else{L.push(line(['Datum','Wochentag','Beginn','Ende','Pause (h:mm)','Netto (h:mm)','Netto (Std.)','Tag gesamt (h:mm)','Soll (h:mm)','Saldo (h:mm)','Projekt','Notiz / Bemerkung']));
     r.rows.forEach(x=>L.push(line([shortDate(x.d),WD[wdi(x.d)],x.start,x.end,x.pause!=null?hm(x.pause):'',x.enet!=null?hm(x.enet):'',x.enet!=null?dc(x.enet):'',x.first&&(x.net>0||x.enet!=null)?hm(x.net):'',x.first&&x.soll?hm(x.soll):'',x.first&&x.saldo!=null&&(x.net>0||x.soll>0)?sg(x.saldo):'',x.proj,x.note])));
     const s=r.sum;L.push(line(['Summe','','','',hm(s.brk),hm(s.ist),dc(s.ist),hm(s.ist),hm(s.soll),sg(s.saldo),'','']))}
-  L.push('');sumLines(r).forEach(x=>L.push(line(x)));return '﻿'+L.join('\r\n')+'\r\n'}
+  L.push('');sumLines(r).forEach(x=>L.push(line(x)));
+  const p=projects(r);if(p.named){L.push('',line(['Projekt','Stunden (h:mm)','Stunden (Std.)','Anteil (%)']));p.l.forEach(x=>L.push(line([x.k,hm(x.v),dc(x.v),String(Math.round(x.v/(p.sum||1)*100))])));if(p.diff)L.push(line([DIFFL(),sg(p.diff),dc(p.diff),'']))}
+  return '﻿'+L.join('\r\n')+'\r\n'}
 const LIBS=[['lib/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js','https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js'],['lib/jspdf.plugin.autotable.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js','https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js']];
 const loadJs=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)});
 const PDFJS=[['lib/pdf.worker.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'],['lib/pdf.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js']];
@@ -1104,24 +1226,32 @@ function pdfBuild(r,fit){r={...r,title:r.title.replace('Monatsbericht','Stundenz
       if(c.section==='head')hl(x1,x2,c.cell.y+c.cell.height,.5,20);
       else if(c.section==='foot')hl(x1,x2,c.cell.y,.5,20);
       else if(!meta||meta[c.row.index]?.first)hl(x1,x2,c.cell.y,.15,200)}});
-  const pages=doc.getNumberOfPages();y=doc.lastAutoTable.finalY+7;const sl=sumLines(r),bw=78,bh=sl.length*4.6+7;
-  const sigH=st.signature?20:0;
+  const pages=doc.getNumberOfPages();y=doc.lastAutoTable.finalY+7;const sl=sumLines(r),bw=78,pj=st.pdfProj!==false?projects(r):{named:false},pl=[];
+  if(pj.named){const mx=Math.max(6,sl.length-1),l=pj.l.length>mx?[...pj.l.slice(0,mx-1),{k:'Weitere Projekte',v:pj.l.slice(mx-1).reduce((a,x)=>a+x.v,0)}]:pj.l;l.forEach(x=>pl.push([x.k,hm(x.v)]));if(pj.diff)pl.push([DIFFL(),sg(pj.diff)])}
+  const bh=Math.max(sl.length,pl.length)*4.6+7,sigH=st.signature?(pl.length?26:20):0;
   if(fit){const fits=pages===1&&y+bh+sigH+4<=H-12;if(!fits&&!fit.force)return{doc,fits:false}}
   if((!fit||fit.force)&&y+bh+sigH+8>H-16){doc.addPage();y=20}
   const bx=W-M-bw;doc.setDrawColor(...ink);doc.setLineWidth(.4);doc.rect(bx,y-1,bw,bh);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...ink);doc.text('Zusammenfassung',bx+3,y+4);
   doc.setFontSize(8.5);sl.forEach(([k,v],i)=>{const yy=y+9+i*4.6;doc.setFont('helvetica','normal');doc.text(pt(k),bx+3,yy);doc.setFont('helvetica','bold');doc.text(pt(v),bx+bw-3,yy,{align:'right'})});
-  if(st.signature){doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(60);doc.text(doc.splitTextToSize(pt('Hiermit bestätige ich die Richtigkeit der oben aufgeführten Arbeitszeiten.'),W-2*M-bw-12),M,y+4)}
-  y+=bh;
+  if(pl.length){const lw=Math.min(W-2*M-bw-10,90);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('Stunden je Projekt',M,y+4);doc.setFontSize(8.5);
+    pl.forEach(([k,v],i)=>{const yy=y+9+i*4.6;doc.setFont('helvetica','normal');doc.text(doc.splitTextToSize(pt(k),lw-18)[0]||'',M,yy);doc.setFont('helvetica','bold');doc.text(pt(v),M+lw,yy,{align:'right'})})}
+  if(st.signature){doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(60);const tx=pt('Hiermit bestätige ich die Richtigkeit der oben aufgeführten Arbeitszeiten.');if(pl.length)doc.text(tx,M,y+bh+4);else doc.text(doc.splitTextToSize(tx,W-2*M-bw-12),M,y+4)}
+  y+=bh+(st.signature&&pl.length?4:0);
   if(st.signature){y=Math.max(y+14,H-26);const w=(W-2*M-20)/2;doc.setDrawColor(...ink);doc.setLineWidth(.3);doc.line(M,y,M+w,y);doc.line(M+w+20,y,W-M,y);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...mute);doc.text('Datum, Unterschrift Mitarbeiter/in',M,y+4);doc.text('Datum, Unterschrift Vorgesetzte/r',M+w+20,y+4)}
   pdfFooter(doc,r,W,H,M);return{doc,fits:true}}
 function pdfFooter(doc,r,W,H,M){
   const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setDrawColor(200);doc.setLineWidth(.15);doc.line(M,H-11,W-M,H-11);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(110,110,110);doc.text(pt(`${r.title} · ${S.settings.name||''}`).replace(/ · $/,''),M,H-7);doc.text(`Seite ${i} von ${n}`,W-M,H-7,{align:'right'});doc.text(pt(PDF_COPY),W/2,H-7,{align:'center'})}}
 
 /* ===================== Einstellungen ===================== */
+function vacInfo(){const v=vacation(new Date().getFullYear());return v?`${v.y}: ${fnum(v.taken)} genommen, ${fnum(v.plan)} geplant, <b>${fnum(v.rest)} übrig</b>. Urlaub trägst du im Kalender ein.`:'Urlaub trägst du im Kalender ein. Mit Jahresanspruch siehst du dort auch den Resturlaub.'}
 function renderSet(){const s=S.settings,demo=[...S.entries.values()].some(e=>e.demo)||[...S.absences.values()].some(a=>a.demo);
   const mj=s.mode==='minijob',yy=new Date().getFullYear();
   $('#setBody').innerHTML=`<form id="sf" class="setgrid" autocomplete="off" onsubmit="return false">
-  <section class="card" style="grid-column:1/-1"><h2>Arbeitsmodell</h2>
+  <section class="card" style="grid-column:1/-1"><h2>Arbeitgeber</h2>
+   <label class="chk"><input type="checkbox" name="multi" ${s.multi?'checked':''}><span>Zwei Arbeitgeber verwalten<br><small>Zeiten, Abwesenheiten, Sollzeit, Urlaub und Stundenzettel werden getrennt geführt. Oben wählst du den Arbeitgeber aus.</small></span></label>
+   ${s.multi?`<div class="fg" style="margin:0"><label>Arbeitgeber 1<input name="en1" value="${esc(empSet('1').company)}" placeholder="Name der Firma"></label><label>Arbeitgeber 2<input name="en2" value="${esc(empSet('2').company)}" placeholder="Name der Firma"></label></div>
+   <p class="notefor">Arbeitsmodell, Sollzeit, Urlaub, Personalnummer und Berechnung unten gelten für <b>${esc(empName(CUR))}</b>. Die übrigen Einstellungen gelten für beide.</p>`:''}</section>
+  <section class="card" style="grid-column:1/-1"><h2>Arbeitsmodell${s.multi?' · '+esc(empName(CUR)):''}</h2>
    <div class="modepick"><label><input type="radio" name="mode" value="fest" ${mj?'':'checked'}><span><b>Feste Arbeitszeit</b>Sollstunden je Wochentag, Überstunden und Gleitzeitkonto.</span></label>
    <label><input type="radio" name="mode" value="minijob" ${mj?'checked':''}><span><b>Minijob – ohne feste Arbeitszeit</b>Stunden frei stempeln, Verdienst und Minijob-Grenze im Blick. Kein Soll, keine Minusstunden.</span></label></div>
    ${mj?`<div class="fg"><label>Stundenlohn (€)<input name="wage" inputmode="decimal" value="${s.wage?s.wage.toFixed(2).replace('.',','):''}" placeholder="z. B. ${String(byYear(MINLOHN,yy)).replace('.',',')}"><small>Gesetzlicher Mindestlohn ${yy}: ${eur(byYear(MINLOHN,yy))}</small></label>
@@ -1132,21 +1262,26 @@ function renderSet(){const s=S.settings,demo=[...S.entries.values()].some(e=>e.d
    <label class="chk"><input type="checkbox" name="showNote" ${s.showNote!==false?'checked':''}> Feld „Notiz“ anzeigen</label></section>
   <section class="card"><h2>Kopfdaten für Berichte</h2><p class="hint" style="margin:0">Erscheinen oben im PDF-Stundenzettel und in der CSV-Datei.</p><div class="fg">
    <label>Name Mitarbeiter/in<input name="name" value="${esc(s.name)}"></label><label>Personalnummer<input name="pnr" value="${esc(s.pnr)}"></label>
-   <label>Firma / Arbeitgeber<input name="company" value="${esc(s.company)}"></label><label>Projekt / Abteilung<input name="project" value="${esc(s.project)}"></label></div></section>
+   ${s.multi?'':`<label>Firma / Arbeitgeber<input name="company" value="${esc(s.company)}"></label>`}<label>Projekt / Abteilung<input name="project" value="${esc(s.project)}"></label></div></section>
   ${mj?`<section class="card"><h2>Feiertage</h2><label>Feiertage nach Bundesland<select name="state">${Object.entries(STATES).map(([k,v])=>`<option value="${k}" ${s.state===k?'selected':''}>${v}</option>`).join('')}</select><small>Werden im Kalender angezeigt.</small></label></section>`:`<section class="card"><h2>Sollarbeitszeit</h2><p class="hint" style="margin:0">Stunden pro Wochentag, z. B. 8 oder 7:30. Wochensoll: <b id="wsum">${hm(s.target.reduce((a,b)=>a+b,0))}</b></p>
    <div class="tg7">${WDS.map((w,i)=>`<label>${w}<input name="t${i}" inputmode="decimal" value="${s.target[i]?hm(s.target[i]):'0'}"></label>`).join('')}</div>
    <div class="fg"><label>Feiertage nach Bundesland<select name="state">${Object.entries(STATES).map(([k,v])=>`<option value="${k}" ${s.state===k?'selected':''}>${v}</option>`).join('')}</select></label>
    <label>Erfassung ab<input type="date" name="trackStart" value="${esc(s.trackStart)}"><small>Leer = ab dem ersten Eintrag</small></label>
    <label>Übertrag Gleitzeitkonto<input name="startBalance" value="${s.startBalance?sg(s.startBalance):''}" placeholder="0:00"><small>z. B. 12:30 oder -3:00</small></label></div></section>`}
+  <section class="card"><h2>Urlaub</h2><div class="fg" style="margin:0"><label>Jahresanspruch (Tage)<input name="vacDays" inputmode="decimal" value="${s.vacDays?fnum(s.vacDays):''}" placeholder="z. B. 30"><small>Leer = kein Urlaubskonto</small></label>
+   <label>Rest aus ${yy-1} (Tage)<input name="vacCarry" inputmode="decimal" value="${+s.vacCarryY===yy&&s.vacCarry?fnum(s.vacCarry):''}" placeholder="0"><small>Zählt nur für ${yy}</small></label></div>
+   <p class="hint" id="vacInfo" style="margin:0">${vacInfo()}</p></section>
   <section class="card"><h2>Berechnung</h2>
    <label class="chk"><input type="checkbox" name="autoBreak" ${s.autoBreak?'checked':''}><span>Gesetzliche Mindestpause automatisch abziehen<br><small>Arbeitszeitgesetz: über 6 Std. mindestens 30 Min., über 9 Std. mindestens 45 Min. Fehlende Pausenzeit wird abgezogen.</small></span></label>
    <label>Schichten über Mitternacht<select name="overnight"><option value="start" ${s.overnight==='start'?'selected':''}>Ganz dem Tag des Arbeitsbeginns zuordnen</option><option value="split" ${s.overnight==='split'?'selected':''}>Auf beide Kalendertage aufteilen</option></select></label></section>
   <section class="card"><h2>Export</h2>
    <label>CSV-Trennzeichen<select name="csvSep"><option value=";" ${s.csvSep===';'?'selected':''}>Semikolon – für Excel (deutsch), Dezimalkomma</option><option value="," ${s.csvSep===','?'selected':''}>Komma – international, Dezimalpunkt</option></select></label>
-   <label class="chk"><input type="checkbox" name="signature" ${s.signature?'checked':''}> Unterschriftsfelder im PDF-Stundenzettel</label></section>
+   <label class="chk"><input type="checkbox" name="signature" ${s.signature?'checked':''}> Unterschriftsfelder im PDF-Stundenzettel</label>
+   <label class="chk"><input type="checkbox" name="pdfProj" ${s.pdfProj!==false?'checked':''}> Stunden je Projekt im PDF zeigen</label></section>
   <section class="card" style="grid-column:1/-1"><h2>Daten &amp; Speicherort</h2>
    <p class="privacy">${privacyHtml(1)}</p>
-   <p style="margin:0">${S.store==='cloud'?'Deine Daten liegen privat in deinem Claude-Konto (nur für dich sichtbar) und zusätzlich als Kopie auf diesem Gerät. So sind sie auch auf anderen Geräten verfügbar.':'Deine Daten liegen auf diesem iPhone. Lege regelmäßig eine Sicherung an, besonders bevor du die App vom Home-Bildschirm löschst oder das Gerät wechselst.'} Aktuell: <b>${S.entries.size}</b> Einträge, <b>${S.absences.size}</b> Abwesenheitstage.</p>
+   <p style="margin:0">${S.store==='cloud'?'Deine Daten liegen privat in deinem Claude-Konto (nur für dich sichtbar) und zusätzlich als Kopie auf diesem Gerät. So sind sie auch auf anderen Geräten verfügbar.':'Deine Daten liegen auf diesem iPhone. Lege regelmäßig eine Sicherung an, besonders bevor du die App vom Home-Bildschirm löschst oder das Gerät wechselst.'} Aktuell: <b>${ALL.entries.size}</b> Einträge, <b>${ALL.absences.size}</b> Abwesenheitstage${s.multi?' (beide Arbeitgeber)':''}.${bkGet().t?` Letzte Sicherung: <b>${shortDate(ymd(new Date(bkGet().t)))}</b>.`:''}</p>
+   ${S.store==='cloud'?'':`<label style="max-width:320px">An Sicherung erinnern<select name="backupDays">${[[14,'Alle 14 Tage'],[30,'Alle 30 Tage'],[90,'Alle 90 Tage'],[0,'Nicht erinnern']].map(([v,l])=>`<option value="${v}" ${+s.backupDays===v?'selected':''}>${l}</option>`).join('')}</select></label>`}
    <div class="btnrow"><button type="button" class="btn b-sec" data-act="backup">Sicherung herunterladen (JSON)</button><button type="button" class="btn b-sec" data-act="restore">Sicherung einspielen</button>
    ${demo?'<button type="button" class="btn b-sec" data-act="undemo">Beispieldaten entfernen</button>':'<button type="button" class="btn b-sec" data-act="demo">Beispieldaten laden</button>'}
    <button type="button" class="btn b-dan" data-act="wipe">Alle Daten löschen</button></div><div id="wipeBox"></div></section>
@@ -1154,20 +1289,21 @@ function renderSet(){const s=S.settings,demo=[...S.entries.values()].some(e=>e.d
 function readSet(f){const s={...S.settings};['name','pnr','company','project','state','trackStart','overnight','csvSep'].forEach(k=>{if(f[k])s[k]=f[k].value.trim()});
   const num=v=>{v=parseFloat(String(v||'').replace(/\s|€/g,'').replace(',','.'));return Number.isFinite(v)&&v>0?Math.round(v*100)/100:0};
   s.mode=f.querySelector('[name=mode]:checked')?.value||'fest';if(f.showProj)s.showProj=f.showProj.checked;if(f.showNote)s.showNote=f.showNote.checked;if(f.wage)s.wage=num(f.wage.value);if(f.miniLimit)s.miniLimit=num(f.miniLimit.value);
-  if(f.t0)s.target=WDS.map((_,i)=>Math.max(0,Math.min(1440,parseDur(f['t'+i].value))));if(f.startBalance)s.startBalance=parseDur(f.startBalance.value);s.autoBreak=f.autoBreak.checked;s.signature=f.signature.checked;return s}
+  if(f.t0)s.target=WDS.map((_,i)=>Math.max(0,Math.min(1440,parseDur(f['t'+i].value))));if(f.startBalance)s.startBalance=parseDur(f.startBalance.value);s.autoBreak=f.autoBreak.checked;s.signature=f.signature.checked;s.pdfProj=f.pdfProj.checked;if(f.backupDays)s.backupDays=+f.backupDays.value;
+  const half=v=>Math.round(num(v)*2)/2,yy=new Date().getFullYear();s.vacDays=half(f.vacDays.value);s.vacCarry=half(f.vacCarry.value);s.vacCarryY=yy;return s}
 
 /* ===================== Beispieldaten ===================== */
 function loadDemo(){let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;const notes=['Angebot Kunde Müller','Team-Meeting','Monatsabschluss','Support-Tickets','Schulung neues ERP','Konzept Website','',''];const projs=['Buchhaltung','Kunde Müller','Intern','Website-Relaunch'];
   const at=(d,h)=>{const x=parse(d);x.setHours(0,0,0,0);return x.getTime()+h*36e5};
   let d=addD(today(),-35);const vac=[addD(monday(today()),-14),addD(monday(today()),-13)],sick=addD(monday(today()),-5),night=addD(monday(today()),-17);
   for(;d<today();d=addD(d,1)){if(wdi(d)>4||holidays(+d.slice(0,4))[d])continue;
-    if(vac.includes(d)){Repo.putAbsence({id:d,date:d,type:'urlaub',half:false,note:'',demo:true});continue}
-    if(d===sick){Repo.putAbsence({id:d,date:d,type:'krank',half:false,note:'',demo:true});continue}
-    if(d===night){Repo.putEntry({id:'demo'+d,demo:true,start:at(d,22),end:at(d,30.5),breaks:[{s:at(d,26),e:at(d,26.5)}],pauseMin:0,project:'Intern',note:'Server-Umzug (Nachtschicht)'});continue}
+    if(vac.includes(d)){Repo.putAbsence({date:d,type:'urlaub',half:false,note:'',demo:true});continue}
+    if(d===sick){Repo.putAbsence({date:d,type:'krank',half:false,note:'',demo:true});continue}
+    if(d===night){Repo.putEntry({id:'demo'+(CUR==='2'?'2-':'')+d,...(CUR==='2'?{emp:'2'}:{}),demo:true,start:at(d,22),end:at(d,30.5),breaks:[{s:at(d,26),e:at(d,26.5)}],pauseMin:0,project:'Intern',note:'Server-Umzug (Nachtschicht)'});continue}
     const s=7.5+Math.round(rnd()*6)/4,len=7.75+Math.round(rnd()*8)/4,b=12+Math.round(rnd()*4)/4,bl=.5+(rnd()>.7?.25:0);
-    Repo.putEntry({id:'demo'+d,demo:true,start:at(d,s),end:at(d,s+len+bl),breaks:[{s:at(d,b),e:at(d,b+bl)}],pauseMin:0,project:projs[Math.floor(rnd()*projs.length)],note:notes[Math.floor(rnd()*notes.length)]})}
+    Repo.putEntry({id:'demo'+(CUR==='2'?'2-':'')+d,...(CUR==='2'?{emp:'2'}:{}),demo:true,start:at(d,s),end:at(d,s+len+bl),breaks:[{s:at(d,b),e:at(d,b+bl)}],pauseMin:0,project:projs[Math.floor(rnd()*projs.length)],note:notes[Math.floor(rnd()*notes.length)]})}
   toast('Beispieldaten der letzten 5 Wochen geladen')}
-function removeDemo(){[...S.entries.values()].filter(e=>e.demo).forEach(e=>Repo.delEntry(e.id));[...S.absences.values()].filter(a=>a.demo).forEach(a=>Repo.delAbsence(a.id));toast('Beispieldaten entfernt')}
+function removeDemo(){[...S.entries.values()].filter(e=>e.demo).forEach(e=>Repo.delEntry(e.id));[...S.absences].filter(([,a])=>a.demo).forEach(([d])=>Repo.delAbsence(d));toast('Beispieldaten entfernt')}
 
 /* ===================== Toast ===================== */
 let TT=null;
@@ -1175,10 +1311,11 @@ function toast(msg,undo){const t=$('#toast'),b=t.querySelector('button');t.query
 
 /* ===================== Ereignisse ===================== */
 document.addEventListener('click',async ev=>{const el=ev.target;
+  const em=el.closest('button[data-emp]');if(em)return switchEmp(em.dataset.emp);
   const act=el.closest('[data-act]')?.dataset.act;
   if(act){if(['start','pause','resume','stop'].includes(act))return stamp(act);
     if(act==='demo')return loadDemo();if(act==='undemo')return removeDemo();
-    if(act==='backup')return saveFile(`Stechuhr_Sicherung_${today()}.json`,JSON.stringify(Repo.exportAll(),null,1));
+    if(act==='backup')return doBackup();if(act==='bklater'){bkSet({later:Date.now()+7*864e5});return renderView()}
     if(act==='restore')return $('#fileIn').click();
     if(act==='wipe'){$('#wipeBox').innerHTML='<div class="notice" style="margin:12px 0 0"><p><b>Wirklich alle Einträge, Abwesenheiten und Einstellungen löschen?</b> Das kann nicht rückgängig gemacht werden – lade vorher eine Sicherung herunter.</p><div class="btnrow"><button type="button" class="btn b-sec" data-act="wipeno">Abbrechen</button><button type="button" class="btn b-dan" data-act="wipeyes">Ja, alles löschen</button></div></div>';return}
     if(act==='wipeno'){$('#wipeBox').innerHTML='';return}
@@ -1211,7 +1348,12 @@ $('#prevPdf').onclick=()=>pdfPreview(report(R.kind,R.anchor));
 $('#expCsv').onclick=()=>{const r=report(R.kind,R.anchor);saveFile(fileBase(r)+'.csv',toCsv(r))};
 $('#expPdf').onclick=async ev=>{const b=ev.currentTarget,r=report(R.kind,R.anchor);b.disabled=true;b.textContent='PDF wird erstellt …';
   try{const buf=await toPdf(r);await saveFile(fileBase(r)+'.pdf',buf)}catch(e){console.warn(e);toast('PDF konnte nicht erstellt werden. Bitte Internetverbindung prüfen und erneut versuchen.')}finally{b.disabled=false;b.textContent='PDF-Stundenzettel'}};
-$('#setBody').addEventListener('change',ev=>{const f=$('#sf');if(!f||!ev.target.name)return;const s=readSet(f);Repo.putSettings(s);
+$('#setBody').addEventListener('change',ev=>{const f=$('#sf');if(!f||!ev.target.name)return;const nm=ev.target.name;
+  if(nm==='en1'||nm==='en2'){const id=nm[2];Repo.putSettings({...empSet(id),company:ev.target.value.trim()},id);updateEmp();$$('.notefor b',f).forEach(b=>b.textContent=empName(CUR));return}
+  if(nm==='multi'){const on=ev.target.checked,run=anyActive();if(!on&&run&&empOf(run)==='2'){toast(`Bitte zuerst bei ${empName('2')} ausstempeln.`);ev.target.checked=true;return}
+    Repo.putSettings({...S.settings,multi:on});if(on&&!ROOT.emp2)Repo.putSettings({...defaults(),state:ROOT.state,...Object.fromEntries(GLOBAL.map(k=>[k,ROOT[k]]))},'2');
+    updateEmp();renderSet();toast(on?'Zweiter Arbeitgeber aktiv. Trage oben die Namen ein.':'Nur noch ein Arbeitgeber. Die Daten des zweiten bleiben gespeichert.');return}
+  const s=readSet(f);Repo.putSettings(s);if(nm==='vacDays'||nm==='vacCarry'){$('#vacInfo').innerHTML=vacInfo();ev.target.value=s[nm]?fnum(s[nm]):''}
   if(['mode','wage','miniLimit'].includes(ev.target.name)){renderSet();if(ev.target.name==='mode')toast(s.mode==='minijob'?'Minijob-Modus aktiv: ohne Sollzeit, mit Verdienst':'Feste Arbeitszeit aktiv');return}
   if($('#wsum'))$('#wsum').textContent=hm(s.target.reduce((a,b)=>a+b,0));
   if(/^t\d$/.test(ev.target.name))ev.target.value=s.target[+ev.target.name[1]]?hm(s.target[+ev.target.name[1]]):'0';if(ev.target.name==='startBalance')ev.target.value=s.startBalance?sg(s.startBalance):''});
@@ -1220,7 +1362,8 @@ $('#fileIn').onchange=async ev=>{const file=ev.target.files[0];ev.target.value='
 window.addEventListener('hashchange',route);
 window.addEventListener('storage',ev=>{if(ev.key===LS_KEY&&!Repo.remote){const d=Local.read();if(d)Repo.apply(d,false)}});
 let LASTMIN=-1,LASTDAY=today();
-setInterval(()=>{if(VIEW==='stempeln')updateClock();const n=new Date();if(n.getMinutes()!==LASTMIN){LASTMIN=n.getMinutes();if(active()||today()!==LASTDAY){LASTDAY=today();changed()}}},1000);
+setInterval(()=>{if(VIEW==='stempeln')updateClock();const n=new Date();if(n.getMinutes()!==LASTMIN){LASTMIN=n.getMinutes();if(anyActive()||today()!==LASTDAY){LASTDAY=today();changed()}checkForgotten()}},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkForgotten()});
 
 $('#ver').textContent='v'+APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn('SW',e)));

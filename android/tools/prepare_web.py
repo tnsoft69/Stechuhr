@@ -44,8 +44,8 @@ rep("['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',",
 rep("read(){try{return JSON.parse(localStorage.getItem(LS_KEY)||'null')}catch{return null}},",
     "read(){const A=window.StechuhrAndroid;if(A){try{const t=A.load();if(t)return JSON.parse(t)}catch{}}"
     "try{return JSON.parse(localStorage.getItem(LS_KEY)||'null')}catch{return null}},")
-rep("write(){try{localStorage.setItem(LS_KEY,JSON.stringify({v:1,synced:S.synced,settings:S.settings,entries:[...S.entries.values()],absences:[...S.absences.values()]}))}catch{}}",
-    "write(){const t=JSON.stringify({v:1,synced:S.synced,settings:S.settings,entries:[...S.entries.values()],absences:[...S.absences.values()]});"
+rep("write(){try{localStorage.setItem(LS_KEY,JSON.stringify({v:1,synced:S.synced,settings:ROOT,entries:[...ALL.entries.values()],absences:[...ALL.absences.values()]}))}catch{}}",
+    "write(){const t=JSON.stringify({v:1,synced:S.synced,settings:ROOT,entries:[...ALL.entries.values()],absences:[...ALL.absences.values()]});"
     "try{window.StechuhrAndroid?.store(t)}catch{}try{localStorage.setItem(LS_KEY,t)}catch{}}")
 
 # 4) Dateien über den Android-Speicherdialog sichern
