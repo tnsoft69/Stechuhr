@@ -577,6 +577,33 @@ label.chk input,.modepick input{box-shadow:none;accent-color:var(--p2)}
  .btnrow{gap:12px}.cal{gap:5px}.cell{border-radius:12px;box-shadow:2px 3px 7px var(--sd)}.cell.today{box-shadow:inset 0 0 0 2.5px var(--red)}
  .box{border-radius:28px 28px 0 0}.kpis,.rextra{gap:14px}#repKpis{gap:12px}.setgrid{gap:18px}
 }
+/* v3.1 Urlaub: Knöpfe auf der Startseite, Eintragen-Dialog, Statistik */
+.vacrow{display:flex;gap:14px;margin-top:14px}.vacrow .btn{flex:1;min-width:0;min-height:52px;padding:0 10px;font-size:16px}.vacrow svg{flex:none}
+#v-urlaub .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}#v-urlaub .kpi{min-height:92px}
+.vacbar{display:flex;gap:2px;height:14px;border-radius:99px;background:var(--soft);box-shadow:var(--in);overflow:hidden;margin:4px 0 14px}
+.vacbar u,.vm u,.vkey .u{background:var(--pri)}.vacbar s,.vm s,.vkey .s{background:repeating-linear-gradient(45deg,var(--pri) 0 2.5px,var(--plan) 2.5px 7px)}
+.vkey{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:0 0 6px}.vkey i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:7px;vertical-align:-2px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px;align-items:start}.vgrid .panel{padding-bottom:20px}.vgrid h2{margin-bottom:14px}
+.vm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.vm div{display:flex;flex-direction:column;align-items:center}.vm b{color:var(--ink);font-size:13.5px;height:20px}.vm span{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;height:130px;width:100%;max-width:24px;border-bottom:1.5px solid var(--line);margin-bottom:6px}
+.vm s,.vm u{display:block;border-radius:2px}.vm span>:first-child{border-radius:5px 5px 2px 2px}
+.vlist{list-style:none;margin:0;padding:0}.vlist button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 2px;min-height:56px;font:inherit;color:inherit;cursor:pointer}.vlist li:first-child button{border-top:0}
+.vlist b{font-size:16px;font-weight:600}.vlist b+b{text-align:right;white-space:nowrap}.vlist small{font-size:14px;color:var(--mute);overflow-wrap:anywhere}.vlist small+small{text-align:right}
+.vacask{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.vacask label{flex:1 1 200px}.vacask p{flex:1 1 100%;margin:0}
+.vsum{margin:16px 0 0;padding:14px 16px;border-radius:18px;background:var(--soft);box-shadow:var(--in);font-size:15px}.vsum p{margin:4px 0 0;color:var(--mute);font-size:14px}.vsum p.neg{color:var(--neg)}.vsum b{font-size:17px}
+#vacBox .vac{display:grid;gap:4px}#vacBox .btnrow{margin-top:12px;justify-content:flex-start}
+@media(max-width:600px){.vacrow{gap:10px}.vacrow .btn{font-size:14.5px;padding:0 6px;gap:6px}#v-urlaub .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#v-urlaub .kpi{min-height:78px}.vm{gap:3px}#v-urlaub .toolbar .b-pri{flex:1 1 100%}}
+/* v3.1 Farbe je Arbeitgeber */
+.empbar .segc button i{background:var(--dot)!important}.empbar .segc button[aria-pressed=true] i{background:currentColor!important}
+.edot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--dot);margin-right:8px}
+.emps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 32px}.emps>div{display:grid;gap:14px;align-content:start}
+.hues{border:0;margin:0;padding:0;min-width:0}.hues legend{padding:0;font-size:14px;font-weight:600;margin-bottom:8px}.hues>div{display:flex;flex-wrap:wrap;gap:4px}
+.hues label{position:relative;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;margin:0}.hues label input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;min-height:0;cursor:pointer}
+.hues label i{width:32px;height:32px;border-radius:50%;background:var(--dot);pointer-events:none}.hues label:has(:checked) i{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--dot)}.hues label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:-1px;border-radius:12px}
+.huer{display:block;font-size:14px}.huer input{appearance:none;-webkit-appearance:none;display:block;width:100%;height:44px;min-height:44px;padding:0;margin:0;background:none;box-shadow:none;border:0}
+.huer input::-webkit-slider-runnable-track{height:16px;border-radius:99px;background:var(--rb)}.huer input::-moz-range-track{height:16px;border-radius:99px;background:var(--rb)}
+.huer input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-7px;border-radius:50%;background:var(--dot);border:4px solid #fff;box-shadow:0 2px 8px rgba(10,25,50,.45)}.huer input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--dot);border:4px solid #fff;box-shadow:0 2px 8px rgba(10,25,50,.45)}
+@media(max-width:350px){.vacrow{flex-wrap:wrap}.vacrow .btn{flex:1 1 100%}}
 @media(max-width:350px){nav.tabs a{font-size:10px;letter-spacing:-.02em}}
 @media(forced-colors:active){.kpi,.panel,.card,.btn,.ibtn,input,select{border:1px solid}}
 </style>
@@ -619,6 +646,7 @@ html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
         <div class="sub" id="timerSub">Heute noch keine Arbeitszeit erfasst.</div>
         <div class="sub" id="progTxt"></div>
         <div class="btnrow" id="stampBtns"></div>
+        <div class="vacrow"><button class="btn b-sec" data-act="vacnew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Urlaub eintragen</button><a class="btn b-sec" href="#urlaub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg>Urlaubsstatistik</a></div>
       </div>
       <div class="controls">
         <label id="projL">Projekt / Tätigkeit <input id="proj" list="projList" placeholder="z. B. Kunde Müller, Buchhaltung" autocomplete="off"></label>
@@ -646,6 +674,18 @@ html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
     <div id="calBody"></div>
     <div class="legend" id="legend"></div>
     <div id="vacBox"></div>
+  </div>
+</section>
+
+<section id="v-urlaub" class="view" hidden>
+  <div class="band"><div class="wrap pagehead"><h1 id="vacTitle">Urlaub</h1><p id="vacSub"></p></div></div>
+  <div class="wrap pad">
+    <div class="toolbar">
+      <div class="navgrp"><button class="ibtn" id="vacPrev" aria-label="Voriges Jahr">‹</button><button class="btn b-sec" id="vacNow">Dieses Jahr</button><button class="ibtn" id="vacNext" aria-label="Nächstes Jahr">›</button></div>
+      <span class="spacer"></span>
+      <button class="btn b-pri" data-act="vacnew">+ Urlaub eintragen</button>
+    </div>
+    <div id="vacBody"></div>
   </div>
 </section>
 
@@ -706,7 +746,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const days=(a,b)=>{const l=[];for(let d=a;d<=b;d=addD(d,1))l.push(d);return l};
 const parseDur=v=>{v=String(v||'').trim().replace(',','.');if(!v)return 0;const neg=v.startsWith('-');v=v.replace(/^[-+]/,'');let m;if(v.includes(':')){const[h,mi]=v.split(':');m=(+h||0)*60+(+mi||0)}else m=Math.round((+v||0)*60);return neg?-m:m};
 const fnum=n=>String(+n.toFixed(2)).replace('.',',');
-const APP_VERSION='3.0.0',APP_COPY='© 2026 Thomas Nagel',PDF_COPY='© 2026 tnSoft';
+const APP_VERSION='3.1.0',APP_COPY='© 2026 Thomas Nagel',PDF_COPY='© 2026 tnSoft';
 const eur=v=>{const s=(Math.round((v||0)*100)/100).toFixed(2).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+s[1]+' €'};
 /* Minijob: Verdienstgrenze je Monat (EUR) und gesetzlicher Mindestlohn je Jahr */
 const MINI={2022:520,2023:520,2024:538,2025:556,2026:603,2027:633},MINLOHN={2023:12,2024:12.41,2025:12.82,2026:13.90,2027:14.60};
@@ -735,11 +775,12 @@ function holidays(y){const st=S.settings.state,key=y+st;if(HC[key])return HC[key
   Eintrag:     {id, start:ms, end:ms|null, breaks:[{s:ms,e:ms|null}], pauseMin, project, note, updatedAt}
   Abwesenheit: {id:'YYYY-MM-DD', date, type, half:boolean, note}
   Einstellungen: siehe defaults()
+  hue = Farbton des Arbeitgebers (0–359, -1 = Grau, null = Standard), siehe HUETOK.
   Zwei Arbeitgeber: Einträge/Abwesenheiten von Arbeitgeber 2 tragen emp:'2' (Abwesenheits-id 'YYYY-MM-DD_2').
   Dessen Einstellungen liegen in settings.emp2, gemeinsame (GLOBAL) immer auf oberster Ebene.
   ALL/ROOT = alles, S = Ansicht des gewählten Arbeitgebers (CUR). Ältere Daten ohne emp gehören zu Arbeitgeber 1. */
 const ABS={urlaub:{l:'Urlaub',c:'#7c6cf0',credit:1},krank:{l:'Krankheit',c:'#e0566b',credit:1},fortbildung:{l:'Fortbildung / Dienstreise',c:'#1f9e90',credit:1},sonder:{l:'Sonderurlaub / bezahlt frei',c:'#8a94a6',credit:1},gleitzeit:{l:'Überstundenabbau',c:'#e0952a',credit:0}};
-const defaults=()=>({name:'',company:'',project:'',pnr:'',target:[480,480,480,480,480,0,0],state:'DE',trackStart:'',startBalance:0,autoBreak:false,overnight:'start',csvSep:';',signature:true,pdfLogo:true,mode:'fest',wage:0,miniLimit:0,showProj:true,showNote:true,multi:false,vacDays:0,vacCarry:0,vacCarryY:0,backupDays:30,pdfProj:true});
+const defaults=()=>({name:'',company:'',project:'',pnr:'',target:[480,480,480,480,480,0,0],state:'DE',trackStart:'',startBalance:0,autoBreak:false,overnight:'start',csvSep:';',signature:true,pdfLogo:true,mode:'fest',wage:0,miniLimit:0,showProj:true,showNote:true,multi:false,vacDays:0,vacCarry:0,vacCarryY:0,hue:null,backupDays:30,pdfProj:true});
 const S={entries:new Map(),absences:new Map(),settings:defaults(),synced:false};
 const ALL={entries:new Map(),absences:new Map()},GLOBAL=['name','csvSep','signature','showProj','showNote','multi','backupDays','pdfProj'],EMP_KEY='stechuhr.emp';
 let IDX=null,BAL={},EFF=null,ROOT=defaults(),CUR='1';try{if(localStorage.getItem(EMP_KEY)==='2')CUR='2'}catch{}
@@ -855,10 +896,22 @@ function summarize(list){const r={soll:0,sollAll:0,ist:0,brk:0,saldo:0,work:0,ur
     if(s.hol&&S.settings.target[wdi(s.d)]>0)r.hol++;
     if(s.ab){const f=s.ab.half?.5:1;if(s.ab.type==='urlaub')r.url+=f;else if(s.ab.type==='krank')r.krank+=f;else r.other+=f}}
   r.pay=r.ist/60*wage();return r}
+/* Zählt der Tag als Urlaubstag? Feste Arbeitszeit: Tage mit Sollzeit ohne Feiertag. Minijob: jeder Tag. */
+const vacCounts=d=>MJ()||(S.settings.target[wdi(d)]>0&&!holidays(+d.slice(0,4))[d]);
+/* Genommene und geplante Urlaubstage eines Jahres, gesamt und je Monat */
+function vacDays(y){const r={taken:0,plan:0,months:MON.map(()=>({taken:0,plan:0}))};
+  for(const[d,a]of S.absences){if(a.type!=='urlaub'||+d.slice(0,4)!==y||!vacCounts(d))continue;const k=d<=today()?'taken':'plan',f=a.half?.5:1;r[k]+=f;r.months[+d.slice(5,7)-1][k]+=f}
+  return r}
 /* Urlaubskonto eines Jahres (nur wenn ein Anspruch eingetragen ist) */
-function vacation(y){const s=S.settings,all=(+s.vacDays||0)+(+s.vacCarryY===y?+s.vacCarry||0:0);if(!(+s.vacDays>0))return null;let taken=0,plan=0;
-  for(const[d,a]of S.absences){if(a.type!=='urlaub'||+d.slice(0,4)!==y)continue;if(!MJ()&&(!(s.target[wdi(d)]>0)||holidays(y)[d]))continue;const f=a.half?.5:1;if(d<=today())taken+=f;else plan+=f}
+function vacation(y){const s=S.settings,all=(+s.vacDays||0)+(+s.vacCarryY===y?+s.vacCarry||0:0);if(!(+s.vacDays>0))return null;const{taken,plan}=vacDays(y);
   return{y,all,taken,plan,rest:all-taken-plan}}
+/* Zusammenhängende Urlaube eines Jahres; Wochenenden und Feiertage dazwischen trennen nicht */
+function vacPeriods(y){const l=[],free=d=>!!holidays(+d.slice(0,4))[d]||(!MJ()&&!(S.settings.target[wdi(d)]>0));
+  for(const[d,a]of[...S.absences].filter(([d,a])=>a.type==='urlaub'&&+d.slice(0,4)===y).sort((x,z)=>x[0]<z[0]?-1:1)){
+    const p=l[l.length-1],half=!!a.half,note=a.note||'';let join=!!p&&p.half===half&&p.note===note;
+    if(join)for(let x=addD(p.to,1);x<d;x=addD(x,1))if(!free(x)){join=false;break}
+    const n=vacCounts(d)?(half?.5:1):0;if(join){p.to=d;p.n+=n}else l.push({from:d,to:d,half,note,n})}
+  return l}
 /* Nettostunden je Projekt; Einträge zählen zum Tag ihres Beginns */
 function projects(r){const m=new Map(),t=Date.now();let sum=0;for(const e of S.entries.values()){const d=startDay(e);if(d<r.from||d>r.to)continue;const n=entryNet(e,t),k=(e.project||'').trim();m.set(k,(m.get(k)||0)+n);sum+=n}
   const l=[...m].map(([k,v])=>({k:k||'Ohne Projekt',none:!k,v})).sort((a,b)=>a.none-b.none||b.v-a.v),diff=r.sum.ist-sum;
@@ -868,13 +921,31 @@ const active=()=>{for(const e of S.entries.values())if(e.end==null)return e;retu
 const anyActive=()=>{for(const e of ALL.entries.values())if(e.end==null)return e;return null};
 const openBreak=e=>e&&(e.breaks||[]).find(b=>b.e==null);
 
+/* ===================== Farbe je Arbeitgeber =====================
+  Gewählt wird nur der Farbton. Helligkeit und Sättigung je Verwendung stehen fest (OKLCH: hell, dunkel),
+  damit Schrift und Knöpfe bei jeder Farbe lesbar bleiben. Ohne Auswahl gelten die Farben aus dem Stylesheet. */
+const HUETOK={'--pri':[.49,.2,.77,.13],'--sky':[.55,.21,.72,.15],'--brand':[.49,.2,.77,.13],'--p1':[.59,.2,.59,.2],'--p2':[.49,.2,.49,.2],'--a1':[.49,.2,.59,.17],'--a2':[.72,.15,.8,.11],'--plan':[.84,.08,.42,.08],'--h1':[.92,.04,.29,.055],'--h2':[.85,.075,.38,.09],'--h3':[.74,.13,.5,.14],'--h4':[.49,.2,.59,.17]};
+const HUES=[[259,'Blau'],[186,'Petrol'],[148,'Grün'],[85,'Gold'],[52,'Orange'],[25,'Rot'],[350,'Pink'],[305,'Violett'],[-1,'Grau']],HUEDEF={1:259,2:186};
+function okHex(L,C,H){const a=H*Math.PI/180;for(let c=C;;c-=.004){c=Math.max(0,c);const x=c*Math.cos(a),y=c*Math.sin(a),l=(L+.3963377774*x+.2158037573*y)**3,m=(L-.1055613458*x-.0638541728*y)**3,s=(L-.0894841775*x-1.291485548*y)**3;
+  const rgb=[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s];
+  if(c===0||rgb.every(v=>v>=-.0005&&v<=1.0005))return'#'+rgb.map(v=>{v=Math.min(1,Math.max(0,v));return Math.round(255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055)).toString(16).padStart(2,'0')}).join('')}}
+const hueCss=(k,h)=>{const[a,b,c,d]=HUETOK[k],g=h<0?0:1;return`light-dark(${okHex(a,b*g,h)},${okHex(c,d*g,h)})`};
+const hueOf=id=>{const h=empSet(id).hue;return Number.isFinite(h)?h:null},empHue=id=>hueOf(id)??HUEDEF[id],empDot=id=>hueCss('--sky',empHue(id));
+let THEME;
+function applyHue(h){if(THEME===h)return;THEME=h;for(const k in HUETOK)h==null?document.body.style.removeProperty(k):document.body.style.setProperty(k,hueCss(k,h))}
+const RAINBOW=`linear-gradient(90deg,${Array.from({length:19},(_,i)=>okHex(.62,.2,i*20)).join(',')})`;
+const hueHtml=id=>{const h=empHue(id);return`<fieldset class="hues"><legend>Farbe</legend><div>${HUES.map(([v,l])=>`<label title="${l}" style="--dot:${hueCss('--sky',v)}"><input type="radio" name="hue${id}" value="${v}" aria-label="${l}" ${h===v?'checked':''}><i></i></label>`).join('')}</div></fieldset>
+   <label class="huer" style="--dot:${hueCss('--sky',h<0?0:h)};--rb:${RAINBOW}">Eigener Farbton<input type="range" name="hrg${id}" min="0" max="359" value="${h<0?0:h}"></label>`};
+function setHue(id,h){Repo.putSettings({...empSet(id),hue:h===HUEDEF[id]?null:h},id);updateEmp();hueNote()}
+function hueNote(){const p=$('#hueNote');if(!p)return;const a=empHue('1'),b=empHue('2'),d=Math.abs(a-b);p.textContent=MULTI()&&(a<0||b<0?a===b:Math.min(d,360-d)<15)?'Beide Arbeitgeber haben fast dieselbe Farbe. Mit verschiedenen Farben erkennst du schneller, wo du stempelst.':''}
+
 /* ===================== Rendering-Steuerung ===================== */
 let VIEW='stempeln',PEND=false;
 function changed(){IDX=null;BAL={};EFF=null;if(PEND)return;PEND=true;requestAnimationFrame(()=>{PEND=false;renderView()});setTimeout(()=>{if(PEND){PEND=false;renderView()}},300)}
-function updateEmp(){document.body.dataset.emp=CUR;$('#empBar').hidden=!MULTI();if(!MULTI())return;const run=anyActive(),sw=$('#empSw');
-  const t=['1','2'].map(id=>`<button type="button" data-emp="${id}" aria-pressed="${id===CUR}"><i></i><span>${esc(empName(id))}</span>${run&&empOf(run)===id?'<em>läuft</em>':''}</button>`).join('');if(sw._t!==t){sw._t=t;sw.innerHTML=t}} /* nur bei Änderung neu zeichnen, damit kein Antippen verloren geht */
-function renderView(){updateEmp();updateProjects();if(VIEW==='stempeln')renderStamp();else if(VIEW==='kalender')renderCal();else if(VIEW==='auswertung')renderRep();else if(VIEW==='einstellungen'&&!$('#setBody').contains(document.activeElement))renderSet()}
-function route(){const h=location.hash.slice(1);VIEW=['stempeln','kalender','auswertung','einstellungen'].includes(h)?h:'stempeln';
+function updateEmp(){document.body.dataset.emp=CUR;applyHue(hueOf(CUR));$('#empBar').hidden=!MULTI();if(!MULTI())return;const run=anyActive(),sw=$('#empSw');
+  const t=['1','2'].map(id=>`<button type="button" data-emp="${id}" aria-pressed="${id===CUR}" style="--dot:${empDot(id)}"><i></i><span>${esc(empName(id))}</span>${run&&empOf(run)===id?'<em>läuft</em>':''}</button>`).join('');if(sw._t!==t){sw._t=t;sw.innerHTML=t}} /* nur bei Änderung neu zeichnen, damit kein Antippen verloren geht */
+function renderView(){updateEmp();updateProjects();if(VIEW==='stempeln')renderStamp();else if(VIEW==='kalender')renderCal();else if(VIEW==='urlaub'){if(!$('#vacBody').contains(document.activeElement)||document.activeElement.tagName!=='INPUT')renderVac()}else if(VIEW==='auswertung')renderRep();else if(VIEW==='einstellungen'&&!$('#setBody').contains(document.activeElement))renderSet()}
+function route(){const h=location.hash.slice(1);VIEW=['stempeln','kalender','urlaub','auswertung','einstellungen'].includes(h)?h:'stempeln';
   $$('.view').forEach(v=>v.hidden=v.id!=='v-'+VIEW);$$('nav.tabs a').forEach(a=>a.dataset.v===VIEW?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(VIEW==='einstellungen'){updateEmp();renderSet()}else renderView()}
 function updateProjects(){const set=new Set();S.entries.forEach(e=>e.project&&set.add(e.project));$('#projList').innerHTML=[...set].sort().map(p=>`<option value="${esc(p)}">`).join('')}
@@ -1018,9 +1089,59 @@ function renderCal(){
       for(const e of s.es){const{work,brk}=segs(e,t);work.forEach(([x,y])=>{if(P(y)>P(x))bars+=`<span class="w" style="left:${P(x)}%;width:${P(y)-P(x)}%"></span>`});brk.forEach(([x,y])=>{if(P(y)>P(x))bars+=`<span class="k" style="left:${P(x)}%;width:${P(y)-P(x)}%"></span>`})}
       const T=s.ab&&ABS[s.ab.type];if(T||s.hol)bars=`<span class="a" style="--c:${T?T.c:'var(--mute)'}">${esc(T?T.l+(s.ab.half?' (½)':''):s.hol)}</span>`+bars;
       return `<button class="wrow" data-day="${s.d}"><span class="dl"><b>${WDS[wdi(s.d)]}${s.d===today()?' ·':''}</b><span>${dm(s.d)}</span></span><span class="tl">${bars}</span><span class="num"><b>${s.net>0?hm(s.net):'–'}</b>${Math.round(s.brk)>0?`<span class="hint">Pause ${hm(s.brk)}</span> `:''}${s.saldo!=null&&(s.net>0||s.soll>0)?`<span class="${cls(s.saldo)}">${ui(sg(s.saldo))}</span>`:''}</span></button>`}).join('')}</div>`}
-  {const v=vacation(+C.anchor.slice(0,4));$('#vacBox').innerHTML=v?`<section class="panel vac"><div><b>Resturlaub ${v.y}: ${fnum(v.rest)} ${v.rest===1?'Tag':'Tage'}</b><span>${fnum(v.taken)} genommen · ${fnum(v.plan)} geplant · ${fnum(v.all)} insgesamt</span></div><i class="${v.rest<0?'over':''}"><u style="width:${Math.min(100,v.taken/v.all*100)}%"></u><s style="width:${Math.max(0,Math.min(100-Math.min(100,v.taken/v.all*100),v.plan/v.all*100))}%"></s></i></section>`:''}
+  {const v=vacation(+C.anchor.slice(0,4));$('#vacBox').innerHTML=`<section class="panel vac">${v?`<div><b>Resturlaub ${v.y}: ${tage(v.rest)}</b><span>${fnum(v.taken)} genommen · ${fnum(v.plan)} geplant · ${fnum(v.all)} insgesamt</span></div>${vacBar(v)}`:''}<p class="btnrow" style="margin-bottom:0"><button class="btn b-sec" data-act="vacnew">Urlaub eintragen</button><a class="btn b-sec" href="#urlaub">Urlaubsstatistik</a></p></section>`}
   $('#legend').innerHTML=(C.mode==='monat'?`<span><i class="h1"></i>unter 6 Std.</span><span><i class="h2"></i>6–8 Std.</span><span><i class="h3"></i>8–9 Std.</span><span><i class="h4"></i>ab 9 Std.</span>`:'')+(C.mode==='woche'?`<span><i style="background:var(--sky)"></i>Arbeitszeit</span><span><i style="background:repeating-linear-gradient(45deg,var(--acc) 0 3px,transparent 3px 6px)"></i>Pause</span>`:'')+absTypes().map(([,T])=>`<span><i style="background:${T.c}"></i>${T.l}</span>`).join('');
 }
+
+/* ===================== Urlaub ===================== */
+const V={y:new Date().getFullYear()},tage=n=>fnum(n).replace('-','−')+(Math.abs(n)===1?' Tag':' Tage');
+const span=p=>p.from===p.to?`${WDS[wdi(p.from)]}, ${shortDate(p.from)}`:`${dm(p.from)} – ${shortDate(p.to)}`;
+const vacBar=v=>{const m=Math.max(v.all,v.taken+v.plan)||1;return `<div class="vacbar" aria-hidden="true">${v.taken?`<u style="width:${v.taken/m*100}%"></u>`:''}${v.plan?`<s style="width:${v.plan/m*100}%"></s>`:''}</div>`};
+function renderVac(){const y=V.y,cy=new Date().getFullYear(),v=vacation(y),d=vacDays(y),ps=vacPeriods(y),s=S.settings,carry=+s.vacCarryY===y?+s.vacCarry||0:0,mx=Math.max(1,...d.months.map(m=>m.taken+m.plan));
+  $('#vacTitle').textContent='Urlaub '+y;$('#vacSub').textContent=MULTI()?empName(CUR):'';
+  const k=[...(v?[[tage(v.rest),'Resturlaub',v.rest<0?'neg':'']]:[]),[tage(d.taken),'Genommen'],[tage(d.plan),'Geplant'],...(v?[[tage(v.all),carry?`Anspruch, davon ${fnum(carry)} aus ${y-1}`:'Anspruch']]:[[tage(d.taken+d.plan),'Zusammen']])];
+  const old=y>cy?vacation(cy):null,years=[...new Set([...S.absences].filter(([,a])=>a.type==='urlaub').map(([x])=>+x.slice(0,4)))].sort((a,b)=>b-a);
+  const key='<p class="vkey"><span><i class="u"></i>genommen</span><span><i class="s"></i>geplant</span></p>';
+  $('#vacBody').innerHTML=(v?'':`<form class="notice vacask" id="vacAsk"><p><b>Wie viele Urlaubstage hast du im Jahr?</b> Dann zeige ich dir auch den Resturlaub.</p><label>Jahresanspruch (Tage)<input name="n" inputmode="decimal" placeholder="z. B. 30" autocomplete="off"></label><button class="btn b-pri">Speichern</button></form>`)+
+  `<div class="kpis">${k.map(([b,l,c])=>`<div class="kpi"><b class="${c||''}">${b}</b><span>${l}</span></div>`).join('')}</div>${v?vacBar(v):''}
+  ${old&&old.rest>0?`<p class="hint" style="margin:0 0 20px">Aus ${cy} sind noch ${tage(old.rest)} übrig. Was du davon mitnimmst, trägst du ab Januar in den <a href="#einstellungen">Einstellungen</a> unter „Rest aus ${cy}“ ein.</p>`:''}
+  <div class="vgrid"><section class="panel"><h2>Deine Urlaube</h2>${ps.length?`<ul class="vlist">${ps.map(p=>`<li><button type="button" data-act="vacedit" data-from="${p.from}" data-to="${p.to}"><b>${span(p)}</b><b>${tage(p.n)}</b><small>${esc(p.note)||(p.half?'halbe Tage':'')}</small><small>${p.to<=today()?'genommen':p.from>today()?'geplant':'läuft gerade'}</small></button></li>`).join('')}</ul><p class="hint" style="margin:10px 0 0">Antippen zum Ändern oder Löschen.</p>`:`<p class="empty">Für ${y} ist noch kein Urlaub eingetragen.</p>`}</section>
+  <section class="panel"><h2>Urlaubstage je Monat</h2>${key}<div class="vm" role="list">${d.months.map((m,i)=>{const n=m.taken+m.plan,t=`${MON[i]}: ${tage(m.taken)} genommen, ${tage(m.plan)} geplant`;return `<div role="listitem" title="${t}" aria-label="${t}"><b>${n?fnum(n):''}</b><span>${m.plan?`<s style="height:${m.plan/mx*100}%"></s>`:''}${m.taken?`<u style="height:${m.taken/mx*100}%"></u>`:''}</span>${MON[i][0]}</div>`}).join('')}</div></section>
+  ${years.length>1?`<section class="panel"><h2>Jahre im Vergleich</h2><table class="plain"><tr><td>Jahr</td><td>Genommen</td><td>Geplant</td></tr>${years.map(x=>{const q=vacDays(x);return `<tr><td><b>${x}</b></td><td>${tage(q.taken)}</td><td>${q.plan?tage(q.plan):'–'}</td></tr>`}).join('')}</table></section>`:''}</div>`;
+  const f=$('#vacAsk');if(f)f.onsubmit=ev=>{ev.preventDefault();const n=Math.round((parseFloat(f.n.value.replace(',','.'))||0)*2)/2;if(!(n>0&&n<=366)){toast('Bitte eine Zahl eingeben, z. B. 30.');return}document.activeElement?.blur();Repo.putSettings({...S.settings,vacDays:n});toast(`Jahresanspruch gespeichert: ${tage(n)}`)}}
+$('#vacPrev').onclick=()=>{V.y--;renderVac()};$('#vacNext').onclick=()=>{V.y++;renderVac()};$('#vacNow').onclick=()=>{V.y=new Date().getFullYear();renderVac()};
+/* Was würde ein Urlaub von/bis eintragen? old = bisheriger Zeitraum beim Ändern */
+function vacCalc(from,to,half,old){const add=[],hol=[],other=[],work=[],delta={},f=half?.5:1,touch=(d,n)=>{const y=+d.slice(0,4);delta[y]=(delta[y]||0)+n};
+  const gone=new Set(old?days(old.from,old.to).filter(d=>S.absences.get(d)?.type==='urlaub'):[]);
+  for(const d of days(from,to)){const h=holidays(+d.slice(0,4))[d],a=S.absences.get(d);if(h&&(MJ()||S.settings.target[wdi(d)]>0))hol.push(d);if(h||!vacCounts(d))continue;
+    if(a&&a.type!=='urlaub'){other.push(d);continue}if(a)gone.add(d);if(index()[d])work.push(d);add.push(d);touch(d,f)}
+  for(const d of gone)if(vacCounts(d))touch(d,S.absences.get(d).half?-.5:-1);
+  return{add,hol,other,work,gone:[...gone],delta,n:add.length*f}}
+function vacDialog(old){const a0=old&&S.absences.get(old.from),from=old?.from||today(),to=old?.to||from;
+  openModal(`<div class="mh"><div><h2 tabindex="-1">${old?'Urlaub ändern':'Urlaub eintragen'}</h2>${MULTI()?`<p class="hint" style="margin:6px 0 0">Für ${esc(empName(CUR))}</p>`:''}</div><button class="ibtn" data-close aria-label="Schließen">✕</button></div>
+  <form id="vf" novalidate><div class="fg" style="margin-top:12px"><label>Erster Urlaubstag<input type="date" name="from" value="${from}" required></label><label>Letzter Urlaubstag<input type="date" name="to" value="${to}" min="${from}" required></label></div>
+  <label class="chk"><input type="checkbox" name="half" ${a0?.half?'checked':''}> Nur halbe Tage</label>
+  <label style="margin-top:10px">Bemerkung<input name="note" value="${esc(a0?.note||'')}" placeholder="Optional, z. B. Ostsee" autocomplete="off"></label>
+  <div class="vsum" id="vSum" aria-live="polite"></div>
+  <div class="actions">${old?'<button type="button" class="btn b-dan" id="vDel">Löschen</button><span class="spacer"></span>':''}<button type="button" class="btn b-sec" data-close>Abbrechen</button><button type="submit" class="btn b-pri" id="vOk">${old?'Speichern':'Eintragen'}</button></div></form>`,
+  b=>{const f=$('#vf',b);let c=null;
+    const list=l=>l.length>3?`${l.slice(0,3).map(dm).join(', ')} und ${l.length-3} weitere`:l.map(dm).join(', ');
+    const upd=()=>{const x=f.from.value,z=f.to.value;c=null;let h='';
+      if(!x||!z)h='<p>Bitte beide Tage angeben.</p>';else if(z<x)h='<p class="neg">Der letzte Urlaubstag liegt vor dem ersten.</p>';else if(z>addD(x,365))h='<p class="neg">Bitte höchstens ein Jahr auf einmal eintragen.</p>';
+      else{c=vacCalc(x,z,f.half.checked,old);h=c.n?`<b>${tage(c.n)} Urlaub</b>`:'<b>Kein Urlaubstag</b><p>In diesem Zeitraum liegt kein Tag, für den du Urlaub brauchst.</p>';
+        if(c.n)for(const y of Object.keys(c.delta).map(Number)){const v=vacation(y);if(v){const r=v.rest-c.delta[y];h+=`<p class="${r<0?'neg':''}">${r<0?`${tage(-r)} mehr als dein Anspruch ${y} (${tage(v.all)})`:`Danach bleiben ${y} noch ${fnum(r)} von ${fnum(v.all)} Urlaubstagen`}</p>`}}
+        if(c.hol.length)h+=`<p>Feiertage zählen nicht: ${c.hol.map(d=>`${esc(holidays(+d.slice(0,4))[d])} (${dm(d)})`).join(', ')}</p>`;
+        if(c.other.length)h+=`<p>Schon anders belegt und bleibt so: ${c.other.length>3?list(c.other):c.other.map(d=>`${esc(ABS[S.absences.get(d).type]?.l||'')} (${dm(d)})`).join(', ')}</p>`;
+        if(c.work.length)h+=`<p>Hier sind schon Arbeitszeiten erfasst: ${list(c.work)}</p>`;
+        if(MJ()&&c.n)h+='<p>Im Minijob zählt jeder Tag im Zeitraum. Trage nur Tage ein, an denen du sonst arbeiten würdest.</p>'}
+      $('#vSum').innerHTML=h;$('#vOk').disabled=!c?.n};
+    f.addEventListener('input',ev=>{if(ev.target.name==='from'&&f.from.value){f.to.min=f.from.value;if(!f.to.value||f.to.value<f.from.value)f.to.value=f.from.value}upd()});
+    /* Rückgängig stellt genau die vorherigen Tage wieder her, auch nach einem Wechsel des Arbeitgebers */
+    const undo=(added,before,emp)=>()=>withEmp(emp,()=>{added.forEach(d=>Repo.delAbsence(d));before.forEach(a=>Repo.putAbsence(a))});
+    f.onsubmit=ev=>{ev.preventDefault();upd();if(!c?.n)return;const before=c.gone.map(d=>S.absences.get(d)),half=f.half.checked,note=f.note.value.trim(),keep=new Set(c.add);
+      c.gone.filter(d=>!keep.has(d)).forEach(d=>Repo.delAbsence(d));c.add.forEach(d=>Repo.putAbsence({date:d,type:'urlaub',half,note}));closeModal();toast(`${tage(c.n)} Urlaub ${old?'gespeichert':'eingetragen'}`,undo(c.add,before,CUR))};
+    if(old)$('#vDel',b).onclick=()=>{const before=days(old.from,old.to).map(d=>S.absences.get(d)).filter(a=>a?.type==='urlaub');before.forEach(a=>Repo.delAbsence(a.date||a.id.slice(0,10)));closeModal();toast('Urlaub gelöscht',undo([],before,CUR))};
+    upd()})}
 
 const absTypes=()=>Object.entries(ABS).filter(([k])=>!(MJ()&&k==='gleitzeit'));
 /* ===================== Dialoge ===================== */
@@ -1149,7 +1270,7 @@ function drawYearMJ(r){const fig=$('#yfig'),svg=fig.querySelector('svg');YRO?.di
   YRO=new ResizeObserver(draw);YRO.observe(fig)}
 function renderExtra(r){const p=projects(r),o=[];
   if(MULTI()){const l=['1','2'].map(id=>withEmp(id,()=>{const s=report(r.k,r.a).sum;return{id,n:empName(id),ist:s.ist,mj:MJ(),pay:wage()?s.pay:null}})),tot=l[0].ist+l[1].ist,pay=l.every(x=>x.pay!=null)?l[0].pay+l[1].pay:null,lim=r.k==='monat'&&l.every(x=>x.mj)&&pay!=null?byYear(MINI,+r.from.slice(0,4)):null;
-    o.push(`<section class="panel"><h2>Beide Arbeitgeber</h2><table class="plain">${l.map(x=>`<tr class="${x.id===CUR?'cur':''}"><td>${esc(x.n)}</td><td>${x.pay!=null?eur(x.pay):''}</td><td><b>${hm(x.ist)}</b></td></tr>`).join('')}<tr class="sum"><td>Zusammen</td><td>${pay!=null?eur(pay):''}</td><td><b>${hm(tot)}</b></td></tr></table>${lim!=null&&pay>lim?`<p class="err">Zwei Minijobs zählen zusammen. Die gesetzliche Grenze von ${eur(lim)} ist um ${eur(pay-lim)} überschritten.</p>`:''}</section>`)}
+    o.push(`<section class="panel"><h2>Beide Arbeitgeber</h2><table class="plain">${l.map(x=>`<tr class="${x.id===CUR?'cur':''}"><td><i class="edot" style="--dot:${empDot(x.id)}"></i>${esc(x.n)}</td><td>${x.pay!=null?eur(x.pay):''}</td><td><b>${hm(x.ist)}</b></td></tr>`).join('')}<tr class="sum"><td>Zusammen</td><td>${pay!=null?eur(pay):''}</td><td><b>${hm(tot)}</b></td></tr></table>${lim!=null&&pay>lim?`<p class="err">Zwei Minijobs zählen zusammen. Die gesetzliche Grenze von ${eur(lim)} ist um ${eur(pay-lim)} überschritten.</p>`:''}</section>`)}
   if(p.named){const mx=Math.max(...p.l.map(x=>x.v),1);o.push(`<section class="panel"><h2>Stunden je Projekt</h2><ul class="proj">${p.l.map(x=>`<li class="${x.none?'none':''}"><span>${esc(x.k)}</span><b>${hm(x.v)}</b><i><u style="width:${x.v/mx*100}%"></u></i><small>${Math.round(x.v/(p.sum||1)*100)} %</small></li>`).join('')}</ul>${p.diff?`<p class="hint">${DIFFL()}: ${ui(sg(p.diff))} Std.</p>`:''}</section>`)}
   $('#repExtra').innerHTML=o.join('')}
 /* Handy: eine Zeile pro Tag, antippen klappt die Einzelheiten auf */
@@ -1296,14 +1417,14 @@ function pdfFooter(doc,r,W,H,M){
   const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setDrawColor(200);doc.setLineWidth(.15);doc.line(M,H-11,W-M,H-11);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(110,110,110);doc.text(pt(`${r.title} · ${S.settings.name||''}`).replace(/ · $/,''),M,H-7);doc.text(`Seite ${i} von ${n}`,W-M,H-7,{align:'right'});doc.text(pt(PDF_COPY),W/2,H-7,{align:'center'})}}
 
 /* ===================== Einstellungen ===================== */
-function vacInfo(){const v=vacation(new Date().getFullYear());return v?`${v.y}: ${fnum(v.taken)} genommen, ${fnum(v.plan)} geplant, <b>${fnum(v.rest)} übrig</b>. Urlaub trägst du im Kalender ein.`:'Urlaub trägst du im Kalender ein. Mit Jahresanspruch siehst du dort auch den Resturlaub.'}
+function vacInfo(){const v=vacation(new Date().getFullYear());return v?`${v.y}: ${fnum(v.taken)} genommen, ${fnum(v.plan)} geplant, <b>${fnum(v.rest)} übrig</b>. Urlaub trägst du auf der Startseite ein.`:'Urlaub trägst du auf der Startseite ein. Mit Jahresanspruch siehst du auch den Resturlaub.'}
 function renderSet(){const s=S.settings,demo=[...S.entries.values()].some(e=>e.demo)||[...S.absences.values()].some(a=>a.demo);
   const mj=s.mode==='minijob',yy=new Date().getFullYear();
   $('#setBody').innerHTML=`<form id="sf" class="setgrid" autocomplete="off" onsubmit="return false">
   <section class="card" style="grid-column:1/-1"><h2>Arbeitgeber</h2>
    <label class="chk"><input type="checkbox" name="multi" ${s.multi?'checked':''}><span>Zwei Arbeitgeber verwalten<br><small>Zeiten, Abwesenheiten, Sollzeit, Urlaub und Stundenzettel werden getrennt geführt. Oben wählst du den Arbeitgeber aus.</small></span></label>
-   ${s.multi?`<div class="fg" style="margin:0"><label>Arbeitgeber 1<input name="en1" value="${esc(empSet('1').company)}" placeholder="Name der Firma"></label><label>Arbeitgeber 2<input name="en2" value="${esc(empSet('2').company)}" placeholder="Name der Firma"></label></div>
-   <p class="notefor">Arbeitsmodell, Sollzeit, Urlaub, Personalnummer und Berechnung unten gelten für <b>${esc(empName(CUR))}</b>. Die übrigen Einstellungen gelten für beide.</p>`:''}</section>
+   ${s.multi?`<div class="emps">${['1','2'].map(id=>`<div><label>Arbeitgeber ${id}<input name="en${id}" value="${esc(empSet(id).company)}" placeholder="Name der Firma"></label>${hueHtml(id)}</div>`).join('')}</div><p class="hint" id="hueNote" role="status" style="margin:0"></p>
+   <p class="notefor">Arbeitsmodell, Sollzeit, Urlaub, Personalnummer und Berechnung unten gelten für <b>${esc(empName(CUR))}</b>. Die übrigen Einstellungen gelten für beide.</p>`:`<div class="emps"><div>${hueHtml('1')}</div></div>`}</section>
   <section class="card" style="grid-column:1/-1"><h2>Arbeitsmodell${s.multi?' · '+esc(empName(CUR)):''}</h2>
    <div class="modepick"><label><input type="radio" name="mode" value="fest" ${mj?'':'checked'}><span><b>Feste Arbeitszeit</b>Sollstunden je Wochentag, Überstunden und Gleitzeitkonto.</span></label>
    <label><input type="radio" name="mode" value="minijob" ${mj?'checked':''}><span><b>Minijob – ohne feste Arbeitszeit</b>Stunden frei stempeln, Verdienst und Minijob-Grenze im Blick. Kein Soll, keine Minusstunden.</span></label></div>
@@ -1338,7 +1459,7 @@ function renderSet(){const s=S.settings,demo=[...S.entries.values()].some(e=>e.d
    <div class="btnrow"><button type="button" class="btn b-sec" data-act="backup">Sicherung herunterladen (JSON)</button><button type="button" class="btn b-sec" data-act="restore">Sicherung einspielen</button>
    ${demo?'<button type="button" class="btn b-sec" data-act="undemo">Beispieldaten entfernen</button>':'<button type="button" class="btn b-sec" data-act="demo">Beispieldaten laden</button>'}
    <button type="button" class="btn b-dan" data-act="wipe">Alle Daten löschen</button></div><div id="wipeBox"></div></section>
-  <section class="card about" style="grid-column:1/-1"><h2>Über die App</h2><div class="ab"><img src="${document.querySelector('link[rel=icon]').href}" alt=""><p><b>Stechuhr</b> &nbsp;Version ${APP_VERSION}<br><span class="cp">${APP_COPY}</span> · Alle Rechte vorbehalten</p></div></section></form>`}
+  <section class="card about" style="grid-column:1/-1"><h2>Über die App</h2><div class="ab"><img src="${document.querySelector('link[rel=icon]').href}" alt=""><p><b>Stechuhr</b> &nbsp;Version ${APP_VERSION}<br><span class="cp">${APP_COPY}</span> · Alle Rechte vorbehalten</p></div></section></form>`;hueNote()}
 function readSet(f){const s={...S.settings};['name','pnr','company','project','state','trackStart','overnight','csvSep'].forEach(k=>{if(f[k])s[k]=f[k].value.trim()});
   const num=v=>{v=parseFloat(String(v||'').replace(/\s|€/g,'').replace(',','.'));return Number.isFinite(v)&&v>0?Math.round(v*100)/100:0};
   s.mode=f.querySelector('[name=mode]:checked')?.value||'fest';if(f.showProj)s.showProj=f.showProj.checked;if(f.showNote)s.showNote=f.showNote.checked;if(f.wage)s.wage=num(f.wage.value);if(f.miniLimit)s.miniLimit=num(f.miniLimit.value);
@@ -1367,6 +1488,7 @@ document.addEventListener('click',async ev=>{const el=ev.target;
   const em=el.closest('button[data-emp]');if(em)return switchEmp(em.dataset.emp);
   const act=el.closest('[data-act]')?.dataset.act;
   if(act){if(['start','pause','resume','stop'].includes(act))return stamp(act);
+    if(act==='vacnew')return vacDialog();if(act==='vacedit'){const b=el.closest('[data-act]');return vacDialog({from:b.dataset.from,to:b.dataset.to})}
     if(act==='demo')return loadDemo();if(act==='undemo')return removeDemo();
     if(act==='backup')return doBackup();if(act==='bklater'){bkSet({later:Date.now()+7*864e5});return renderView()}
     if(act==='restore')return $('#fileIn').click();
@@ -1402,6 +1524,8 @@ $('#expCsv').onclick=()=>{const r=report(R.kind,R.anchor);saveFile(fileBase(r)+'
 $('#expPdf').onclick=async ev=>{const b=ev.currentTarget,r=report(R.kind,R.anchor);b.disabled=true;b.textContent='PDF wird erstellt …';
   try{const buf=await toPdf(r);await saveFile(fileBase(r)+'.pdf',buf)}catch(e){console.warn(e);toast('PDF konnte nicht erstellt werden. Bitte Internetverbindung prüfen und erneut versuchen.')}finally{b.disabled=false;b.textContent='PDF-Stundenzettel'}};
 $('#setBody').addEventListener('change',ev=>{const f=$('#sf');if(!f||!ev.target.name)return;const nm=ev.target.name;
+  if(/^h(ue|rg)[12]$/.test(nm)){const id=nm[3],v=+ev.target.value;setHue(id,v);
+    if(nm[1]==='u'){const r=f['hrg'+id];r.value=Math.max(0,v);r.parentNode.style.setProperty('--dot',hueCss('--sky',Math.max(0,v)))}else $$(`[name=hue${id}]`,f).forEach(x=>x.checked=+x.value===v);return}
   if(nm==='en1'||nm==='en2'){const id=nm[2];Repo.putSettings({...empSet(id),company:ev.target.value.trim()},id);updateEmp();$$('.notefor b',f).forEach(b=>b.textContent=empName(CUR));return}
   if(nm==='multi'){const on=ev.target.checked,run=anyActive();if(!on&&run&&empOf(run)==='2'){toast(`Bitte zuerst bei ${empName('2')} ausstempeln.`);ev.target.checked=true;return}
     Repo.putSettings({...S.settings,multi:on});if(on&&!ROOT.emp2)Repo.putSettings({...defaults(),state:ROOT.state,...Object.fromEntries(GLOBAL.map(k=>[k,ROOT[k]]))},'2');
@@ -1410,6 +1534,8 @@ $('#setBody').addEventListener('change',ev=>{const f=$('#sf');if(!f||!ev.target.
   if(['mode','wage','miniLimit'].includes(ev.target.name)){renderSet();if(ev.target.name==='mode')toast(s.mode==='minijob'?'Minijob-Modus aktiv: ohne Sollzeit, mit Verdienst':'Feste Arbeitszeit aktiv');return}
   if($('#wsum'))$('#wsum').textContent=hm(s.target.reduce((a,b)=>a+b,0));
   if(/^t\d$/.test(ev.target.name))ev.target.value=s.target[+ev.target.name[1]]?hm(s.target[+ev.target.name[1]]):'0';if(ev.target.name==='startBalance')ev.target.value=s.startBalance?sg(s.startBalance):''});
+/* Farbregler: beim Ziehen sofort zeigen, gespeichert wird beim Loslassen */
+$('#setBody').addEventListener('input',ev=>{const m=/^hrg([12])$/.exec(ev.target.name||'');if(!m)return;const v=+ev.target.value,c=hueCss('--sky',v);ev.target.parentNode.style.setProperty('--dot',c);$(`#empSw [data-emp="${m[1]}"]`)?.style.setProperty('--dot',c);if(m[1]===CUR)applyHue(v)});
 $('#fileIn').onchange=async ev=>{const file=ev.target.files[0];ev.target.value='';if(!file)return;
   try{const d=JSON.parse(await file.text());if(!Array.isArray(d.entries)||!Array.isArray(d.absences))throw 0;Repo.replaceAll(d);renderSet();toast(`Sicherung eingespielt: ${d.entries.length} Einträge`)}catch{toast('Die Datei ist keine gültige Stechuhr-Sicherung.')}};
 window.addEventListener('hashchange',route);
