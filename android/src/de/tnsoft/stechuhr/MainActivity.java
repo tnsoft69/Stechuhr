@@ -122,6 +122,8 @@ public class MainActivity extends Activity {
             try (OutputStream os = getContentResolver().openOutputStream(data.getData(), "w")) {
                 os.write(b);
                 toast("Gespeichert: " + n);
+                // Web-App informieren (merkt sich den Zeitpunkt der letzten Sicherung)
+                web.evaluateJavascript("window.stechuhrSaved&&stechuhrSaved(" + org.json.JSONObject.quote(n) + ")", null);
             } catch (Exception e) {
                 toast("Speichern fehlgeschlagen: " + e.getMessage());
             }

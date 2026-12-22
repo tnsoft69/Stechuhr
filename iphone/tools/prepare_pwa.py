@@ -84,13 +84,13 @@ rep("async function saveFile(name,data){\n",
     "  const mime=/\\.pdf$/i.test(name)?'application/pdf':/\\.csv$/i.test(name)?'text/csv':/\\.json$/i.test(name)?'application/json':'application/octet-stream';\n"
     "  let file=null;try{file=new File([data],name,{type:mime})}catch{}\n"
     "  if(file&&navigator.canShare?.({files:[file]})){\n"
-    "    const share=async()=>{try{await navigator.share({files:[file]});return true}catch(e){if(e?.name==='AbortError')return true;if(e?.name==='NotAllowedError')return false;console.warn(e);return false}};\n"
-    "    if(await share())return;\n"
+    "    const share=async()=>{try{await navigator.share({files:[file]});return true}catch(e){if(e?.name==='AbortError')return null;if(e?.name==='NotAllowedError')return false;console.warn(e);return false}};\n"
+    "    const r=await share();if(r!==false)return r===true;\n"
     "    /* Teilen braucht ein frisches Antippen -> kleine Leiste mit Knopf */\n"
     "    document.querySelector('.iosave')?.remove();const bar=document.createElement('div');bar.className='iosave';bar.setAttribute('role','status');\n"
     "    bar.innerHTML='<span></span><button type=\"button\">Sichern / Teilen</button><button type=\"button\" class=\"x\" aria-label=\"Schließen\">✕</button>';\n"
     "    bar.querySelector('span').textContent=name;const[b,x]=bar.querySelectorAll('button');\n"
-    "    b.onclick=async()=>{bar.remove();if(!await share())toast('Teilen nicht möglich.')};x.onclick=()=>bar.remove();\n"
+    "    b.onclick=async()=>{bar.remove();const r=await share();if(r===false)toast('Teilen nicht möglich.');else if(r)stechuhrSaved(name)};x.onclick=()=>bar.remove();\n"
     "    document.body.append(bar);setTimeout(()=>bar.remove(),60000);return}\n")
 
 # 7) Service Worker (offline) + dauerhafter Speicher
